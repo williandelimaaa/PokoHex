@@ -5,7 +5,7 @@ namespace PokoHex.Core;
 public static class GameLanguage
 {
     public const string DefaultLanguage = "en";
-    private static readonly string[] LanguageCodes = ["en", "jp", "de", "es", "fr", "it", "ko", "zhs", "zht"];
+    private static readonly string[] LanguageCodes = ["en", "jp", "de", "es", "fr", "it", "ko", "zhs", "zht", "pt"];
 
     public static int LanguageCount => LanguageCodes.Length;
     public static int DefaultLanguageIndex => Array.IndexOf(LanguageCodes, DefaultLanguage);

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 
 namespace PokoHex.Core;
 
@@ -25,6 +26,8 @@ public sealed class GameStrings
     public GameStrings(string language)
     {
         itemlist = GameLanguage.GetStrings("item", language);
+        if (GameInfo.CapitalizeItemNames)
+            itemlist = itemlist.Select(ItemNameStyle.CapitalizeFirst).ToArray();
         villagerlist = GameLanguage.GetStrings("villager", language);
         arealist = GameLanguage.GetStrings("area", language);
         skilllist = GameLanguage.GetStrings("skill", language);

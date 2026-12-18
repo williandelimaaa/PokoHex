@@ -64,7 +64,7 @@ public partial class FlagEditor : UserControl
             }
         }
         SelectedFlag = DGV_Flags.CurrentRow?.Tag is int index ? index : -1;
-        L_Count.Text = SAV == null ? "Flags aren’t available for this save version." : $"{DGV_Flags.Rows.Count} of {FunctionFlags.Count - 1} flags";
+        L_Count.Text = SAV == null ? Loc.T("Flags aren’t available for this save version.") : Loc.F("{0} of {1} flags", DGV_Flags.Rows.Count, FunctionFlags.Count - 1);
         Loading = false;
         LoadFlag();
     }

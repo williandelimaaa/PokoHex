@@ -34,9 +34,9 @@ public partial class ItemPaintEditor : UserControl
         CB_Color3.Enabled = ColorCount > 2;
         CB_Pattern.Enabled = item.AllowsPattern || Loaded.Pattern != 0;
         var area = GetValue(CB_PaintArea);
-        var areas = Enumerable.Range(0, ColorCount).Select(i => new ItemInfo((ushort)i, $"Color {i + 1}")).ToList();
+        var areas = Enumerable.Range(0, ColorCount).Select(i => new ItemInfo((ushort)i, Loc.F("Color {0}", i + 1))).ToList();
         if (AllowsPattern || Loaded.Pattern != 0)
-            areas.Add(new(3, "Pattern"));
+            areas.Add(new(3, Loc.T("Pattern")));
         CB_PaintArea.DataSource = areas;
         CB_PaintArea.DisplayMember = nameof(ItemInfo.Text);
         CB_PaintArea.ValueMember = nameof(ItemInfo.Value);
@@ -51,9 +51,9 @@ public partial class ItemPaintEditor : UserControl
     private static void Bind(ComboBox box, int count, ushort value, bool pattern)
     {
         var choices = Enumerable.Range(0, count + 1)
-            .Select(i => new ItemInfo((ushort)i, pattern ? i == 0 ? "None" : $"Pattern {i}" : ItemPaintInfo.GetColorName(i))).ToList();
+            .Select(i => new ItemInfo((ushort)i, pattern ? i == 0 ? Loc.T("None") : Loc.F("Pattern {0}", i) : ItemPaintInfo.GetColorName(i))).ToList();
         if (value > count)
-            choices.Add(new(value, $"Unknown ({value})"));
+            choices.Add(new(value, Loc.F("Unknown ({0})", value)));
         box.DataSource = choices;
         box.DisplayMember = nameof(ItemInfo.Text);
         box.ValueMember = nameof(ItemInfo.Value);
@@ -82,7 +82,7 @@ public partial class ItemPaintEditor : UserControl
         TLP_Paint.Visible = !GalleryOpen;
         GB_Paint.Height = GalleryOpen ? 56 : 240;
         Height = GalleryOpen ? 316 : 240;
-        B_Gallery.Text = GalleryOpen ? "Hide gallery" : "Gallery";
+        B_Gallery.Text = Loc.T(GalleryOpen ? "Hide gallery" : "Gallery");
         LoadGallery();
     }
 
@@ -110,7 +110,7 @@ public partial class ItemPaintEditor : UserControl
             FLP_Swatches.Controls[0].Dispose();
         for (ushort i = 0; i <= count; i++)
         {
-            var name = pattern ? i == 0 ? "None" : $"Pattern {i}" : ItemPaintInfo.GetColorName(i);
+            var name = pattern ? i == 0 ? Loc.T("None") : Loc.F("Pattern {0}", i) : ItemPaintInfo.GetColorName(i);
             var button = new Button
             {
                 Size = new Size(72, 70), Margin = new Padding(1), Tag = i,

@@ -204,5 +204,10 @@
     <EmbeddedResource Include="Resources\text\ko\text_area_ko.txt" />
     <EmbeddedResource Include="Resources\text\zhs\text_area_zhs.txt" />
     <EmbeddedResource Include="Resources\text\zht\text_area_zht.txt" />
+
+    <None Remove="Resources\data\*.txt" />
+    <EmbeddedResource Include="Resources\data\*.txt" />
+    <None Remove="Resources\text\pt\*.txt" />
+    <EmbeddedResource Include="Resources\text\pt\*.txt" />
   </ItemGroup>
 </Project>

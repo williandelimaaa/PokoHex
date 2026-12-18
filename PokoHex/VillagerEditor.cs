@@ -58,15 +58,15 @@ public partial class VillagerEditor : UserControl
     private static string GetAreaName(int area)
     {
         if (area == 0)
-            return "No home";
+            return Loc.T("No home");
         var names = GameInfo.Strings.arealist;
-        return (uint)area < names.Length && names[area].Length != 0 ? names[area] : $"Area {area}";
+        return (uint)area < names.Length && names[area].Length != 0 ? names[area] : Loc.F("Area {0}", area);
     }
 
     private string GetAreaDisplayName(int area)
     {
         if (area < 0)
-            return "All areas";
+            return Loc.T("All areas");
         var name = GetAreaName(area);
         return Areas.Count(z => z >= 0 && GetAreaName(z) == name) > 1 ? $"{name} ({area})" : name;
     }
@@ -96,8 +96,8 @@ public partial class VillagerEditor : UserControl
             LB_Villagers.SelectedIndex = 0;
         SelectedVillager = (LB_Villagers.SelectedItem as VillagerInfo)?.Value ?? -1;
         L_Count.Text = SAV.Villagers.Length == 0
-            ? "Villager editing is not available for this save version."
-            : $"{entries.Length} of {SAV.Villagers.Count(z => !z.IsEmpty)} villagers";
+            ? Loc.T("Villager editing is not available for this save version.")
+            : Loc.F("{0} of {1} villagers", entries.Length, SAV.Villagers.Count(z => !z.IsEmpty));
         Loading = false;
         LoadVillager();
     }
@@ -107,7 +107,7 @@ public partial class VillagerEditor : UserControl
         GB_Details.Enabled = SelectedVillager >= 0;
         if (SAV == null || SelectedVillager < 0)
         {
-            GB_Details.Text = "Villager";
+            GB_Details.Text = Loc.T("Villager");
             PB_Villager.Image = null;
             L_Home.Text = L_Gifts.Text = L_Index.Text = string.Empty;
             Loading = true;
@@ -120,13 +120,13 @@ public partial class VillagerEditor : UserControl
         var villager = SAV.Villagers[SelectedVillager];
         GB_Details.Text = GetVillagerName(SelectedVillager);
         PB_Villager.Image = VillagerSprite.GetVillagerSprite(SelectedVillager);
-        L_Index.Text = $"Resident ID: {SelectedVillager:D4}";
+        L_Index.Text = Loc.F("Resident ID: {0:D4}", SelectedVillager);
         NUD_Friendship.Maximum = Math.Max(Villager.FriendshipTierMaximum, (int)villager.Friendship);
         NUD_Friendship.Value = villager.Friendship;
         CHK_NameConversation.Checked = villager.NameConversationFinished;
-        L_Gifts.Text = $"Thank points: {villager.ThankPoints}\r\nPresent level received: {villager.ReceivedPresentLevel}\r\nWaiting for a present: {(villager.WaitingForPresent ? "Yes" : "No")}";
+        L_Gifts.Text = Loc.F("Thank points: {0}\r\nPresent level received: {1}\r\nWaiting for a present: {2}", villager.ThankPoints, villager.ReceivedPresentLevel, Loc.T(villager.WaitingForPresent ? "Yes" : "No"));
         var home = villager.Home;
-        L_Home.Text = home.Type == 0 ? "No home assigned." : $"{GetAreaName(home.StageId)}\r\nHome ID: {home.UniqueId}\r\nLast home block: {home.BlockX}, {home.BlockY}, {home.BlockZ}";
+        L_Home.Text = home.Type == 0 ? Loc.T("No home assigned.") : Loc.F("{0}\r\nHome ID: {1}\r\nLast home block: {2}, {3}, {4}", GetAreaName(home.StageId), home.UniqueId, home.BlockX, home.BlockY, home.BlockZ);
         Loading = false;
     }
 

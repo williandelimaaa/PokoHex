@@ -74,7 +74,7 @@ public partial class PhotoStyleEditor : UserControl
         PB_Style.SizeMode = Filters ? PictureBoxSizeMode.CenterImage : PictureBoxSizeMode.Zoom;
         PB_Style.BackColor = Filters ? SystemColors.Control : Color.DimGray;
         PB_Style.Image = !Filters && SelectedStyle != 0 ? PhotoSprite.GetFramePreview(SelectedStyle) : new Bitmap(PhotoSprite.GetStyle(SelectedStyle, Filters)!);
-        L_Status.Text = SAV?.PhotoStyles == null ? "Unlocks aren’t available for this save version." : SAV.PhotoStyles.IsUnlocked(SelectedStyle, Filters) ? "Unlocked" : "Locked";
+        L_Status.Text = SAV?.PhotoStyles == null ? Loc.T("Unlocks aren’t available for this save version.") : SAV.PhotoStyles.IsUnlocked(SelectedStyle, Filters) ? Loc.T("Unlocked") : Loc.T("Locked");
     }
 
     private void ClearPreview()

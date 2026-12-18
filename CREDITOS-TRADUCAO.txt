@@ -1,0 +1,38 @@
+Tradução em português (Brasil) usada no PokoHex
+================================================
+
+Os nomes em português (itens, habitats, moradores, áreas, reações, molduras,
+filtros e poses de foto) vêm da tradução de fã "Pokémon Pokopia PT-BR",
+feita por LucianoNeo:
+
+  https://github.com/LucianoNeo/pokemon-pokopia-pt-br   (Rev. 3.0.0)
+
+Todo o crédito pelos textos é dele. O PokoHex só lê os nomes para mostrar
+na tela. Os saves continuam guardando números de itens, nunca nomes.
+
+Como foi feito: cada nome do PokoHex foi ligado ao nome correspondente da
+tradução comparando os textos em alemão, francês, italiano, espanhol,
+japonês, coreano e chinês (que a tradução não altera). Nomes que a tradução
+deixou iguais ao inglês (Pokédex, laptop, golpes etc.) continuam iguais.
+Os nomes dos golpes ficam em inglês, como no projeto original.
+
+
+Descrições dos itens e "Favorito dos Pokémon"
+=============================================
+- As descrições em português e nos outros 8 idiomas, e os nomes dos grupos de
+  favoritos, vêm dos mesmos textos da tradução acima.
+- As descrições em inglês e a lista de grupos de favoritos de cada item vêm
+  do PokopiaDex (https://pokopiadex.com/items), lidas página por página.
+  Onde a tradução não tem descrição, o texto em português foi traduzido para
+  o programa, seguindo o estilo da tradução. Nos outros idiomas, esses itens
+  mostram a descrição em português.
+- Alguns itens do jogo que o PokopiaDex lista (festas, adesivos etc.) ainda
+  não estão na tabela de nomes do PokoHex, por isso não aparecem no programa.
+
+Créditos do programa
+====================
+Esta é uma versão modificada (fork) do PokoHex, de berichan
+(https://github.com/berichan/PokoHex, licença GPL-3.0).
+Modificações feitas por Willian de Lima, com ajuda de inteligência
+artificial (Claude, da Anthropic). Os créditos também aparecem no menu
+"Créditos..." do programa.

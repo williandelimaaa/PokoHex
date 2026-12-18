@@ -45,6 +45,23 @@ public static class ResourceUtil
         return lines;
     }
 
+    /// <summary>Lines of a data file in Resources/data (descriptions, favorite groups). Empty when the file does not exist.</summary>
+    public static string[] GetDataLines(string name)
+    {
+        var resourceName = Array.Find(ResourceNames, z => z.StartsWith("PokoHex.Core.Resources.data.", StringComparison.Ordinal) &&
+            z.EndsWith($".{name}.txt", StringComparison.OrdinalIgnoreCase));
+        if (resourceName == null)
+            return [];
+        using var stream = ThisAssembly.GetManifestResourceStream(resourceName);
+        if (stream == null)
+            return [];
+        using var reader = new StreamReader(stream);
+        var lines = reader.ReadToEnd().Split('\n');
+        for (int i = 0; i < lines.Length; i++)
+            lines[i] = lines[i].TrimEnd('\r');
+        return lines;
+    }
+
     public static string? GetStringResource(string name)
     {
         var resourceName = Array.Find(ResourceNames, z => z.StartsWith("PokoHex.Core.Resources.text.", StringComparison.Ordinal) &&

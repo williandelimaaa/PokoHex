@@ -22,7 +22,7 @@ partial class CatalogueEditor
         var filters = new Panel();
         var view = new Label();
         var search = new Label();
-        var tips = new ToolTip(components);
+        Tips = new ToolTip(components);
         CB_View = new ComboBox();
         TB_Search = new TextBox();
         DGV_Entries = new DataGridView();
@@ -112,7 +112,7 @@ partial class CatalogueEditor
         B_All.Location = new Point(16, 336);
         B_All.Size = new Size(260, 32);
         B_All.Click += B_All_Click;
-        tips.SetToolTip(B_All, "Applies to the whole selected catalogue.");
+        Tips.SetToolTip(B_All, "Applies to the whole selected catalogue.");
         B_Undo.Name = "B_Undo";
         B_Undo.Text = "Undo";
         B_Undo.Location = new Point(16, 392);

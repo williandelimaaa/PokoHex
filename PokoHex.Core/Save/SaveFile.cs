@@ -53,6 +53,15 @@ public sealed class SaveFile
                 Data.AsMemory(layout.FunctionFlagsOffset, FunctionFlags.SIZE));
     }
 
+    /// <summary>Marks an item as obtained in the Collection, like the game does for the first copy of an item.</summary>
+    public void MarkObtained(ushort itemId)
+    {
+        if (Layout.ObtainedItemsOffset == 0 || itemId == 0 || itemId >= SaveLayout.ObtainedItemsCount)
+            return;
+        if (Data[Layout.ObtainedItemsOffset + itemId] == 0)
+            Data[Layout.ObtainedItemsOffset + itemId] = 0x43;
+    }
+
     public bool LifeCoinsEditable => Layout.LifeCoinsOffset != 0;
 
     public int LifeCoins

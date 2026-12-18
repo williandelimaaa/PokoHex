@@ -263,6 +263,91 @@ public sealed class StageSave
         Undo.Push(changes);
     }
 
+    // Big storage boxes keep their 60 item slots in one shared table, one 300 byte record per box in placement order.
+    // Each slot has the same 5 byte layout as an inventory item.
+    public const int BigBoxSlots = 60;
+    public const ushort BigBoxItemId = 2067;
+    private const int BigBoxStart = 0x56B1A9;
+    private const int BigBoxSize = BigBoxSlots * Item.SIZE;
+    public static int BigBoxCapacity => (ChunkMap - BigBoxStart) / BigBoxSize;
+    public int BigBoxPartCount => Parts.Count(z => z.Info.ItemId == BigBoxItemId);
+
+    private static int GetBigBoxSlotOffset(int box, int slot)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(box);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(box, BigBoxCapacity);
+        ArgumentOutOfRangeException.ThrowIfNegative(slot);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(slot, BigBoxSlots);
+        return BigBoxStart + box * BigBoxSize + slot * Item.SIZE;
+    }
+
+    public bool IsBigBoxUsed(int box)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(box);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(box, BigBoxCapacity);
+        return Raw.AsSpan(BigBoxStart + box * BigBoxSize, BigBoxSize).ContainsAnyExcept((byte)0);
+    }
+
+    /// <summary>Reads a slot as the raw item value (item id plus color and pattern bits) and its amount.</summary>
+    public uint GetBigBoxRaw(int box, int slot, out byte count)
+    {
+        var offset = GetBigBoxSlotOffset(box, slot);
+        count = Raw[offset + 4];
+        return ReadUInt32LittleEndian(Raw.AsSpan(offset));
+    }
+
+    public ushort GetBigBoxItem(int box, int slot, out byte count) => (ushort)(GetBigBoxRaw(box, slot, out count) & Item.ItemIdMask);
+
+    /// <summary>Writes one slot. An empty item or a zero amount empties the slot.</summary>
+    public void SetBigBoxRaw(int box, int slot, uint raw, byte count)
+    {
+        var offset = GetBigBoxSlotOffset(box, slot);
+        var target = new byte[Item.SIZE];
+        if ((raw & Item.ItemIdMask) != 0 && count != 0)
+        {
+            WriteUInt32LittleEndian(target, raw);
+            target[4] = count;
+        }
+        WriteBytes(offset, target);
+    }
+
+    /// <summary>Rewrites <paramref name="boxCount"/> big box records starting at <paramref name="firstBox"/>. Unused slots are emptied.</summary>
+    public void SetBigBoxItems(int firstBox, int boxCount, IReadOnlyList<(ushort Item, byte Count)> stacks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(firstBox);
+        ArgumentOutOfRangeException.ThrowIfLessThan(boxCount, 1);
+        if (firstBox + boxCount > BigBoxCapacity)
+            throw new ArgumentException($"Only {BigBoxCapacity} big storage box records are available.");
+        if (stacks.Count > boxCount * BigBoxSlots)
+            throw new ArgumentException("There are more item stacks than slots in the selected boxes.");
+        var target = new byte[boxCount * BigBoxSize];
+        for (int i = 0; i < stacks.Count; i++)
+        {
+            var (item, count) = stacks[i];
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(item, Item.ItemIdMask);
+            if (item == 0 || count == 0)
+                continue;
+            WriteUInt32LittleEndian(target.AsSpan(i * Item.SIZE), item);
+            target[(i * Item.SIZE) + 4] = count;
+        }
+        WriteBytes(BigBoxStart + firstBox * BigBoxSize, target);
+    }
+
+    private void WriteBytes(int start, ReadOnlySpan<byte> target)
+    {
+        for (int i = 0; i < target.Length; i++)
+        {
+            var offset = start + i;
+            if (Raw[offset] == target[i])
+                continue;
+            if (!Changed.ContainsKey(offset))
+                Changed.Add(offset, Raw[offset]);
+            Raw[offset] = target[i];
+            if (Raw[offset] == Changed[offset])
+                Changed.Remove(offset);
+        }
+    }
+
     public static StageSave Read(byte[] data)
     {
         if (data.Length < HeaderSize || ReadUInt32LittleEndian(data) != 0x31227687 || ReadUInt32LittleEndian(data.AsSpan(4)) != Version)

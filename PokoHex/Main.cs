@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -17,12 +18,25 @@ public partial class Main : Form
     private int InventorySortColumn;
     private bool InventorySortDescending;
     private bool ChangingSlot;
+    private readonly SlotUndo BagUndo = new();
+    private ContextMenuStrip BagMenu = null!;
+    private ToolStripMenuItem M_Copy = null!, M_Cut = null!, M_Paste = null!, M_PasteEmpty = null!, M_Duplicate = null!, M_Clear = null!, M_SelectAll = null!, M_Undo = null!;
 
     public Main()
     {
+        Loc.LoadSetting();
+        AppSettings.Load();
+        GameInfo.SetLanguage2Char(GameLanguage.GetLanguageIndex(AppSettings.ItemLanguage));
+        GameInfo.SetCapitalizeItemNames(true);
+        Items = GameInfo.Strings.ItemDataSource;
         InitializeComponent();
+        InitBagMenu();
+        Load += (_, _) => LayoutRight();
+        Editor_Storage.BagChanged += (_, _) => LoadInventory();
         CB_Inventory.SelectedIndex = 0;
         Menu_Language.SelectedIndex = GameLanguage.GetLanguageIndex(GameInfo.CurrentLanguage);
+        Menu_UiLanguage.SelectedIndex = Loc.Portuguese ? 1 : 0;
+        Menu_Language.ToolTipText = Loc.T("Portuguese item and text names come from the fan translation by LucianoNeo (github.com/LucianoNeo/pokemon-pokopia-pt-br).");
         foreach (var arg in Environment.GetCommandLineArgs().AsSpan(1))
         {
             if (Directory.Exists(arg) || File.Exists(arg))
@@ -38,7 +52,7 @@ public partial class Main : Form
     {
         get
         {
-            if (SAV == null || CB_Item.SelectedItem is not ItemInfo item)
+            if (SAV == null || Bar_Search.Chosen is not ItemInfo item)
                 return false;
             var slot = SAV.Common.Inventory[SelectedSlot];
             return slot.ItemId != item.Value || slot.Count != NUD_Count.Value || Editor_Paint.HasChanges;
@@ -47,7 +61,7 @@ public partial class Main : Form
 
     private void Menu_Open_Click(object sender, EventArgs e)
     {
-        using var dialog = new FolderBrowserDialog { Description = "Select the save folder containing your G00 and S00 folders", UseDescriptionForTitle = true };
+        using var dialog = new FolderBrowserDialog { Description = Loc.T("Select the save folder containing your G00 and S00 folders"), UseDescriptionForTitle = true };
         if (dialog.ShowDialog() == DialogResult.OK)
             TryOpen(dialog.SelectedPath);
     }
@@ -69,7 +83,12 @@ public partial class Main : Form
             InventoryStart = 0;
             TC_Editor.Enabled = true;
             Menu_Export.Enabled = true;
+            Menu_Compare.Enabled = true;
+            Menu_ExportAgain.Enabled = true;
+            Baseline = SaveFolder.Read(path);
             SelectedSlot = 0;
+            BagUndo.Clear();
+            B_Paste.Enabled = SlotClipboard.HasItems;
             Loading = false;
             BindItems();
             LoadInventory();
@@ -80,13 +99,14 @@ public partial class Main : Form
             Editor_Flags.LoadSave(save.Common);
             Editor_Photos.LoadSave(save);
             Editor_Catalogue.LoadSave(save.Common);
+            Editor_Storage.LoadSave(save);
             RB_Skills.Checked = true;
             Text = $"PokoHex / {Path.GetFileName(save.Folder)}";
             UpdateStatus();
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException)
         {
-            ShowError(ex.Message);
+            ShowError(Loc.Msg(ex.Message));
         }
         finally { Loading = false; }
     }
@@ -137,7 +157,7 @@ public partial class Main : Form
             Loading = true;
             CB_Inventory.SelectedIndex = InventoryStart == 0 ? 0 : 1;
             Loading = false;
-            ShowError(ex.Message);
+            ShowError(Loc.Msg(ex.Message));
         }
     }
 
@@ -145,9 +165,12 @@ public partial class Main : Form
     {
         if ((uint)Menu_Language.SelectedIndex >= GameLanguage.LanguageCount)
             return;
-        var itemId = (CB_Item.SelectedItem as ItemInfo)?.Value ?? 0;
+        var itemId = Bar_Search.Chosen?.Value ?? 0;
         var count = NUD_Count.Value;
         GameInfo.SetLanguage2Char(Menu_Language.SelectedIndex);
+        AppSettings.ItemLanguage = GameInfo.CurrentLanguage;
+        AppSettings.Save();
+        Bar_Search.RefreshLanguage();
         Editor_Villagers.RefreshLanguage();
         Editor_Map.RefreshLanguage();
         Editor_Skills.RefreshLanguage();
@@ -155,6 +178,7 @@ public partial class Main : Form
         Editor_Flags.RefreshLanguage();
         Editor_Photos.RefreshLanguage();
         Editor_Catalogue.RefreshLanguage();
+        Editor_Storage.RefreshLanguage();
         Items = GameInfo.Strings.ItemDataSource;
         BindItems();
         Loading = true;
@@ -166,9 +190,9 @@ public partial class Main : Form
                     row.Cells[2].Value = GetItemName(SAV.Common.Inventory[(int)row.Tag!].ItemId);
                 SortInventory();
             }
-            CB_Item.SelectedValue = itemId;
+            SelectItem(itemId);
             NUD_Count.Value = count;
-            L_Catalog.Text = $"{Items.Length - 1:N0} items are available";
+            L_Catalog.Text = Loc.F("{0:N0} items are available", Items.Length - 1);
         }
         finally { Loading = false; }
     }
@@ -187,11 +211,45 @@ public partial class Main : Form
                     list.Add(new ItemInfo(id, GetItemName(id)));
             }
         }
-        CB_Item.DataSource = list.OrderBy(z => z.Value != 0).ThenBy(z => z.Text).ThenBy(z => z.Value).ToArray();
-        CB_Item.DisplayMember = nameof(ItemInfo.Display);
-        CB_Item.ValueMember = nameof(ItemInfo.Value);
+        FullList = list.OrderBy(z => z.Value != 0).ThenBy(z => z.Text).ThenBy(z => z.Value).ToArray();
+        ApplyItemFilter();
         B_Set.Enabled = Items.Length != 0;
         Loading = false;
+    }
+
+    private ItemInfo[] FullList = [];
+    private ItemInfo[] ShownList = [];
+
+    /// <summary>Builds the list of results from what the search bar lets through. Nothing is ever chosen for the person.</summary>
+    private void ApplyItemFilter()
+    {
+        if (!Bar_Search.Active)
+            Bar_Search.ClearNotes();
+        ShownList = Bar_Search.Active ? Bar_Search.Filter(FullList) : FullList;
+    }
+
+    private void Bar_Search_FilterChanged(object? sender, EventArgs e)
+    {
+        if (FullList.Length == 0)
+            return;
+        ApplyItemFilter();
+        Bar_Search.UpdateResults(ShownList);
+    }
+
+    /// <summary>The item with this number, as the search bar shows it.</summary>
+    private ItemInfo FindItem(ushort id) => FullList.FirstOrDefault(z => z.Value == id) ?? new ItemInfo(id, GetItemName(id));
+
+    /// <summary>Shows an item as the chosen one in the search bar.</summary>
+    private void SelectItem(ushort id) => Bar_Search.SetChosen(FindItem(id));
+
+    /// <summary>The player-name label is wider in some languages and must not cover the box.</summary>
+    private void FixPlayerHeader()
+    {
+        // The numbers are for 100% screen scaling; once the window exists they follow the real scaling.
+        var f = IsHandleCreated ? DeviceDpi / 96f : 1f;
+        TB_Name.Left = Math.Max((int)(114 * f), L_Name.Right + (int)(8 * f));
+        L_Coins.Left = Math.Max((int)(430 * f), TB_Name.Right + (int)(24 * f));
+        NUD_LifeCoins.Left = Math.Max((int)(520 * f), L_Coins.Right + (int)(8 * f));
     }
 
     private void DGV_Items_CurrentCellChanged(object sender, EventArgs e)
@@ -206,7 +264,7 @@ public partial class Main : Form
             SelectedSlot = slot;
             LoadSlot();
         }
-        catch (ArgumentException ex) { ShowError(ex.Message); }
+        catch (ArgumentException ex) { ShowError(Loc.Msg(ex.Message)); }
         finally { ChangingSlot = false; }
     }
 
@@ -216,21 +274,26 @@ public partial class Main : Form
             return;
         Loading = true;
         var item = SAV.Common.Inventory[SelectedSlot];
-        CB_Item.SelectedValue = item.ItemId;
+        SelectItem(item.ItemId);
         NUD_Count.Value = item.Count;
         Editor_Paint.LoadItem(item);
-        L_Slot.Text = SelectedSlot < SaveLayout.MainInventoryCount
-            ? $"Slot {SelectedSlot + 1} of {SaveLayout.MainInventoryCount}"
-            : $"Secondary bar slot {SelectedSlot + 1 - SaveLayout.MainInventoryCount} of {SAV.Common.Inventory.Length - SaveLayout.MainInventoryCount}";
+        UpdateSlotLabel();
         Loading = false;
+    }
+
+    private void UpdateSlotLabel()
+    {
+        if (SAV == null)
+            return;
+        L_Slot.Text = SelectedSlot < SaveLayout.MainInventoryCount
+            ? Loc.F("Slot {0} of {1}", SelectedSlot + 1, SaveLayout.MainInventoryCount)
+            : Loc.F("Secondary bar slot {0} of {1}", SelectedSlot + 1 - SaveLayout.MainInventoryCount, SAV.Common.Inventory.Length - SaveLayout.MainInventoryCount);
     }
 
     private void SaveSlot()
     {
-        if (Loading || SAV == null || CB_Item.SelectedItem is not ItemInfo item)
+        if (Loading || SAV == null || Bar_Search.Chosen is not ItemInfo item)
             return;
-        if (CB_Item.Text != item.Display)
-            throw new ArgumentException("Select an item from the list.");
         if (!HasSlotChanges)
             return;
         var slot = SAV.Common.Inventory[SelectedSlot];
@@ -244,16 +307,13 @@ public partial class Main : Form
         RefreshSlot();
     }
 
-    private void RefreshSlot()
+    private void RefreshSlot() => RefreshSlot(SelectedSlot);
+
+    private void RefreshSlot(int slotIndex)
     {
         if (SAV == null)
             return;
-        var item = SAV.Common.Inventory[SelectedSlot];
-        var row = DGV_Items.Rows.Cast<DataGridViewRow>().First(z => (int)z.Tag! == SelectedSlot);
-        row.Cells[1].Value = ItemSprite.GetItemSprite(item.ItemId);
-        row.Cells[2].Value = GetItemName(item.ItemId);
-        row.Cells[3].Value = item.Count;
-        row.Cells[4].Value = ItemPaintInfo.GetDescription(item);
+        UpdateRowCells(slotIndex);
         // A selection event is still inside the grid's current-cell update.
         if (ChangingSlot)
         {
@@ -263,6 +323,16 @@ public partial class Main : Form
         else
             SortInventory();
         UpdateStatus();
+    }
+
+    private void UpdateRowCells(int slotIndex)
+    {
+        var item = SAV!.Common.Inventory[slotIndex];
+        var row = DGV_Items.Rows.Cast<DataGridViewRow>().First(z => (int)z.Tag! == slotIndex);
+        row.Cells[1].Value = ItemSprite.GetItemSprite(item.ItemId);
+        row.Cells[2].Value = GetItemName(item.ItemId);
+        row.Cells[3].Value = item.Count;
+        row.Cells[4].Value = ItemPaintInfo.GetDescription(item);
     }
 
     private void SortInventory()
@@ -291,34 +361,387 @@ public partial class Main : Form
         SortInventory();
     }
 
-    private void Editor_Paint_SizeChanged(object sender, EventArgs e)
+    private void Editor_Paint_SizeChanged(object? sender, EventArgs e) => LayoutRight();
+
+    /// <summary>Puts the controls of the side panel one under the other. Hidden ones (the colors of an item that takes none, the tips) take no room.</summary>
+    private void LayoutRight()
     {
-        L_Catalog.Top = Editor_Paint.Bottom + 18;
-        L_ItemHelp.Top = L_Catalog.Bottom + 12;
+        if (Bar_Search == null || P_Multi == null)
+            return;
+        PanelKit.Stack(Bar_Search, L_Slot.Bottom,
+            PanelKit.Row(10, Bar_Search),
+            PanelKit.Row(12, L_Amount, NUD_Count),
+            PanelKit.Row(12, Editor_Paint),
+            PanelKit.Row(8, L_Catalog),
+            PanelKit.Row(12, Sep_Actions),
+            PanelKit.Row(12, P_Actions),
+            PanelKit.Row(16, L_Several),
+            PanelKit.Row(4, P_Multi),
+            PanelKit.Row(18, L_ItemHelp));
     }
 
     private void B_Set_Click(object sender, EventArgs e)
     {
         try
         {
+            // Text typed in the search box is not an item yet: it has to be picked from the list.
+            if (Bar_Search.HasPendingText)
+                throw new ArgumentException("Select an item from the list.");
             SaveSlot();
             LoadSlot();
         }
-        catch (ArgumentException ex) { ShowError(ex.Message); }
+        catch (ArgumentException ex) { ShowError(Loc.Msg(ex.Message)); }
     }
 
-    private void B_Clear_Click(object sender, EventArgs e)
+    private void B_Clear_Click(object sender, EventArgs e) => BagClear();
+    private void B_Copy_Click(object sender, EventArgs e) => BagCopy(cut: false);
+    private void B_Paste_Click(object sender, EventArgs e) => BagPaste(intoEmpty: false);
+    private void B_Duplicate_Click(object sender, EventArgs e) => BagDuplicate();
+
+    // ---- Batch editing of the bag: several slots at once, menu, shortcuts and undo ----
+
+    private void InitBagMenu()
     {
-        if (SAV == null)
+        M_Copy = new ToolStripMenuItem("Copy") { ShortcutKeyDisplayString = "Ctrl+C" };
+        M_Cut = new ToolStripMenuItem("Cut") { ShortcutKeyDisplayString = "Ctrl+X" };
+        M_Paste = new ToolStripMenuItem("Paste") { ShortcutKeyDisplayString = "Ctrl+V" };
+        M_PasteEmpty = new ToolStripMenuItem("Paste into empty slots") { ShortcutKeyDisplayString = "Ctrl+Shift+V" };
+        M_Duplicate = new ToolStripMenuItem("Duplicate") { ShortcutKeyDisplayString = "Ctrl+D" };
+        M_Clear = new ToolStripMenuItem("Clear selected") { ShortcutKeyDisplayString = "Del" };
+        M_SelectAll = new ToolStripMenuItem("Select all") { ShortcutKeyDisplayString = "Ctrl+A" };
+        M_Undo = new ToolStripMenuItem("Undo") { ShortcutKeyDisplayString = "Ctrl+Z" };
+        M_Copy.Click += (_, _) => BagCopy(cut: false);
+        M_Cut.Click += (_, _) => BagCopy(cut: true);
+        M_Paste.Click += (_, _) => BagPaste(intoEmpty: false);
+        M_PasteEmpty.Click += (_, _) => BagPaste(intoEmpty: true);
+        M_Duplicate.Click += (_, _) => BagDuplicate();
+        M_Clear.Click += (_, _) => BagClear();
+        M_SelectAll.Click += (_, _) => DGV_Items.SelectAll();
+        M_Undo.Click += (_, _) => BagUndoLast();
+        BagMenu = new ContextMenuStrip();
+        BagMenu.Items.AddRange([M_Copy, M_Cut, M_Paste, M_PasteEmpty, new ToolStripSeparator(), M_Duplicate, M_Clear, new ToolStripSeparator(), M_SelectAll, M_Undo]);
+        BagMenu.Opening += (_, _) =>
+        {
+            var has = SAV != null;
+            M_Copy.Enabled = M_Cut.Enabled = M_Duplicate.Enabled = M_Clear.Enabled = M_SelectAll.Enabled = has;
+            M_Paste.Enabled = M_PasteEmpty.Enabled = has && SlotClipboard.HasItems;
+            M_Undo.Enabled = has && BagUndo.CanUndo;
+        };
+        DGV_Items.ContextMenuStrip = BagMenu;
+        DGV_Items.RowsDropped += Bag_RowsDropped;
+        DragGrid.ForwardEnter = (s, e) => Main_DragEnter(s!, e);
+        DragGrid.ForwardDrop = (s, e) => Main_DragDrop(s!, e);
+        SlotClipboard.Changed += (_, _) => B_Paste.Enabled = SAV != null && SlotClipboard.HasItems;
+    }
+
+    private int BagEnd => InventoryStart == 0 ? SaveLayout.MainInventoryCount : SAV!.Common.Inventory.Length;
+
+    private List<int> BagSelectedSlots()
+    {
+        var list = DGV_Items.SelectedRows.Cast<DataGridViewRow>().Select(z => (int)z.Tag!).OrderBy(z => z).ToList();
+        if (list.Count == 0)
+            list.Add(SelectedSlot);
+        return list;
+    }
+
+    /// <summary>Applies what is typed in the form to the current slot. False if the form has an error.</summary>
+    private bool CommitForm()
+    {
+        try
+        {
+            SaveSlot();
+            return true;
+        }
+        catch (ArgumentException ex)
+        {
+            ShowError(Loc.Msg(ex.Message));
+            return false;
+        }
+    }
+
+    /// <summary>Slots were dragged with the mouse onto another slot: move them (swap if something is there), or copy with Ctrl.</summary>
+    private void Bag_RowsDropped(IReadOnlyList<DataGridViewRow> sources, DataGridViewRow target, bool copy)
+    {
+        if (SAV == null || !CommitForm())
             return;
-        SAV.Common.Inventory[SelectedSlot].Set(0, 0);
-        RefreshSlot();
+        var inventory = SAV.Common.Inventory;
+        var valid = DGV_Items.Rows.Cast<DataGridViewRow>().Select(z => (int)z.Tag!).OrderBy(z => z).ToList();
+        var plan = SlotMove.Plan(sources.Select(z => (int)z.Tag!).ToList(), (int)target.Tag!, valid, copy,
+            slot => (inventory[slot].RawValue, inventory[slot].Count), out var needed, out var available);
+        if (plan == null)
+        {
+            L_Status.Text = Loc.F("There are not enough slots from there: {0} needed, {1} available. Nothing was moved.", needed, available);
+            return;
+        }
+        if (plan.Writes.Count == 0)
+            return;
+        BagApply(plan.Writes);
+        BagSelect(plan.Targets);
+        L_Status.Text = copy ? Loc.F("Copied {0} slot(s) by dragging.", sources.Count) : Loc.F("Moved {0} slot(s) by dragging.", sources.Count);
+    }
+
+    private void BagSelect(IReadOnlyList<int> slots)
+    {
+        if (slots.Count == 0)
+            return;
+        Loading = true;
+        try
+        {
+            DGV_Items.ClearSelection();
+            var rows = DGV_Items.Rows.Cast<DataGridViewRow>().ToDictionary(z => (int)z.Tag!);
+            DGV_Items.CurrentCell = rows[slots[0]].Cells[2];
+            foreach (var slot in slots)
+            {
+                if (rows.TryGetValue(slot, out var row))
+                    row.Selected = true;
+            }
+            SelectedSlot = slots[0];
+        }
+        finally { Loading = false; }
         LoadSlot();
     }
 
-    private void CB_Item_SelectedIndexChanged(object sender, EventArgs e)
+    /// <summary>Writes the slots, remembering how they were so Undo can bring them back.</summary>
+    private void BagApply(IReadOnlyList<(int Slot, uint Raw, byte Count)> writes)
     {
-        if (Loading || CB_Item.SelectedItem is not ItemInfo item)
+        if (SAV == null || writes.Count == 0)
+            return;
+        var inventory = SAV.Common.Inventory;
+        var before = writes.Select(z => z.Slot).Distinct().Select(slot => new SlotState(slot, inventory[slot].RawValue, inventory[slot].Count)).ToList();
+        foreach (var (slot, raw, count) in writes)
+        {
+            // The whole raw value is copied, so color and pattern come along.
+            inventory[slot].RawValue = raw;
+            inventory[slot].Count = count;
+            UpdateRowCells(slot);
+        }
+        BagUndo.Push(InventoryStart, before);
+        SortInventory();
+    }
+
+    private void BagCopy(bool cut)
+    {
+        if (SAV == null)
+            return;
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        var inventory = SAV.Common.Inventory;
+        var slots = selection.Where(z => !inventory[z].IsEmpty).ToList();
+        if (slots.Count == 0)
+        {
+            L_Status.Text = Loc.T("Nothing to copy, the selected slots are empty.");
+            return;
+        }
+        SlotClipboard.Set(slots.Select(z => (z, inventory[z].RawValue, inventory[z].Count)));
+        if (cut)
+        {
+            BagApply(slots.Select(z => (z, 0u, (byte)0)).ToList());
+            BagSelect(slots);
+        }
+        L_Status.Text = Loc.F(cut ? "Cut {0} slot(s)." : "Copied {0} slot(s).", slots.Count);
+    }
+
+    private void BagPaste(bool intoEmpty)
+    {
+        if (SAV == null)
+            return;
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        if (!SlotClipboard.HasItems)
+        {
+            L_Status.Text = Loc.T("Nothing to paste. Copy or cut some slots first.");
+            return;
+        }
+        var inventory = SAV.Common.Inventory;
+        var start = selection[0];
+        var end = BagEnd;
+        var clip = SlotClipboard.Items;
+        var writes = new List<(int Slot, uint Raw, byte Count)>();
+        if (intoEmpty)
+        {
+            var empties = Enumerable.Range(start, end - start).Concat(Enumerable.Range(InventoryStart, start - InventoryStart)).Where(z => inventory[z].IsEmpty).ToList();
+            if (empties.Count < clip.Count)
+            {
+                L_Status.Text = Loc.F("There are not enough empty slots: {0} needed, {1} free. Nothing was changed.", clip.Count, empties.Count);
+                return;
+            }
+            for (int i = 0; i < clip.Count; i++)
+                writes.Add((empties[i], clip[i].Raw, clip[i].Count));
+        }
+        else
+        {
+            if (start + SlotClipboard.Span >= end)
+            {
+                L_Status.Text = Loc.F("It does not fit: the group needs {0} slots from slot {1}, but this one ends at slot {2}. Nothing was pasted.",
+                    SlotClipboard.Span + 1, SlotNumber(start), end - InventoryStart);
+                return;
+            }
+            writes.AddRange(clip.Select(z => (start + z.Offset, z.Raw, z.Count)));
+        }
+        BagApply(writes);
+        var slots = writes.Select(z => z.Slot).Distinct().OrderBy(z => z).ToList();
+        BagSelect(slots);
+        L_Status.Text = Loc.F("Pasted {0} slot(s) starting at slot {1}.", writes.Count, SlotNumber(slots[0]));
+    }
+
+    private void BagDuplicate()
+    {
+        if (SAV == null)
+            return;
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        var inventory = SAV.Common.Inventory;
+        var sources = selection.Where(z => !inventory[z].IsEmpty).ToList();
+        if (sources.Count == 0)
+        {
+            L_Status.Text = Loc.T("Nothing to duplicate, the selected slots are empty.");
+            return;
+        }
+        var empties = Enumerable.Range(InventoryStart, BagEnd - InventoryStart).Where(z => inventory[z].IsEmpty).ToList();
+        if (empties.Count < sources.Count)
+        {
+            L_Status.Text = Loc.F("There are not enough empty slots: {0} needed, {1} free. Nothing was changed.", sources.Count, empties.Count);
+            return;
+        }
+        var writes = sources.Select((slot, i) => (empties[i], inventory[slot].RawValue, inventory[slot].Count)).ToList();
+        BagApply(writes);
+        BagSelect(writes.Select(z => z.Item1).OrderBy(z => z).ToList());
+        L_Status.Text = Loc.F("Duplicated {0} slot(s).", writes.Count);
+    }
+
+    private void BagClear()
+    {
+        if (SAV == null)
+            return;
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        var inventory = SAV.Common.Inventory;
+        var slots = selection.Where(z => !inventory[z].IsEmpty).ToList();
+        if (slots.Count == 0)
+        {
+            L_Status.Text = Loc.T("Slot emptied.");
+            return;
+        }
+        BagApply(slots.Select(z => (z, 0u, (byte)0)).ToList());
+        BagSelect(slots);
+        L_Status.Text = Loc.F("Cleared {0} slot(s).", slots.Count);
+    }
+
+    private void BagUndoLast()
+    {
+        if (SAV == null)
+            return;
+        if (!BagUndo.TryPop(out var bar, out var states))
+        {
+            L_Status.Text = Loc.T("Nothing to undo.");
+            return;
+        }
+        var inventory = SAV.Common.Inventory;
+        foreach (var state in states)
+        {
+            inventory[state.Slot].RawValue = state.Raw;
+            inventory[state.Slot].Count = state.Count;
+        }
+        if (bar != InventoryStart)
+            CB_Inventory.SelectedIndex = bar == 0 ? 0 : 1;
+        else
+        {
+            foreach (var state in states)
+                UpdateRowCells(state.Slot);
+            SortInventory();
+        }
+        BagSelect(states.Select(z => z.Slot).OrderBy(z => z).ToList());
+        L_Status.Text = Loc.F("Undone: {0} slot(s) restored.", states.Length);
+    }
+
+    private void DGV_Items_CellMouseDown(object? sender, DataGridViewCellMouseEventArgs e)
+    {
+        // A right-click on a slot outside the selection selects that slot, like in Explorer.
+        if (e.Button != MouseButtons.Right || e.RowIndex < 0 || SAV == null || DGV_Items.Rows[e.RowIndex].Selected)
+            return;
+        DGV_Items.ClearSelection();
+        DGV_Items.CurrentCell = DGV_Items.Rows[e.RowIndex].Cells[2];
+        DGV_Items.Rows[e.RowIndex].Selected = true;
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        // Only while the slot list has the focus, so text fields keep their own Ctrl+C / Ctrl+V.
+        if (SAV != null && DGV_Items.Focused)
+        {
+            switch (keyData)
+            {
+                case Keys.Delete: BagClear(); return true;
+                case Keys.Control | Keys.C: BagCopy(cut: false); return true;
+                case Keys.Control | Keys.X: BagCopy(cut: true); return true;
+                case Keys.Control | Keys.V: BagPaste(intoEmpty: false); return true;
+                case Keys.Control | Keys.Shift | Keys.V: BagPaste(intoEmpty: true); return true;
+                case Keys.Control | Keys.D: BagDuplicate(); return true;
+                case Keys.Control | Keys.Z: BagUndoLast(); return true;
+                case Keys.Control | Keys.A: DGV_Items.SelectAll(); return true;
+            }
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    // ---- Interface language (program texts only, never the item names) ----
+
+    private void Menu_UiLanguage_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (Menu_UiLanguage.SelectedIndex < 0)
+            return;
+        Loc.Set(Menu_UiLanguage.SelectedIndex == 1);
+        Loc.SaveSetting();
+        ApplyUiLanguage();
+    }
+
+    private void ApplyUiLanguage()
+    {
+        var loading = Loading;
+        Loading = true;
+        try
+        {
+            var inventory = CB_Inventory.SelectedIndex;
+            CB_Inventory.Items.Clear();
+            CB_Inventory.Items.AddRange([Loc.T("Main inventory"), Loc.T("Secondary bar")]);
+            CB_Inventory.SelectedIndex = Math.Max(0, inventory);
+        }
+        finally { Loading = loading; }
+        Loc.Apply(this);
+        Bar_Search.RefreshLanguage();
+        Menu_Language.ToolTipText = Loc.T("Portuguese item and text names come from the fan translation by LucianoNeo (github.com/LucianoNeo/pokemon-pokopia-pt-br).");
+        LayoutRight();
+        FixPlayerHeader();
+        Loc.Apply(BagMenu);
+        Editor_Storage.RefreshUiLanguage();
+        Editor_Catalogue.RefreshUiLanguage();
+        Editor_Photos.RefreshUiLanguage();
+        // These redraw their own status lines and titles in the chosen language.
+        Editor_Villagers.RefreshLanguage();
+        Editor_Map.RefreshLanguage();
+        Editor_Skills.RefreshLanguage();
+        Editor_Reactions.RefreshLanguage();
+        Editor_Flags.RefreshLanguage();
+        if (SAV != null)
+        {
+            Editor_Skills.RefreshValues();
+            Editor_Reactions.RefreshValues();
+            Editor_Flags.RefreshValues();
+        }
+        L_Catalog.Text = Loc.F("{0:N0} items are available", Items.Length - 1);
+        UpdateSlotLabel();
+        UpdateStatus();
+    }
+
+    private static int SlotNumber(int slotIndex) => slotIndex < SaveLayout.MainInventoryCount ? slotIndex + 1 : slotIndex + 1 - SaveLayout.MainInventoryCount;
+
+    private void Bar_Search_ChosenChanged(object? sender, EventArgs e)
+    {
+        if (Loading || Bar_Search.Chosen is not ItemInfo item)
             return;
         if (item.Value == 0)
             NUD_Count.Value = 0;
@@ -333,19 +756,124 @@ public partial class Main : Form
         }
     }
 
-    private void CB_Item_DrawItem(object sender, DrawItemEventArgs e)
+    /// <summary>The save exactly as it was when it was opened, kept only to show what changed.</summary>
+    private SaveFolder? Baseline;
+
+    /// <summary>Puts what is still typed in the editors into the save. Returns false when the person cancels.</summary>
+    private bool CommitEditors(bool everything)
     {
-        e.DrawBackground();
-        if (e.Index < 0 || CB_Item.Items[e.Index] is not ItemInfo item)
+        ValidateChildren();
+        SaveSlot();
+        if (everything)
+        {
+            Editor_Villagers.SaveChanges();
+            try { Editor_Map.SaveChanges(); }
+            catch (ArgumentException mapError)
+            {
+                // A click on the Map tab can leave a pending move that does not fit. Let the person choose.
+                var message = Loc.F("The Map tab has a change that cannot be applied:\r\n\r\n{0}\r\n\r\nExport without that change?", Loc.Msg(mapError.Message));
+                if (MessageBox.Show(this, message, "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                    return false;
+            }
+            Editor_Skills.SaveChanges();
+            Editor_Reactions.SaveChanges();
+            Editor_Flags.SaveChanges();
+        }
+        if (SAV!.Common.LifeCoinsEditable && NUD_LifeCoins.Value != SAV.Common.LifeCoins)
+            SAV.Common.LifeCoins = (int)NUD_LifeCoins.Value;
+        if (TB_Name.Text != SAV.Common.PlayerName)
+            SAV.Common.PlayerName = TB_Name.Text;
+        return true;
+    }
+
+    private string ItemText(uint raw, byte count)
+    {
+        var id = (ushort)(raw & Item.ItemIdMask);
+        if (id == 0 || count == 0)
+            return Loc.T("empty");
+        var name = GameInfo.Strings.ItemDataSource.FirstOrDefault(z => z.Value == id)?.Text ?? id.ToString();
+        return $"{name} x{count}";
+    }
+
+    /// <summary>A plain-language list of what changed since the save was opened.</summary>
+    private string BuildChangeSummary()
+    {
+        if (SAV == null || Baseline == null)
+            return string.Empty;
+        SaveComparison diff;
+        var previous = Cursor;
+        Cursor = Cursors.WaitCursor;
+        try { diff = SaveComparison.Compare(Baseline, SAV, true); }
+        finally { Cursor = previous; }
+        var lines = new List<string>();
+        if (diff.OldName != null)
+            lines.Add(Loc.F("Player name: {0} -> {1}", diff.OldName, diff.NewName!));
+        if (diff.OldCoins != null)
+            lines.Add(Loc.F("Life coins: {0} -> {1}", diff.OldCoins, diff.NewCoins!));
+        if (diff.Bag.Count != 0)
+        {
+            lines.Add(Loc.F("Bag: {0} slot(s) changed.", diff.Bag.Count));
+            foreach (var change in diff.Bag.Take(8))
+                lines.Add("      " + Loc.F("slot {0}: {1} -> {2}", change.Slot + 1, ItemText(change.OldRaw, change.OldCount), ItemText(change.NewRaw, change.NewCount)));
+            if (diff.Bag.Count > 8)
+                lines.Add("      " + Loc.F("... and {0} more.", diff.Bag.Count - 8));
+        }
+        if (diff.Boxes.Count != 0)
+        {
+            lines.Add(Loc.F("Big storage boxes: {0} box(es) changed.", diff.Boxes.Count));
+            foreach (var change in diff.Boxes.Take(12))
+                lines.Add("      " + Loc.F("box {0}: {1} slot(s) changed", change.Box, change.Slots));
+            if (diff.Boxes.Count > 12)
+                lines.Add("      " + Loc.F("... and {0} more.", diff.Boxes.Count - 12));
+        }
+        if (diff.BoxesSkipped)
+            lines.Add(Loc.T("The big storage boxes could not be compared."));
+        if (lines.Count == 0)
+            lines.Add(Loc.T("No changes found in the player, the bag or the big storage boxes."));
+        lines.Add(string.Empty);
+        lines.Add(Loc.T("Changes to the map, villagers, skills, flags, photos and catalogue are not listed here."));
+        return string.Join("\r\n", lines);
+    }
+
+    private void ReloadAfterExport()
+    {
+        Editor_Villagers.LoadSave(SAV!.Common);
+        Editor_Map.LoadSave(SAV);
+        Editor_Skills.LoadSave(SAV.Common);
+        Editor_Reactions.LoadSave(SAV.Common);
+        Editor_Flags.LoadSave(SAV.Common);
+        Editor_Photos.LoadSave(SAV);
+        Editor_Catalogue.LoadSave(SAV.Common);
+        Editor_Storage.LoadSave(SAV);
+        Text = $"PokoHex / {Path.GetFileName(SAV.Folder)}";
+        LoadSlot();
+    }
+
+    private void Menu_About_Click(object? sender, EventArgs e)
+    {
+        var text = Loc.T("PokoHex - modified version (fork)")
+            + "\r\n\r\n" + Loc.T("Modifications by Willian de Lima, with the help of artificial intelligence (Claude, by Anthropic).")
+            + "\r\n\r\n" + Loc.T("This program is a modification (fork) of PokoHex by berichan:")
+            + "\r\ngithub.com/berichan/PokoHex  (GPL-3.0)"
+            + "\r\n\r\n" + Loc.T("Portuguese (Brazil) item and text names: fan translation by LucianoNeo:")
+            + "\r\ngithub.com/LucianoNeo/pokemon-pokopia-pt-br"
+            + "\r\n\r\n" + Loc.T("Pokopia is a game by Nintendo / Game Freak / Koei Tecmo / The Pokémon Company. This is an unofficial tool.");
+        MessageBox.Show(this, text, Loc.T("Credits"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void Menu_Compare_Click(object sender, EventArgs e)
+    {
+        if (SAV == null || Baseline == null)
             return;
-        var size = e.Bounds.Height - 4;
-        var image = ItemSprite.GetItemSprite(item.Value);
-        if (image != null)
-            e.Graphics.DrawImage(image, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size));
-        var bounds = new Rectangle(e.Bounds.Left + size + 6, e.Bounds.Top, e.Bounds.Width - size - 6, e.Bounds.Height);
-        TextRenderer.DrawText(e.Graphics, item.Display, e.Font ?? CB_Item.Font, bounds, e.ForeColor,
-            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
-        e.DrawFocusRectangle();
+        try
+        {
+            CommitEditors(false);
+            MessageBox.Show(this, Loc.T("Changes since the save was opened:") + "\r\n\r\n" + BuildChangeSummary(), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException)
+        {
+            ShowError(Loc.Msg(ex.Message));
+        }
     }
 
     private void Menu_Export_Click(object sender, EventArgs e)
@@ -354,37 +882,81 @@ public partial class Main : Form
             return;
         try
         {
-            ValidateChildren();
-            SaveSlot();
-            Editor_Villagers.SaveChanges();
-            Editor_Map.SaveChanges();
-            Editor_Skills.SaveChanges();
-            Editor_Reactions.SaveChanges();
-            Editor_Flags.SaveChanges();
-            if (SAV.Common.LifeCoinsEditable && NUD_LifeCoins.Value != SAV.Common.LifeCoins)
-                SAV.Common.LifeCoins = (int)NUD_LifeCoins.Value;
-            if (TB_Name.Text != SAV.Common.PlayerName)
-                SAV.Common.PlayerName = TB_Name.Text;
-            using var dialog = new FolderBrowserDialog { Description = "Select a new, empty folder for the edited save", UseDescriptionForTitle = true };
+            if (!CommitEditors(true))
+                return;
+            var summary = Loc.T("Changes since the save was opened:") + "\r\n\r\n" + BuildChangeSummary() + "\r\n\r\n" + Loc.T("Choose the folder and export?");
+            if (MessageBox.Show(this, summary, "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            using var dialog = new FolderBrowserDialog { Description = Loc.T("Select a new, empty folder for the edited save, or the same folder to write over it (a backup is made)"), UseDescriptionForTitle = true };
+            dialog.SelectedPath = SAV.Folder;
             if (dialog.ShowDialog() != DialogResult.OK)
                 return;
+            if (SameFolder(dialog.SelectedPath, SAV.Folder))
+            {
+                // The same folder is allowed: the old files are backed up first.
+                WriteInPlace(true);
+                return;
+            }
             SAV.Export(dialog.SelectedPath);
             SAV = SaveFolder.Read(dialog.SelectedPath);
-            Editor_Villagers.LoadSave(SAV.Common);
-            Editor_Map.LoadSave(SAV);
-            Editor_Skills.LoadSave(SAV.Common);
-            Editor_Reactions.LoadSave(SAV.Common);
-            Editor_Flags.LoadSave(SAV.Common);
-            Editor_Photos.LoadSave(SAV);
-            Editor_Catalogue.LoadSave(SAV.Common);
-            Text = $"PokoHex / {Path.GetFileName(SAV.Folder)}";
-            LoadSlot();
-            L_Status.Text = $"Exported to {dialog.SelectedPath}";
-            MessageBox.Show(this, "The edited save was exported and verified.", "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ReloadAfterExport();
+            L_Status.Text = Loc.F("Exported to {0}", dialog.SelectedPath);
+            MessageBox.Show(this, Loc.T("The edited save was exported and verified.") + "\r\n\r\n" + Loc.T("Next time you can use File > Save to the same folder (with backup)."), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException or UnauthorizedAccessException)
         {
-            ShowError(ex.Message);
+            ShowError(Loc.Msg(ex.Message));
+        }
+    }
+
+    private static bool SameFolder(string a, string b) =>
+        Path.GetFullPath(a).TrimEnd(Path.DirectorySeparatorChar).Equals(Path.GetFullPath(b).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Writes the edited save over the folder it was read from. The old files go to a backup folder first.</summary>
+    private void WriteInPlace(bool confirm)
+    {
+        var target = SAV!.Folder;
+        if (confirm && MessageBox.Show(this, Loc.F("Write the changes over this folder?\r\n{0}\r\n\r\nThe old files are copied to a backup folder first.", target),
+                "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return;
+        var result = SAV.ExportInPlace(target);
+        SAV = SaveFolder.Read(target);
+        ReloadAfterExport();
+        if (result.FilesWritten == 0)
+        {
+            L_Status.Text = Loc.T("Nothing changed in the folder.");
+            MessageBox.Show(this, Loc.T("Nothing changed in the folder, so no file was written."), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        L_Status.Text = Loc.F("Saved over {0}", target);
+        var text = Loc.F("The edited save was written over the folder and verified. Files written: {0}.", result.FilesWritten);
+        if (result.BackupFolder != null)
+            text += "\r\n\r\n" + Loc.F("The old files were saved in:\r\n{0}", result.BackupFolder);
+        MessageBox.Show(this, text, "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void Menu_ExportAgain_Click(object sender, EventArgs e)
+    {
+        if (SAV == null)
+            return;
+        try
+        {
+            if (!Directory.Exists(SAV.Folder))
+            {
+                ShowError(Loc.F("The save folder is not there anymore:\r\n{0}", SAV.Folder));
+                return;
+            }
+            if (!CommitEditors(true))
+                return;
+            var summary = Loc.T("Changes since the save was opened:") + "\r\n\r\n" + BuildChangeSummary() + "\r\n\r\n" +
+                Loc.F("Write the changes over this folder?\r\n{0}\r\n\r\nThe old files are copied to a backup folder first.", SAV.Folder);
+            if (MessageBox.Show(this, summary, "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            WriteInPlace(false);
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            ShowError(Loc.Msg(ex.Message));
         }
     }
 
@@ -403,10 +975,10 @@ public partial class Main : Form
 
     private void UpdateStatus()
     {
-        L_Status.Text = SAV == null ? "Open a save folder to begin." : $"Loaded: {SAV.Common.PlayerName}.";
+        L_Status.Text = SAV == null ? Loc.T("Open a save folder to begin.") : Loc.F("Loaded: {0}.", SAV.Common.PlayerName);
     }
 
-    private bool ConfirmDiscard() => !HasChanges || MessageBox.Show(this, "Discard changes to the opened save?", "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+    private bool ConfirmDiscard() => !HasChanges || MessageBox.Show(this, Loc.T("Discard changes to the opened save?"), "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     private void ShowError(string message) => MessageBox.Show(this, message, "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Error);
     private void Main_FormClosing(object sender, FormClosingEventArgs e) => e.Cancel = !ConfirmDiscard();
     private void Menu_Exit_Click(object sender, EventArgs e) => Close();

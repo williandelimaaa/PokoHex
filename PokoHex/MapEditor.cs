@@ -41,7 +41,7 @@ public partial class MapEditor : UserControl
     private static string GetAreaName(int area)
     {
         var names = GameInfo.Strings.arealist;
-        return (uint)area < names.Length && names[area].Length != 0 ? $"{names[area]} ({area})" : $"Area {area}";
+        return (uint)area < names.Length && names[area].Length != 0 ? $"{names[area]} ({area})" : Loc.F("Area {0}", area);
     }
 
     private static string GetItemName(ushort item)
@@ -106,11 +106,11 @@ public partial class MapEditor : UserControl
                 Chunk = ((ItemInfo)CB_Chunk.SelectedItem!).Value;
                 BindInteriors(0);
             }
-            L_Count.Text = Stage == null ? "No areas are available." : $"{Stage.Parts.Length:N0} placed objects";
+            L_Count.Text = Stage == null ? Loc.T("No areas are available.") : Loc.F("{0:N0} placed objects", Stage.Parts.Length);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException)
         {
-            L_Count.Text = ex.Message;
+            L_Count.Text = Loc.Msg(ex.Message);
         }
         finally { Loading = false; }
         CB_Chunk.Enabled = Stage != null;
@@ -136,7 +136,7 @@ public partial class MapEditor : UserControl
             LB_Parts.SelectedIndex = first >= 0 ? first : 0;
         }
         SelectedPart = (LB_Parts.SelectedItem as MapEntry)?.Part;
-        L_Count.Text = Stage == null ? "No areas are available." : $"{entries.Length:N0} of {Stage.Parts.Length:N0} placed objects";
+        L_Count.Text = Stage == null ? Loc.T("No areas are available.") : Loc.F("{0:N0} of {1:N0} placed objects", entries.Length, Stage.Parts.Length);
         Loading = false;
         LoadPart(center);
     }
@@ -189,7 +189,7 @@ public partial class MapEditor : UserControl
         try { SaveChanges(); return true; }
         catch (ArgumentException ex)
         {
-            MessageBox.Show(this, ex.Message, "Map", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, Loc.Msg(ex.Message), Loc.T("Map"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return false;
         }
     }
@@ -207,9 +207,9 @@ public partial class MapEditor : UserControl
                 : Stage.GetDisplayBounds(SelectedPart);
             PB_Item.Image = ItemSprite.GetItemSprite(info.ItemId);
             L_Item.Text = GetItemName(info.ItemId);
-            L_Details.Text = $"Item {info.ItemId:D4} / Part {info.Value:D4}\r\nSize: {bounds.Width} X, {bounds.Height} Y, {bounds.Depth} Z";
+            L_Details.Text = $"Item {info.ItemId:D4} / Part {info.Value:D4}\r\n" + Loc.F("Size: {0} X, {1} Y, {2} Z", bounds.Width, bounds.Height, bounds.Depth);
             var error = Stage.GetEditError(SelectedPart, choice.Value, (int)NUD_X.Value, (int)NUD_Y.Value, (int)NUD_Z.Value, CB_Direction.SelectedIndex);
-            L_EditStatus.Text = error ?? (HasChanges ? "Press Set to place." : "Right-click a map cell to position this object, then press Set.");
+            L_EditStatus.Text = error != null ? Loc.Msg(error) : Loc.T(HasChanges ? "Press Set to place." : "Right-click a map cell to position this object, then press Set.");
             L_EditStatus.ForeColor = error == null ? SystemColors.ControlText : SystemColors.GrayText;
             B_Set.Enabled = error == null && HasChanges;
         }
@@ -458,7 +458,7 @@ public partial class MapEditor : UserControl
     private void PB_Map_MouseMove(object sender, MouseEventArgs e)
     {
         if (GetMapPosition(e.Location, out var x, out var z))
-            L_Coordinates.Text = $"X: {x}  Y: {NUD_Height.Value}  Z: {z}     Click to select; right-click to position. Blue: selected. Green/red: pending footprint.";
+            L_Coordinates.Text = $"X: {x}  Y: {NUD_Height.Value}  Z: {z}     " + Loc.T("Click to select; right-click to position. Blue: selected. Green/red: pending footprint.");
     }
 
     private void PB_Map_MouseDown(object sender, MouseEventArgs e)

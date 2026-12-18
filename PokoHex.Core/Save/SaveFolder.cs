@@ -106,6 +106,56 @@ public sealed class SaveFolder
         }
     }
 
+    /// <summary>Result of <see cref="ExportInPlace"/>.</summary>
+    public sealed record InPlaceResult(int FilesWritten, string? BackupFolder);
+
+    /// <summary>
+    /// Writes the edited save over an earlier export. Only the files that really changed are written,
+    /// and the old version of each one is copied first to a new folder next to the destination.
+    /// </summary>
+    public InPlaceResult ExportInPlace(string destination)
+    {
+        destination = Path.GetFullPath(destination).TrimEnd(Path.DirectorySeparatorChar);
+        if (!File.Exists(Path.Combine(destination, "G00", "CMNDAT.BIN")) || !Directory.Exists(Path.Combine(destination, "S00")))
+            throw new IOException("The folder to export again is no longer a save folder.");
+        var files = ExportFiles();
+        var changed = new List<KeyValuePair<string, byte[]>>();
+        foreach (var file in files)
+        {
+            var target = Path.Combine(destination, file.Key);
+            if (!File.Exists(target) || !File.ReadAllBytes(target).AsSpan().SequenceEqual(file.Value))
+                changed.Add(file);
+        }
+        if (changed.Count == 0)
+            return new InPlaceResult(0, null);
+
+        string? backup = null;
+        if (changed.Any(z => File.Exists(Path.Combine(destination, z.Key))))
+        {
+            backup = destination + "-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+            for (int n = 2; Directory.Exists(backup); n++)
+                backup = destination + "-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + n;
+            foreach (var (relative, _) in changed)
+            {
+                var old = Path.Combine(destination, relative);
+                if (!File.Exists(old))
+                    continue;
+                var copy = Path.Combine(backup, relative);
+                Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+                File.Copy(old, copy);
+            }
+        }
+        foreach (var (relative, data) in changed)
+        {
+            var target = Path.Combine(destination, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            var temp = target + ".pokohex-tmp";
+            File.WriteAllBytes(temp, data);
+            File.Move(temp, target, true);
+        }
+        return new InPlaceResult(changed.Count, backup);
+    }
+
     public Dictionary<string, byte[]> ExportFiles()
     {
         var common = Common.Write();

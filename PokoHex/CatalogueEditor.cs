@@ -13,6 +13,7 @@ public partial class CatalogueEditor : UserControl
     private CatalogueType View => (CatalogueType)CB_View.SelectedIndex;
     private int SelectedEntry => Selection[(int)View];
     private ItemInfo[] Entries = [];
+    private ToolTip Tips = null!;
 
     public CatalogueEditor()
     {
@@ -37,12 +38,27 @@ public partial class CatalogueEditor : UserControl
         LoadEntries();
     }
 
+    /// <summary>Called when the program's own language changes.</summary>
+    public void RefreshUiLanguage()
+    {
+        var wasLoading = Loading;
+        Loading = true;
+        var index = CB_View.SelectedIndex;
+        CB_View.Items.Clear();
+        CB_View.Items.AddRange([Loc.T("Pokédex"), Loc.T("Habitats"), Loc.T("Crafting"), Loc.T("Cooking")]);
+        CB_View.SelectedIndex = Math.Max(0, index);
+        Loading = wasLoading;
+        Tips.SetToolTip(B_All, Loc.T("Applies to the whole selected catalogue."));
+        RefreshValues();
+        LoadEntry();
+    }
+
     public void RefreshValues()
     {
         if (SAV == null)
             return;
         foreach (DataGridViewRow row in DGV_Entries.Rows)
-            row.Cells[3].Value = CatalogueInfo.GetStatus(View, SAV.GetState(View, (int)row.Tag!));
+            row.Cells[3].Value = Loc.T(CatalogueInfo.GetStatus(View, SAV.GetState(View, (int)row.Tag!)));
         LoadEntry();
     }
 
@@ -57,7 +73,7 @@ public partial class CatalogueEditor : UserControl
             {
                 if (!entry.Text.Contains(search, StringComparison.CurrentCultureIgnoreCase) && !entry.Value.ToString().Contains(search))
                     continue;
-                var row = DGV_Entries.Rows[DGV_Entries.Rows.Add(CatalogueSprite.GetSprite(View, entry.Value)!, entry.Value, entry.Text, CatalogueInfo.GetStatus(View, SAV.GetState(View, entry.Value)))];
+                var row = DGV_Entries.Rows[DGV_Entries.Rows.Add(CatalogueSprite.GetSprite(View, entry.Value)!, entry.Value, entry.Text, Loc.T(CatalogueInfo.GetStatus(View, SAV.GetState(View, entry.Value))))];
                 row.Tag = (int)entry.Value;
             }
         }
@@ -72,20 +88,20 @@ public partial class CatalogueEditor : UserControl
     private void LoadEntry()
     {
         var valid = SAV != null && SelectedEntry > 0;
-        GB_Entry.Text = CatalogueInfo.GetTitle(View);
+        GB_Entry.Text = Loc.T(CatalogueInfo.GetTitle(View));
         L_Name.Text = valid ? CatalogueInfo.GetName(View, SelectedEntry) : string.Empty;
-        L_State.Text = valid ? CatalogueInfo.GetStatus(View, SAV!.GetState(View, SelectedEntry)) : string.Empty;
+        L_State.Text = valid ? Loc.T(CatalogueInfo.GetStatus(View, SAV!.GetState(View, SelectedEntry))) : string.Empty;
         PB_Entry.Image = valid ? CatalogueSprite.GetSprite(View, SelectedEntry) : null;
-        B_Unlock.Text = CatalogueInfo.GetAction(View);
-        B_All.Text = CatalogueInfo.GetAction(View, true);
+        B_Unlock.Text = Loc.T(CatalogueInfo.GetAction(View));
+        B_All.Text = Loc.T(CatalogueInfo.GetAction(View, true));
         B_Partial.Visible = View is CatalogueType.Pokedex or CatalogueType.Habitats;
-        B_Partial.Text = View == CatalogueType.Pokedex ? "Mark seen" : "Discover";
+        B_Partial.Text = Loc.T(View == CatalogueType.Pokedex ? "Mark seen" : "Discover");
         B_Unlock.Enabled = valid && SAV!.CanUnlock(View, SelectedEntry);
         B_Partial.Enabled = valid && SAV!.CanUnlock(View, SelectedEntry, true);
         B_All.Enabled = SAV != null && Entries.Any(z => SAV.CanUnlock(View, z.Value));
         B_Undo.Enabled = SAV?.CanUndo == true;
         B_Redo.Enabled = SAV?.CanRedo == true;
-        L_Count.Text = SAV == null ? "Catalogue isn’t available for this save version." : $"{DGV_Entries.Rows.Count} of {Entries.Length} entries · {Entries.Count(z => SAV.GetState(View, z.Value) == 2)} complete";
+        L_Count.Text = SAV == null ? Loc.T("Catalogue isn’t available for this save version.") : Loc.F("{0} of {1} entries · {2} complete", DGV_Entries.Rows.Count, Entries.Length, Entries.Count(z => SAV.GetState(View, z.Value) == 2));
     }
 
     private void DGV_Entries_CurrentCellChanged(object sender, EventArgs e)
@@ -121,7 +137,7 @@ public partial class CatalogueEditor : UserControl
             change(SAV);
             RefreshValues();
         }
-        catch (ArgumentException ex) { MessageBox.Show(this, ex.Message, "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        catch (ArgumentException ex) { MessageBox.Show(this, Loc.Msg(ex.Message), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Error); }
     }
 
     private void B_Unlock_Click(object sender, EventArgs e) => Apply(z => z.Unlock(View, SelectedEntry));
