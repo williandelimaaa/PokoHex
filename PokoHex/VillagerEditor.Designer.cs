@@ -26,6 +26,8 @@ partial class VillagerEditor
         var home = new Label();
         var set = new Button();
         TB_Search = new TextBox();
+        B_MaxAll = new Button();
+        B_NameAll = new Button();
         CB_Area = new ComboBox();
         LB_Villagers = new ListBox();
         GB_Details = new GroupBox();
@@ -50,7 +52,7 @@ partial class VillagerEditor
         split.Panel2MinSize = 320;
         split.FixedPanel = FixedPanel.Panel2;
         filter.Dock = DockStyle.Top;
-        filter.Size = new Size(540, 76);
+        filter.Size = new Size(540, 116);
         search.AutoSize = true;
         search.Location = new Point(0, 10);
         search.Text = "Search:";
@@ -68,7 +70,17 @@ partial class VillagerEditor
         CB_Area.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         CB_Area.DropDownStyle = ComboBoxStyle.DropDownList;
         CB_Area.SelectedIndexChanged += Filter_Changed;
-        filter.Controls.AddRange([search, TB_Search, area, CB_Area]);
+        B_MaxAll.Name = "B_MaxAll";
+        B_MaxAll.Text = "Max friendship (all)";
+        B_MaxAll.Location = new Point(66, 72);
+        B_MaxAll.Size = new Size(210, 32);
+        B_MaxAll.Click += B_MaxAll_Click;
+        B_NameAll.Name = "B_NameAll";
+        B_NameAll.Text = "Finish name talks (all)";
+        B_NameAll.Location = new Point(284, 72);
+        B_NameAll.Size = new Size(210, 32);
+        B_NameAll.Click += B_NameAll_Click;
+        filter.Controls.AddRange([search, TB_Search, area, CB_Area, B_MaxAll, B_NameAll]);
         LB_Villagers.Name = "LB_Villagers";
         LB_Villagers.Dock = DockStyle.Fill;
         LB_Villagers.IntegralHeight = false;
@@ -137,6 +149,8 @@ partial class VillagerEditor
     }
 
     private TextBox TB_Search = null!;
+    private Button B_MaxAll = null!;
+    private Button B_NameAll = null!;
     private ComboBox CB_Area = null!;
     private ListBox LB_Villagers = null!;
     private GroupBox GB_Details = null!;

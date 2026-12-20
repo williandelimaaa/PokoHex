@@ -57,6 +57,7 @@ public sealed class StorageEditor : UserControl
     private readonly ToolStripMenuItem M_Clear = new("Clear selected") { ShortcutKeyDisplayString = "Del" };
     private readonly ToolStripMenuItem M_SelectAll = new("Select all") { ShortcutKeyDisplayString = "Ctrl+A" };
     private readonly ToolStripMenuItem M_Undo = new("Undo") { ShortcutKeyDisplayString = "Ctrl+Z" };
+    private readonly ToolStripMenuItem M_Redo = new("Redo") { ShortcutKeyDisplayString = "Ctrl+Y" };
 
     private readonly NumericUpDown NUD_First = new();
     private readonly NumericUpDown NUD_Boxes = new();
@@ -145,7 +146,8 @@ public sealed class StorageEditor : UserControl
         M_Clear.Click += (_, _) => ClearSelected();
         M_SelectAll.Click += (_, _) => DGV_Slots.SelectAll();
         M_Undo.Click += (_, _) => UndoLast();
-        Menu.Items.AddRange([M_Copy, M_Cut, M_Paste, M_PasteEmpty, new ToolStripSeparator(), M_Duplicate, M_Clear, new ToolStripSeparator(), M_SelectAll, M_Undo]);
+        M_Redo.Click += (_, _) => RedoLast();
+        Menu.Items.AddRange([M_Copy, M_Cut, M_Paste, M_PasteEmpty, new ToolStripSeparator(), M_Duplicate, M_Clear, new ToolStripSeparator(), M_SelectAll, M_Undo, M_Redo]);
         Menu.Opening += (_, _) => UpdateMenuState();
 
         L_Slot.AutoSize = true;
@@ -611,6 +613,27 @@ public sealed class StorageEditor : UserControl
         LoadSlot();
     }
 
+    /// <summary>How many slots of the open box are free (-1 when the boxes were not read yet).</summary>
+    public int FreeSlotCount => Stage == null ? -1 : Enumerable.Range(0, StageSave.BigBoxSlots).Count(IsSlotEmpty);
+
+    /// <summary>Puts items in the free slots of the open box, in order, and returns how many were placed. Can be undone.</summary>
+    public int AddItems(IReadOnlyList<(ushort Id, byte Count)> items)
+    {
+        if (Stage == null || SAV == null)
+            return 0;
+        var empties = Enumerable.Range(0, StageSave.BigBoxSlots).Where(IsSlotEmpty).ToList();
+        var writes = items.Take(empties.Count).Select((z, i) => (empties[i], (uint)z.Id, z.Count)).ToList();
+        Apply(writes);
+        if (writes.Count != 0)
+        {
+            Loading = true;
+            try { DGV_Slots.CurrentCell = DGV_Slots.Rows[writes[0].Item1].Cells[2]; }
+            finally { Loading = false; }
+            LoadSlot();
+        }
+        return writes.Count;
+    }
+
     private bool IsSlotEmpty(int slot) => (Stage!.GetBigBoxRaw(CurrentBox, slot, out _) & Item.ItemIdMask) == 0;
 
     /// <summary>Writes the slots of the current box, remembering how they were so Undo can bring them back.</summary>
@@ -738,24 +761,51 @@ public sealed class StorageEditor : UserControl
         L_Status.Text = Loc.F("Cleared {0} slot(s).", slots.Count);
     }
 
-    private void UndoLast()
+    public bool CanUndo => Stage != null && Undo.CanUndo;
+    public bool CanRedo => Stage != null && Undo.CanRedo;
+    public bool HasStage => Stage != null;
+
+    public void UndoLast() => StepHistory(redo: false);
+
+    public void RedoLast() => StepHistory(redo: true);
+
+    /// <summary>Goes back one edit of the boxes (or forward again). The slots are put back as they were, and how they were just before is kept for the other direction.</summary>
+    private void StepHistory(bool redo)
     {
         if (Stage == null)
             return;
-        if (!Undo.TryPop(out var box, out var states))
+        int box;
+        SlotState[] states;
+        if (!(redo ? Undo.TryPopRedo(out box, out states) : Undo.TryPop(out box, out states)))
         {
-            L_Status.Text = Loc.T("Nothing to undo.");
+            L_Status.Text = Loc.T(redo ? "Nothing to redo." : "Nothing to undo.");
             return;
         }
+        var current = states.Select(z =>
+        {
+            var raw = Stage.GetBigBoxRaw(box, z.Slot, out var count);
+            return new SlotState(z.Slot, raw, count);
+        }).ToArray();
         foreach (var state in states)
             Stage.SetBigBoxRaw(box, state.Slot, state.Raw, state.Count);
+        if (redo)
+            Undo.PushUndoKeepRedo(box, current);
+        else
+            Undo.PushRedo(box, current);
         if (box != CurrentBox)
             NUD_Box.Value = box + 1;
         else
             LoadBox();
         SelectSlots(states.Select(z => z.Slot).OrderBy(z => z).ToList());
-        L_Status.Text = Loc.F("Undone: {0} slot(s) restored.", states.Length);
+        L_Status.Text = Loc.F(redo ? "Redone: {0} slot(s) changed again." : "Undone: {0} slot(s) restored.", states.Length);
     }
+
+    // Commands the Edit menu of the window uses.
+    public void CopyCommand(bool cut) => CopySelected(cut);
+    public void PasteCommand(bool intoEmpty) => PasteClipboard(intoEmpty);
+    public void DuplicateCommand() => DuplicateSelected();
+    public void ClearCommand() => ClearSelected();
+    public void SelectAllCommand() => DGV_Slots.SelectAll();
 
     private void UpdateMenuState()
     {
@@ -763,6 +813,7 @@ public sealed class StorageEditor : UserControl
         M_Copy.Enabled = M_Cut.Enabled = M_Duplicate.Enabled = M_Clear.Enabled = M_SelectAll.Enabled = has;
         M_Paste.Enabled = M_PasteEmpty.Enabled = has && SlotClipboard.HasItems;
         M_Undo.Enabled = has && Undo.CanUndo;
+        M_Redo.Enabled = has && Undo.CanRedo;
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -778,7 +829,6 @@ public sealed class StorageEditor : UserControl
                 case Keys.Control | Keys.V: PasteClipboard(intoEmpty: false); return true;
                 case Keys.Control | Keys.Shift | Keys.V: PasteClipboard(intoEmpty: true); return true;
                 case Keys.Control | Keys.D: DuplicateSelected(); return true;
-                case Keys.Control | Keys.Z: UndoLast(); return true;
                 case Keys.Control | Keys.A: DGV_Slots.SelectAll(); return true;
             }
         }

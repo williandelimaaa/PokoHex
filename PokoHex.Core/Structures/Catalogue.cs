@@ -13,8 +13,8 @@ public sealed class Catalogue(Memory<byte> pokedex, Memory<byte> habitats, Memor
     public const int RecipeCount = 1500;
     public const int RecipeSize = 6;
     public const int CookingCount = 101;
-    private readonly Stack<Change[]> Undo = [];
-    private readonly Stack<Change[]> Redo = [];
+    private readonly HistoryStack<Change[]> Undo = new();
+    private readonly HistoryStack<Change[]> Redo = new();
     private sealed record Change(Memory<byte> Target, byte[] Before, byte[] After);
     public bool CanUndo => Undo.Count != 0;
     public bool CanRedo => Redo.Count != 0;
@@ -40,6 +40,18 @@ public sealed class Catalogue(Memory<byte> pokedex, Memory<byte> habitats, Memor
         Validate(type, index);
         if (CanUnlock(type, index, partial))
             Unlock(type, [index], partial);
+    }
+
+    /// <summary>Unlocks several entries as one step (one click of Undo brings them all back). Entries that are already unlocked are skipped. Returns how many changed.</summary>
+    public int UnlockMany(CatalogueType type, IEnumerable<int> indexes, bool partial = false)
+    {
+        var ids = indexes.Distinct().Where(i =>
+        {
+            Validate(type, i);
+            return CanUnlock(type, i, partial);
+        }).ToArray();
+        Unlock(type, ids, partial);
+        return ids.Length;
     }
 
     public void UnlockAll(CatalogueType type)

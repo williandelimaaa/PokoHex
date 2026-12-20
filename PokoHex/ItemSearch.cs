@@ -47,7 +47,7 @@ public static class ItemSearch
         return sb.ToString();
     }
 
-    private static string[] Words(string folded) => folded.Split([' ', '-', '(', ')', '#', '\'', '’', ',', '.', '/', ':', '&', '"', '“', '”', '♪', '!', '?'], StringSplitOptions.RemoveEmptyEntries);
+    public static string[] Words(string folded) => folded.Split([' ', '-', '(', ')', '#', '\'', '’', ',', '.', '/', ':', '&', '"', '“', '”', '♪', '!', '?'], StringSplitOptions.RemoveEmptyEntries);
 
     private static bool IsSubsequence(string token, string text)
     {

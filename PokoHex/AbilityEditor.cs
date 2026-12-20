@@ -30,6 +30,15 @@ public partial class AbilityEditor : UserControl
         LoadWheel();
     }
 
+    /// <summary>Shows again what is in the save, without applying what is typed. Used after an undo.</summary>
+    public void ReloadValues()
+    {
+        if (SAV == null)
+            return;
+        LoadAbilities();
+        LoadWheel();
+    }
+
     private void UpdateTitles()
     {
         GB_Wheel.Text = Loc.T(Reactions ? "Reaction wheel order" : "Skill wheel order");

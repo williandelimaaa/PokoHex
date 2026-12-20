@@ -20,7 +20,10 @@ public partial class MapEditor : UserControl
 
     public MapEditor() => InitializeComponent();
 
-    public bool HasChanges => Stage != null && SelectedPart != null && CB_Item.SelectedItem is ItemInfo item &&
+    /// <summary>Objects can only be moved or replaced while the box is ticked. It starts unticked every time a save is opened.</summary>
+    private bool AllowMove => CHK_AllowMove.Checked;
+
+    public bool HasChanges => AllowMove && Stage != null && SelectedPart != null && CB_Item.SelectedItem is ItemInfo item &&
         (item.Value != SelectedPart.Variation || NUD_X.Value != SelectedPart.X || NUD_Y.Value != SelectedPart.Y ||
          NUD_Z.Value != SelectedPart.Z || CB_Direction.SelectedIndex != SelectedPart.Direction);
 
@@ -31,6 +34,7 @@ public partial class MapEditor : UserControl
         SelectedPart = null;
         Loading = true;
         TB_Search.Clear();
+        CHK_AllowMove.Checked = false;
         BindAreas();
         CB_Area.SelectedIndex = save.StageIds.Length == 0 ? -1 : 0;
         SelectedArea = CB_Area.SelectedIndex;
@@ -123,7 +127,7 @@ public partial class MapEditor : UserControl
         Loading = true;
         var entries = Stage?.Parts.Select(z => new MapEntry(z,
                 $"{GetItemName(z.Info.ItemId)} [{z.X}, {z.Y}, {z.Z}] (#{z.Index})"))
-            .Where(z => z.Text.Contains(TB_Search.Text, StringComparison.CurrentCultureIgnoreCase))
+            .Where(z => TextSearch.Matches(TB_Search.Text, z.Text))
             .Where(z => !CHK_VisibleOnly.Checked && Interior == null || IsVisible(z.Part))
             .OrderBy(z => GetItemName(z.Part.Info.ItemId)).ThenBy(z => z.Part.Index).ToArray() ?? [];
         var selected = SelectedPart;
@@ -164,7 +168,7 @@ public partial class MapEditor : UserControl
             NUD_Y.Value = part.Y;
             NUD_Z.Value = part.Z;
             CB_Direction.SelectedIndex = part.Direction;
-            CB_Item.Enabled = NUD_X.Enabled = NUD_Y.Enabled = NUD_Z.Enabled = CB_Direction.Enabled = Stage!.CanEdit(part);
+            CB_Item.Enabled = NUD_X.Enabled = NUD_Y.Enabled = NUD_Z.Enabled = CB_Direction.Enabled = AllowMove && Stage!.CanEdit(part);
             if (center)
             {
                 CB_Chunk.SelectedIndex = Array.FindIndex(Stage!.Chunks, z => z == part.Chunk);
@@ -198,6 +202,8 @@ public partial class MapEditor : UserControl
     {
         B_Undo.Enabled = Stage?.CanUndo == true;
         B_Redo.Enabled = Stage?.CanRedo == true;
+        B_RestoreAll.Enabled = SAV?.MapEdited == true;
+        CHK_AllowMove.Enabled = Stage != null;
         B_Set.Enabled = false;
         if (SelectedPart != null && Stage != null && CB_Item.SelectedItem is ItemInfo choice)
         {
@@ -209,9 +215,10 @@ public partial class MapEditor : UserControl
             L_Item.Text = GetItemName(info.ItemId);
             L_Details.Text = $"Item {info.ItemId:D4} / Part {info.Value:D4}\r\n" + Loc.F("Size: {0} X, {1} Y, {2} Z", bounds.Width, bounds.Height, bounds.Depth);
             var error = Stage.GetEditError(SelectedPart, choice.Value, (int)NUD_X.Value, (int)NUD_Y.Value, (int)NUD_Z.Value, CB_Direction.SelectedIndex);
-            L_EditStatus.Text = error != null ? Loc.Msg(error) : Loc.T(HasChanges ? "Press Set to place." : "Right-click a map cell to position this object, then press Set.");
-            L_EditStatus.ForeColor = error == null ? SystemColors.ControlText : SystemColors.GrayText;
-            B_Set.Enabled = error == null && HasChanges;
+            L_EditStatus.Text = !AllowMove ? Loc.T("Moving is locked. Tick “Allow moving objects” to change this object.")
+                : error != null ? Loc.Msg(error) : Loc.T(HasChanges ? "Press Set to place." : "Right-click a map cell to position this object, then press Set.");
+            L_EditStatus.ForeColor = AllowMove && error == null ? SystemColors.ControlText : SystemColors.GrayText;
+            B_Set.Enabled = AllowMove && error == null && HasChanges;
         }
         else
             L_EditStatus.Text = string.Empty;
@@ -338,16 +345,43 @@ public partial class MapEditor : UserControl
             LoadParts(false);
     }
 
-    private void B_Undo_Click(object sender, EventArgs e)
+    public bool CanUndo => Stage?.CanUndo == true;
+    public bool CanRedo => Stage?.CanRedo == true;
+
+    public void UndoEdit()
     {
         Stage?.UndoEdit();
         LoadParts(false);
     }
 
-    private void B_Redo_Click(object sender, EventArgs e)
+    public void RedoEdit()
     {
         Stage?.RedoEdit();
         LoadParts(false);
+    }
+
+    private void B_Undo_Click(object sender, EventArgs e) => UndoEdit();
+
+    private void B_Redo_Click(object sender, EventArgs e) => RedoEdit();
+
+    private void CHK_AllowMove_CheckedChanged(object? sender, EventArgs e)
+    {
+        if (Loading)
+            return;
+        // Locking again throws away a move that was typed but not set.
+        LoadPart(false);
+    }
+
+    private void B_RestoreAll_Click(object? sender, EventArgs e)
+    {
+        if (SAV == null || !SAV.MapEdited)
+            return;
+        if (MessageBox.Show(this, Loc.T("Put every moved or replaced object, in every area, back as it was when the save was opened?"), Loc.T("Map"),
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return;
+        var restored = SAV.RestoreMapOriginals();
+        LoadParts(false);
+        L_EditStatus.Text = Loc.F("Map restored: {0} change(s) undone. You can still use Undo.", restored);
     }
 
     private void LB_Parts_DrawItem(object sender, DrawItemEventArgs e)
@@ -467,6 +501,11 @@ public partial class MapEditor : UserControl
             return;
         if (e.Button == MouseButtons.Right && SelectedPart != null && Stage.CanEdit(SelectedPart))
         {
+            if (!AllowMove)
+            {
+                L_EditStatus.Text = Loc.T("Moving is locked. Tick “Allow moving objects” to change this object.");
+                return;
+            }
             Loading = true;
             NUD_X.Value = x;
             NUD_Z.Value = z;

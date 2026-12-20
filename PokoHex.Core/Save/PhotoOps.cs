@@ -6,8 +6,8 @@ namespace PokoHex.Core;
 
 public sealed class PhotoOps(PhotoHistory history, ScreenshotSave screenshots)
 {
-    private readonly Stack<Edit> Undo = [];
-    private readonly Stack<Edit> Redo = [];
+    private readonly HistoryStack<Edit> Undo = new();
+    private readonly HistoryStack<Edit> Redo = new();
     private sealed record EntryChange(int Index, byte[] Before);
     private sealed record Edit(int Id, bool Completed, EntryChange[] Entries);
     private static readonly byte[] EmptyEntry = CreateEmpty();

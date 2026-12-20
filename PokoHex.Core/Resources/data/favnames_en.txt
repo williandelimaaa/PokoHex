@@ -37,12 +37,12 @@ Round stuff
 
 Healing
 Noisy stuff
-
-
-
-
-
-
+Spicy flavors
+Dry flavors
+Sweet flavors
+Bitter flavors
+Sour flavors
+Mild flavors
 
 Rides
 Lots of dirt

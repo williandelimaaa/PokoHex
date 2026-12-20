@@ -38,8 +38,50 @@ public partial class VillagerEditor : UserControl
             CB_Area.Items.Add(GetAreaDisplayName(area));
         CB_Area.SelectedIndex = 0;
         TB_Search.Enabled = CB_Area.Enabled = save.Villagers.Length != 0;
+        B_MaxAll.Enabled = B_NameAll.Enabled = save.Villagers.Any(z => !z.IsEmpty);
         Loading = false;
         LoadVillagers();
+    }
+
+    /// <summary>Shows again what is in the save, without applying what is typed. Used after an undo.</summary>
+    public void ReloadValues()
+    {
+        if (SAV != null)
+            LoadVillager();
+    }
+
+    private static string EnglishName(int index)
+    {
+        var names = GameInfo.GetStrings("en").villagerlist;
+        return (uint)index < names.Length ? names[index] : string.Empty;
+    }
+
+    private void B_MaxAll_Click(object? sender, EventArgs e)
+    {
+        if (SAV == null)
+            return;
+        SaveChanges();
+        var villagers = SAV.Villagers.Where(z => !z.IsEmpty).ToArray();
+        if (villagers.Length == 0 || MessageBox.Show(this, Loc.F("Set the friendship points of all {0} villagers to the maximum ({1})?", villagers.Length, Villager.FriendshipTierMaximum),
+                "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return;
+        foreach (var villager in villagers.Where(z => z.Friendship < Villager.FriendshipTierMaximum))
+            villager.Friendship = Villager.FriendshipTierMaximum;
+        LoadVillager();
+    }
+
+    private void B_NameAll_Click(object? sender, EventArgs e)
+    {
+        if (SAV == null)
+            return;
+        SaveChanges();
+        var villagers = SAV.Villagers.Where(z => !z.IsEmpty).ToArray();
+        if (villagers.Length == 0 || MessageBox.Show(this, Loc.F("Mark the name conversation as completed for all {0} villagers?", villagers.Length),
+                "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return;
+        foreach (var villager in villagers)
+            villager.NameConversationFinished = true;
+        LoadVillager();
     }
 
     public void RefreshLanguage()
@@ -86,7 +128,7 @@ public partial class VillagerEditor : UserControl
         var area = CB_Area.SelectedIndex < 0 ? -1 : Areas[CB_Area.SelectedIndex];
         var entries = SAV.Villagers.Where(z => !z.IsEmpty && (area < 0 || z.Home.StageId == area))
             .Select(z => new VillagerInfo(z.Index, GetVillagerName(z.Index)))
-            .Where(z => z.Display.Contains(TB_Search.Text, StringComparison.CurrentCultureIgnoreCase))
+            .Where(z => TextSearch.Matches(TB_Search.Text, z.Text, z.Value, EnglishName(z.Value)))
             .OrderBy(z => z.Text).ThenBy(z => z.Value).ToArray();
         LB_Villagers.DataSource = entries;
         LB_Villagers.DisplayMember = nameof(VillagerInfo.Display);
@@ -168,7 +210,7 @@ public partial class VillagerEditor : UserControl
         if (image != null)
             e.Graphics.DrawImage(image, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size));
         var bounds = new Rectangle(e.Bounds.Left + size + 6, e.Bounds.Top, e.Bounds.Width - size - 6, e.Bounds.Height);
-        TextRenderer.DrawText(e.Graphics, villager.Display, e.Font ?? LB_Villagers.Font, bounds, e.ForeColor,
+        TextRenderer.DrawText(e.Graphics, villager.Text, e.Font ?? LB_Villagers.Font, bounds, e.ForeColor,
             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
         e.DrawFocusRectangle();
     }

@@ -24,6 +24,9 @@ partial class FlagEditor
         var warning = new Label();
         TB_Search = new TextBox();
         CHK_Known = new CheckBox();
+        CHK_Changed = new CheckBox();
+        B_EnableShown = new Button();
+        B_DisableShown = new Button();
         DGV_Flags = new DataGridView();
         L_Count = new Label();
         GB_Flag = new GroupBox();
@@ -38,7 +41,7 @@ partial class FlagEditor
         split.Panel2MinSize = 240;
         split.FixedPanel = FixedPanel.Panel2;
         filters.Dock = DockStyle.Top;
-        filters.Size = new Size(620, 68);
+        filters.Size = new Size(620, 104);
         search.Text = "Search:";
         search.AutoSize = true;
         search.Location = new Point(0, 8);
@@ -50,9 +53,27 @@ partial class FlagEditor
         CHK_Known.Name = "CHK_Known";
         CHK_Known.Text = "Known only";
         CHK_Known.AutoSize = true;
-        CHK_Known.Location = new Point(60, 38);
+        CHK_Known.Margin = new Padding(0, 0, 24, 0);
         CHK_Known.CheckedChanged += Filter_Changed;
-        filters.Controls.AddRange([search, TB_Search, CHK_Known]);
+        CHK_Changed.Name = "CHK_Changed";
+        CHK_Changed.Text = "Changed only";
+        CHK_Changed.AutoSize = true;
+        CHK_Changed.Margin = new Padding(0);
+        CHK_Changed.CheckedChanged += Filter_Changed;
+        B_EnableShown.Name = "B_EnableShown";
+        B_EnableShown.Text = "Enable all shown";
+        B_EnableShown.Location = new Point(60, 64);
+        B_EnableShown.Size = new Size(190, 32);
+        B_EnableShown.Click += B_EnableShown_Click;
+        B_DisableShown.Name = "B_DisableShown";
+        B_DisableShown.Text = "Disable all shown";
+        B_DisableShown.Location = new Point(258, 64);
+        B_DisableShown.Size = new Size(190, 32);
+        B_DisableShown.Click += B_DisableShown_Click;
+        // The two check boxes sit side by side in a row, so a longer translation never overlaps the other.
+        var checks = new FlowLayoutPanel { Location = new Point(60, 36), Size = new Size(550, 24), WrapContents = false, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+        checks.Controls.AddRange([CHK_Known, CHK_Changed]);
+        filters.Controls.AddRange([search, TB_Search, checks, B_EnableShown, B_DisableShown]);
         DGV_Flags.Name = "DGV_Flags";
         DGV_Flags.Dock = DockStyle.Fill;
         DGV_Flags.AllowUserToAddRows = false;
@@ -111,6 +132,9 @@ partial class FlagEditor
 
     private TextBox TB_Search = null!;
     private CheckBox CHK_Known = null!;
+    private CheckBox CHK_Changed = null!;
+    private Button B_EnableShown = null!;
+    private Button B_DisableShown = null!;
     private DataGridView DGV_Flags = null!;
     private Label L_Count = null!;
     private GroupBox GB_Flag = null!;

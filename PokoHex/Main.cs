@@ -29,10 +29,25 @@ public partial class Main : Form
         GameInfo.SetLanguage2Char(GameLanguage.GetLanguageIndex(AppSettings.ItemLanguage));
         GameInfo.SetCapitalizeItemNames(true);
         Items = GameInfo.Strings.ItemDataSource;
+        Splash.Report(25);
         InitializeComponent();
+        Splash.Report(60);
+        Theme.Apply(this);
+        Theme.AlignDropDown(Menu_Language.ComboBox);
+        Icon = Branding.WindowIcon;
         InitBagMenu();
+        InitEditing();
+        RestoreWindow();
         Load += (_, _) => LayoutRight();
+        Shown += (_, _) =>
+        {
+            BringToFrontOnStart();
+            Splash.Finish();
+        };
+        Splash.Report(85);
         Editor_Storage.BagChanged += (_, _) => LoadInventory();
+        Editor_Favorites.FreeSlots = FavoritesFreeSlots;
+        Editor_Favorites.Send = FavoritesSend;
         CB_Inventory.SelectedIndex = 0;
         Menu_Language.SelectedIndex = GameLanguage.GetLanguageIndex(GameInfo.CurrentLanguage);
         Menu_UiLanguage.SelectedIndex = Loc.Portuguese ? 1 : 0;
@@ -101,7 +116,8 @@ public partial class Main : Form
             Editor_Catalogue.LoadSave(save.Common);
             Editor_Storage.LoadSave(save);
             RB_Skills.Checked = true;
-            Text = $"PokoHex / {Path.GetFileName(save.Folder)}";
+            TitleBase = $"PokoHex / {Path.GetFileName(save.Folder)}";
+            UpdateTitle();
             UpdateStatus();
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or InvalidOperationException)
@@ -179,6 +195,7 @@ public partial class Main : Form
         Editor_Photos.RefreshLanguage();
         Editor_Catalogue.RefreshLanguage();
         Editor_Storage.RefreshLanguage();
+        Editor_Favorites.RefreshLanguage();
         Items = GameInfo.Strings.ItemDataSource;
         BindItems();
         Loading = true;
@@ -301,6 +318,8 @@ public partial class Main : Form
         pending.Set(item.Value, (int)NUD_Count.Value);
         if (!pending.IsEmpty && Editor_Paint.HasChanges)
             pending.Paint = Editor_Paint.Value;
+        if (pending.RawValue != slot.RawValue || pending.Count != slot.Count)
+            BagUndo.Push(InventoryStart, [new SlotState(SelectedSlot, slot.RawValue, slot.Count)]);
         slot.RawValue = pending.RawValue;
         slot.Count = pending.Count;
         Editor_Paint.LoadItem(slot);
@@ -631,21 +650,33 @@ public partial class Main : Form
         L_Status.Text = Loc.F("Cleared {0} slot(s).", slots.Count);
     }
 
-    private void BagUndoLast()
+    private void BagUndoLast() => BagStep(redo: false);
+
+    private void BagRedoLast() => BagStep(redo: true);
+
+    /// <summary>Goes back one edit of the bag (or forward again). The slots are put back as they were, and how they were just before is kept for the other direction.</summary>
+    private void BagStep(bool redo)
     {
         if (SAV == null)
             return;
-        if (!BagUndo.TryPop(out var bar, out var states))
+        int bar;
+        SlotState[] states;
+        if (!(redo ? BagUndo.TryPopRedo(out bar, out states) : BagUndo.TryPop(out bar, out states)))
         {
-            L_Status.Text = Loc.T("Nothing to undo.");
+            L_Status.Text = Loc.T(redo ? "Nothing to redo." : "Nothing to undo.");
             return;
         }
         var inventory = SAV.Common.Inventory;
+        var current = states.Select(z => new SlotState(z.Slot, inventory[z.Slot].RawValue, inventory[z.Slot].Count)).ToArray();
         foreach (var state in states)
         {
             inventory[state.Slot].RawValue = state.Raw;
             inventory[state.Slot].Count = state.Count;
         }
+        if (redo)
+            BagUndo.PushUndoKeepRedo(bar, current);
+        else
+            BagUndo.PushRedo(bar, current);
         if (bar != InventoryStart)
             CB_Inventory.SelectedIndex = bar == 0 ? 0 : 1;
         else
@@ -655,7 +686,7 @@ public partial class Main : Form
             SortInventory();
         }
         BagSelect(states.Select(z => z.Slot).OrderBy(z => z).ToList());
-        L_Status.Text = Loc.F("Undone: {0} slot(s) restored.", states.Length);
+        L_Status.Text = Loc.F(redo ? "Redone: {0} slot(s) changed again." : "Undone: {0} slot(s) restored.", states.Length);
     }
 
     private void DGV_Items_CellMouseDown(object? sender, DataGridViewCellMouseEventArgs e)
@@ -681,11 +712,45 @@ public partial class Main : Form
                 case Keys.Control | Keys.V: BagPaste(intoEmpty: false); return true;
                 case Keys.Control | Keys.Shift | Keys.V: BagPaste(intoEmpty: true); return true;
                 case Keys.Control | Keys.D: BagDuplicate(); return true;
-                case Keys.Control | Keys.Z: BagUndoLast(); return true;
                 case Keys.Control | Keys.A: DGV_Items.SelectAll(); return true;
             }
         }
+        if (HandleEditKey(keyData))
+            return true;
         return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    // ---- Look: light (plain Windows) or dark. It changes the next time the program is opened. ----
+
+    /// <summary>
+    /// The opening screen takes a while and the user may have clicked another window meanwhile, so Windows would put this window behind them.
+    /// Toggling "always on top" on and off brings it to the front without leaving it stuck on top.
+    /// </summary>
+    private void BringToFrontOnStart()
+    {
+        if (WindowState == FormWindowState.Minimized)
+            return;
+        var wasTopMost = TopMost;
+        TopMost = true;
+        TopMost = wasTopMost;
+        Activate();
+    }
+
+    private void Menu_Splash_Click()
+    {
+        AppSettings.ShowSplash = Menu_Splash.Checked;
+        AppSettings.Save();
+    }
+
+    private void Menu_Theme_Click(bool dark)
+    {
+        if (dark == AppSettings.DarkTheme)
+            return;
+        AppSettings.DarkTheme = dark;
+        AppSettings.Save();
+        Menu_ThemeLight.Checked = !dark;
+        Menu_ThemeDark.Checked = dark;
+        MessageBox.Show(this, Loc.T("The new look is used the next time you open PokoHex. Close it and open it again."), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     // ---- Interface language (program texts only, never the item names) ----
@@ -712,12 +777,14 @@ public partial class Main : Form
         }
         finally { Loading = loading; }
         Loc.Apply(this);
+        UpdateTabSizes();
         Bar_Search.RefreshLanguage();
         Menu_Language.ToolTipText = Loc.T("Portuguese item and text names come from the fan translation by LucianoNeo (github.com/LucianoNeo/pokemon-pokopia-pt-br).");
         LayoutRight();
         FixPlayerHeader();
         Loc.Apply(BagMenu);
         Editor_Storage.RefreshUiLanguage();
+        Editor_Favorites.RefreshUiLanguage();
         Editor_Catalogue.RefreshUiLanguage();
         Editor_Photos.RefreshUiLanguage();
         // These redraw their own status lines and titles in the chosen language.
@@ -849,16 +916,64 @@ public partial class Main : Form
         LoadSlot();
     }
 
+    private static string VersionText
+    {
+        get
+        {
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            return version == null ? string.Empty : $"{version.Major}.{version.Minor}.{Math.Max(0, version.Build)}";
+        }
+    }
+
     private void Menu_About_Click(object? sender, EventArgs e)
     {
         var text = Loc.T("PokoHex - modified version (fork)")
             + "\r\n\r\n" + Loc.T("Modifications by Willian de Lima, with the help of artificial intelligence (Claude, by Anthropic).")
+            + "\r\n" + Loc.F("Version {0}", VersionText)
             + "\r\n\r\n" + Loc.T("This program is a modification (fork) of PokoHex by berichan:")
             + "\r\ngithub.com/berichan/PokoHex  (GPL-3.0)"
             + "\r\n\r\n" + Loc.T("Portuguese (Brazil) item and text names: fan translation by LucianoNeo:")
             + "\r\ngithub.com/LucianoNeo/pokemon-pokopia-pt-br"
+            + "\r\n\r\n" + Loc.T("Favorites of the Pokémon: data from PokopiaDex (pokopiadex.com).")
             + "\r\n\r\n" + Loc.T("Pokopia is a game by Nintendo / Game Freak / Koei Tecmo / The Pokémon Company. This is an unofficial tool.");
-        MessageBox.Show(this, text, Loc.T("Credits"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+        ShowCredits(text);
+    }
+
+    /// <summary>The Credits window: the logo on top and the texts below it.</summary>
+    private void ShowCredits(string text)
+    {
+        const int width = 520, margin = 28;
+        using var dialog = new Form
+        {
+            Text = Loc.T("Credits"),
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            MaximizeBox = false,
+            MinimizeBox = false,
+            ShowInTaskbar = false,
+            StartPosition = FormStartPosition.CenterParent,
+            AutoScaleDimensions = new SizeF(7F, 15F),
+            AutoScaleMode = AutoScaleMode.Font,
+            Icon = Branding.WindowIcon,
+        };
+        var y = margin;
+        if (Branding.Logo is { } logo)
+        {
+            // 440 wide: large enough to read well, and still fits the window.
+            var picture = new PictureBox { Image = logo, SizeMode = PictureBoxSizeMode.Zoom, Location = new Point(margin + 20, y), Size = new Size(width - (2 * margin) - 40, 128), TabStop = false };
+            dialog.Controls.Add(picture);
+            y += picture.Height + 18;
+        }
+        var label = new Label { Text = text, AutoSize = false, Location = new Point(margin, y), UseMnemonic = false };
+        var textSize = TextRenderer.MeasureText(text, dialog.Font, new Size(width - (2 * margin), 0), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+        label.Size = new Size(width - (2 * margin), textSize.Height + 6);
+        dialog.Controls.Add(label);
+        y += label.Height + 16;
+        var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, Size = new Size(100, 32), Location = new Point((width - 100) / 2, y) };
+        dialog.Controls.Add(ok);
+        dialog.AcceptButton = dialog.CancelButton = ok;
+        dialog.ClientSize = new Size(width, y + ok.Height + margin);
+        Theme.Apply(dialog);
+        dialog.ShowDialog(this);
     }
 
     private void Menu_Compare_Click(object sender, EventArgs e)
@@ -964,6 +1079,7 @@ public partial class Main : Form
     {
         if (Loading || SAV == null)
             return;
+        SyncHistory();
         Editor_Flags.RefreshValues();
         if (TC_Editor.SelectedTab?.Controls.Contains(Editor_Photos) == true)
             Editor_Photos.RefreshValues();
@@ -971,6 +1087,47 @@ public partial class Main : Form
             Editor_Catalogue.RefreshValues();
         Editor_Skills.RefreshValues();
         Editor_Reactions.RefreshValues();
+        if (TC_Editor.SelectedTab?.Controls.Contains(Editor_Favorites) == true)
+            Editor_Favorites.RefreshValues();
+    }
+
+    /// <summary>Which place the Favorites tab sent items to last (so Ctrl+Z there undoes that one).</summary>
+    private int FavoritesLastDest = -1;
+
+    private int FavoritesFreeSlots(int dest)
+    {
+        if (SAV == null)
+            return -1;
+        if (dest == FavoritesEditor.DestStorage)
+            return Editor_Storage.FreeSlotCount;
+        var start = dest == FavoritesEditor.DestSecondaryBag ? SaveLayout.MainInventoryCount : 0;
+        var end = dest == FavoritesEditor.DestSecondaryBag ? SAV.Common.Inventory.Length : SaveLayout.MainInventoryCount;
+        return Enumerable.Range(start, end - start).Count(z => SAV.Common.Inventory[z].IsEmpty);
+    }
+
+    private int FavoritesSend(int dest, IReadOnlyList<(ushort Id, byte Count)> items)
+    {
+        if (SAV == null || items.Count == 0)
+            return 0;
+        int placed;
+        if (dest == FavoritesEditor.DestStorage)
+            placed = Editor_Storage.AddItems(items);
+        else
+        {
+            var secondary = dest == FavoritesEditor.DestSecondaryBag;
+            if ((InventoryStart != 0) != secondary)
+                CB_Inventory.SelectedIndex = secondary ? 1 : 0; // shows that bar, so the list matches what is written
+            var start = secondary ? SaveLayout.MainInventoryCount : 0;
+            var end = secondary ? SAV.Common.Inventory.Length : SaveLayout.MainInventoryCount;
+            var empties = Enumerable.Range(start, end - start).Where(z => SAV.Common.Inventory[z].IsEmpty).ToList();
+            var writes = items.Take(empties.Count).Select((z, i) => (empties[i], (uint)z.Id, z.Count)).ToList();
+            BagApply(writes);
+            placed = writes.Count;
+        }
+        if (placed != 0)
+            FavoritesLastDest = dest;
+        L_Status.Text = Loc.F("{0} item(s) sent.", placed);
+        return placed;
     }
 
     private void UpdateStatus()
@@ -978,9 +1135,16 @@ public partial class Main : Form
         L_Status.Text = SAV == null ? Loc.T("Open a save folder to begin.") : Loc.F("Loaded: {0}.", SAV.Common.PlayerName);
     }
 
-    private bool ConfirmDiscard() => !HasChanges || MessageBox.Show(this, Loc.T("Discard changes to the opened save?"), "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+    private bool ConfirmDiscard() => !HasChanges || MessageBox.Show(this,
+        Loc.T("There are changes that were not exported yet. If you open another save now, they will be lost.\r\n\r\nOpen the other save anyway?"),
+        "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
     private void ShowError(string message) => MessageBox.Show(this, message, "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    private void Main_FormClosing(object sender, FormClosingEventArgs e) => e.Cancel = !ConfirmDiscard();
+    private void Main_FormClosing(object sender, FormClosingEventArgs e)
+    {
+        e.Cancel = !ConfirmClose();
+        if (!e.Cancel)
+            RememberWindow();
+    }
     private void Menu_Exit_Click(object sender, EventArgs e) => Close();
 
     private void Main_DragEnter(object sender, DragEventArgs e)

@@ -25,8 +25,8 @@ public sealed class StageSave
     private readonly byte[] Original;
     private readonly byte[] Raw;
     private readonly Dictionary<int, byte> Changed = [];
-    private readonly Stack<Change[]> Undo = [];
-    private readonly Stack<Change[]> Redo = [];
+    private readonly HistoryStack<Change[]> Undo = new();
+    private readonly HistoryStack<Change[]> Redo = new();
     private readonly record struct Change(int Offset, byte Before, byte After);
 
     public ReadOnlyMemory<byte> Data => Raw;
@@ -261,6 +261,18 @@ public sealed class StageSave
             return;
         Apply(changes, true);
         Undo.Push(changes);
+    }
+
+    /// <summary>Puts every byte that was changed back as it was when the map was opened. It counts as one step, so it can be undone. Returns how many bytes were restored.</summary>
+    public int RestoreOriginal()
+    {
+        var changes = Changed.Where(z => Raw[z.Key] != z.Value).Select(z => new Change(z.Key, Raw[z.Key], z.Value)).ToArray();
+        if (changes.Length == 0)
+            return 0;
+        Apply(changes, true);
+        Undo.Push(changes);
+        Redo.Clear();
+        return changes.Length;
     }
 
     // Big storage boxes keep their 60 item slots in one shared table, one 300 byte record per box in placement order.

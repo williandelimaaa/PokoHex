@@ -9,6 +9,8 @@ partial class MapEditor
     private IContainer components = null!;
     private ComboBox CB_Interior = null!;
     private Button B_Interiors = null!;
+    private CheckBox CHK_AllowMove = null!;
+    private Button B_RestoreAll = null!;
     private CheckBox CHK_VisibleOnly = null!;
 
     protected override void Dispose(bool disposing)
@@ -54,6 +56,8 @@ partial class MapEditor
         CB_Direction = new ComboBox();
         B_Set = new Button();
         B_Undo = new Button();
+        CHK_AllowMove = new CheckBox();
+        B_RestoreAll = new Button();
         B_Redo = new Button();
         CB_Interior = new ComboBox();
         B_Interiors = new Button();
@@ -110,8 +114,8 @@ partial class MapEditor
         CB_Interior.SelectedIndexChanged += CB_Interior_SelectedIndexChanged;
         B_Interiors.Name = "B_Interiors";
         B_Interiors.Text = "Interiors";
-        B_Interiors.Location = new Point(600, 70);
-        B_Interiors.Size = new Size(136, 28);
+        B_Interiors.Location = new Point(600, 68);
+        B_Interiors.Size = new Size(136, 32);
         B_Interiors.Click += B_Interiors_Click;
         CHK_VisibleOnly.Name = "CHK_VisibleOnly";
         CHK_VisibleOnly.Text = "Only visible objects";
@@ -171,7 +175,6 @@ partial class MapEditor
         CB_Item.DropDownStyle = ComboBoxStyle.DropDownList;
         CB_Item.AutoCompleteSource = AutoCompleteSource.ListItems;
         CB_Item.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-        CB_Item.DropDownWidth = 420;
         CB_Item.DrawMode = DrawMode.OwnerDrawFixed;
         CB_Item.ItemHeight = 30;
         CB_Item.DrawItem += CB_Item_DrawItem;
@@ -209,22 +212,33 @@ partial class MapEditor
         B_Set.Location = new Point(230, 240);
         B_Set.Size = new Size(100, 30);
         B_Set.Click += B_Set_Click;
+        CHK_AllowMove.Name = "CHK_AllowMove";
+        CHK_AllowMove.Text = "Allow moving objects";
+        CHK_AllowMove.Location = new Point(12, 276);
+        CHK_AllowMove.Size = new Size(318, 24);
+        CHK_AllowMove.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        CHK_AllowMove.CheckedChanged += CHK_AllowMove_CheckedChanged;
+        B_RestoreAll.Name = "B_RestoreAll";
+        B_RestoreAll.Text = "Restore all";
+        B_RestoreAll.Location = new Point(204, 306);
+        B_RestoreAll.Size = new Size(128, 30);
+        B_RestoreAll.Click += B_RestoreAll_Click;
         B_Undo.Name = "B_Undo";
         B_Undo.Text = "Undo";
-        B_Undo.Location = new Point(12, 282);
-        B_Undo.Size = new Size(100, 30);
+        B_Undo.Location = new Point(12, 306);
+        B_Undo.Size = new Size(90, 30);
         B_Undo.Click += B_Undo_Click;
         B_Redo.Name = "B_Redo";
         B_Redo.Text = "Redo";
-        B_Redo.Location = new Point(122, 282);
-        B_Redo.Size = new Size(100, 30);
+        B_Redo.Location = new Point(108, 306);
+        B_Redo.Size = new Size(90, 30);
         B_Redo.Click += B_Redo_Click;
         L_EditStatus.Name = "L_EditStatus";
-        L_EditStatus.Location = new Point(12, 324);
-        L_EditStatus.Size = new Size(318, 72);
+        L_EditStatus.Location = new Point(12, 344);
+        L_EditStatus.Size = new Size(318, 56);
         L_EditStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         GB_Details.Controls.AddRange([PB_Item, L_Item, L_Details, replacement, CB_Item, x, y, z, NUD_X, NUD_Y, NUD_Z,
-            direction, CB_Direction, B_Set, B_Undo, B_Redo, L_EditStatus]);
+            direction, CB_Direction, B_Set, CHK_AllowMove, B_Undo, B_Redo, B_RestoreAll, L_EditStatus]);
         details.Controls.Add(GB_Details);
         split.Panel2.Controls.Add(details);
         split.Panel2.Controls.Add(LB_Parts);

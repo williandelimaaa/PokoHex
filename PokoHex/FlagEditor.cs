@@ -11,6 +11,9 @@ public partial class FlagEditor : UserControl
     private bool Loading;
     private int SelectedFlag = -1;
     private bool LoadedValue;
+    /// <summary>The flags as they were when the save was opened, to show (and filter) what was changed.</summary>
+    private bool[] Original = [];
+    private static readonly System.Drawing.Color ChangedColor = System.Drawing.Color.FromArgb(255, 241, 190);
     public bool HasChanges => SAV != null && SelectedFlag > 0 && CHK_Enabled.Checked != LoadedValue;
 
     public FlagEditor() => InitializeComponent();
@@ -22,10 +25,52 @@ public partial class FlagEditor : UserControl
         SelectedFlag = -1;
         TB_Search.Text = string.Empty;
         CHK_Known.Checked = false;
-        TB_Search.Enabled = CHK_Known.Enabled = DGV_Flags.Enabled = SAV != null;
+        CHK_Changed.Checked = false;
+        Original = SAV == null ? [] : [.. Enumerable.Range(0, FunctionFlags.Count).Select(i => i > 0 && SAV.GetFlag(i))];
+        TB_Search.Enabled = CHK_Known.Enabled = CHK_Changed.Enabled = DGV_Flags.Enabled = B_EnableShown.Enabled = B_DisableShown.Enabled = SAV != null;
         Loading = false;
         LoadFlags();
     }
+
+    private bool IsChanged(int index) => SAV != null && (uint)index < (uint)Original.Length && SAV.GetFlag(index) != Original[index];
+
+    /// <summary>Flags that are not as they were when the save was opened have a yellow row.</summary>
+    private void StyleRow(DataGridViewRow row, int index) => row.DefaultCellStyle.BackColor = IsChanged(index) ? ChangedColor : System.Drawing.Color.Empty;
+
+    /// <summary>Shows again what is in the save, without applying what is typed. Used after an undo.</summary>
+    public void ReloadValues()
+    {
+        if (SAV == null)
+            return;
+        Loading = true;
+        foreach (DataGridViewRow row in DGV_Flags.Rows)
+        {
+            row.Cells[2].Value = SAV.GetFlag((int)row.Tag!);
+            StyleRow(row, (int)row.Tag!);
+        }
+        Loading = false;
+        LoadFlag();
+    }
+
+    private void SetShown(bool value)
+    {
+        if (SAV == null)
+            return;
+        SaveChanges();
+        var rows = DGV_Flags.Rows.Cast<DataGridViewRow>().Where(z => SAV.GetFlag((int)z.Tag!) != value).ToArray();
+        if (rows.Length == 0)
+            return;
+        var text = value ? Loc.F("Enable the {0} flags shown that are off? Flags may affect gameplay progression.", rows.Length)
+            : Loc.F("Disable the {0} flags shown that are on? Flags may affect gameplay progression.", rows.Length);
+        if (MessageBox.Show(this, text, "PokoHex", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+            return;
+        foreach (var row in rows)
+            SAV.SetFlag((int)row.Tag!, value);
+        ReloadValues();
+    }
+
+    private void B_EnableShown_Click(object? sender, EventArgs e) => SetShown(true);
+    private void B_DisableShown_Click(object? sender, EventArgs e) => SetShown(false);
 
     public void RefreshLanguage()
     {
@@ -38,7 +83,10 @@ public partial class FlagEditor : UserControl
         SaveChanges();
         Loading = true;
         foreach (DataGridViewRow row in DGV_Flags.Rows)
+        {
             row.Cells[2].Value = SAV!.GetFlag((int)row.Tag!);
+            StyleRow(row, (int)row.Tag!);
+        }
         Loading = false;
         LoadFlag();
     }
@@ -54,11 +102,14 @@ public partial class FlagEditor : UserControl
             {
                 if (CHK_Known.Checked && !FunctionFlagInfo.IsKnown(i))
                     continue;
+                if (CHK_Changed.Checked && !IsChanged(i))
+                    continue;
                 var name = FunctionFlagInfo.GetName(i);
-                if (!name.Contains(search, StringComparison.CurrentCultureIgnoreCase) && !i.ToString().Contains(search))
+                if (!TextSearch.Matches(search, name, i))
                     continue;
                 var row = DGV_Flags.Rows[DGV_Flags.Rows.Add(i, name, SAV.GetFlag(i))];
                 row.Tag = i;
+                StyleRow(row, i);
                 if (i == SelectedFlag)
                     DGV_Flags.CurrentCell = row.Cells[1];
             }
@@ -98,6 +149,7 @@ public partial class FlagEditor : UserControl
         var loading = Loading;
         Loading = true;
         row.Cells[2].Value = value;
+        StyleRow(row, index);
         Loading = loading;
     }
 

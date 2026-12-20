@@ -81,7 +81,7 @@ public sealed class ItemSearchBar : UserControl
         TB_Search.Leave += (_, _) => BeginInvoke(new Action(() =>
         {
             // Clicking the scroll bar of the list moves the focus to it for a moment: that must not close it.
-            if (Results != null && (Results.Focused || (Popup is { Visible: true } && Popup.Bounds.Contains(Cursor.Position))))
+            if (Results != null && (Results.Focused || MouseButtons != MouseButtons.None && Popup is { Visible: true } && Popup.Bounds.Contains(Cursor.Position) || Popup is { Visible: true } && Popup.Bounds.Contains(Cursor.Position)))
                 return;
             HideResults();
             // Everything was erased and the person went elsewhere: the box shows the chosen item again.
@@ -104,17 +104,14 @@ public sealed class ItemSearchBar : UserControl
             OpenListRequested?.Invoke(this, EventArgs.Empty);
         };
         CB_Category.DropDownStyle = ComboBoxStyle.DropDownList;
-        CB_Category.DropDownWidth = 220;
         CB_Category.SelectedIndexChanged += (_, _) => Raise();
         CB_Favorite.DropDownStyle = ComboBoxStyle.DropDownList;
-        CB_Favorite.DropDownWidth = 260;
         CB_Favorite.SelectedIndexChanged += (_, _) =>
         {
             Card.ActiveGroup = SelectedFavorite;
             Raise();
         };
         CB_Paint.DropDownStyle = ComboBoxStyle.DropDownList;
-        CB_Paint.DropDownWidth = 220;
         CB_Paint.SelectedIndexChanged += (_, _) => Raise();
         Card.ChipClicked += group =>
         {
@@ -459,11 +456,15 @@ public sealed class ItemSearchBar : UserControl
         };
         Results = list;
         // The typing always goes to the search box, also after the list was scrolled with its scroll bar.
-        list.GotFocus += (_, _) => BeginInvoke(new Action(() =>
+        // While the mouse button is still down (dragging the scroll bar) the focus stays where it is, so the drag is not broken.
+        void GiveFocusBack()
         {
-            if (ResultsVisible)
+            if (ResultsVisible && MouseButtons == MouseButtons.None && !TB_Search.Focused)
                 TB_Search.Focus();
-        }));
+        }
+        list.GotFocus += (_, _) => BeginInvoke(new Action(GiveFocusBack));
+        list.MouseCaptureChanged += (_, _) => BeginInvoke(new Action(GiveFocusBack));
+        list.MouseUp += (_, _) => BeginInvoke(new Action(GiveFocusBack));
         list.DrawItem += (_, e) =>
         {
             if (e.Index < 0)
@@ -521,6 +522,7 @@ public sealed class ItemSearchBar : UserControl
         Holder = new Panel { TabStop = false };
         Holder.Controls.Add(list);
         Holder.Controls.Add(Header);
+        Theme.Apply(Holder);
         ResultsHost = new ToolStripControlHost(Holder) { Margin = Padding.Empty, Padding = Padding.Empty, AutoSize = false };
         Popup = new ToolStripDropDown { Padding = Padding.Empty, DropShadowEnabled = true, AutoClose = false };
         Popup.Items.Add(ResultsHost);
@@ -530,7 +532,13 @@ public sealed class ItemSearchBar : UserControl
         var form = FindForm();
         if (form != null)
         {
-            form.Deactivate += (_, _) => HideResults();
+            form.Deactivate += (_, _) =>
+            {
+                // Pressing the mouse on the list (its scroll bar, for example) can make the window lose the focus for a moment: that must not close it.
+                if (MouseButtons != MouseButtons.None && Popup is { Visible: true } open && open.Bounds.Contains(Cursor.Position))
+                    return;
+                HideResults();
+            };
             form.LocationChanged += (_, _) => HideResults();
             form.SizeChanged += (_, _) => HideResults();
         }
@@ -1037,10 +1045,9 @@ public sealed class ItemSearchBar : UserControl
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
-            g.Clear(SystemColors.Window);
+            // No square behind the picture: it is drawn straight on what is behind the box.
+            g.Clear(BackColor);
             var scale = DeviceDpi / 96f;
-            using (var border = new Pen(SystemColors.ControlDark))
-                g.DrawRectangle(border, 0, 0, Width - 1, Height - 1);
             var pad = (int)(6 * scale);
             var inner = new Rectangle(pad, pad, Width - 2 * pad, Height - 2 * pad);
             if (picture != null)

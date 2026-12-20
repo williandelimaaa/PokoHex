@@ -80,7 +80,7 @@ public partial class PhotoOpEditor : UserControl
             var search = TB_Search.Text.Trim();
             foreach (var item in GameInfo.Strings.PhotoOpDataSource)
             {
-                if (!item.Text.Contains(search, StringComparison.CurrentCultureIgnoreCase) && !item.Value.ToString().Contains(search))
+                if (!TextSearch.Matches(search, item.Text, item.Value))
                     continue;
                 var row = DGV_Photos.Rows[DGV_Photos.Rows.Add(item.Text, Loc.T(Photos.IsCompleted(item.Value) ? "Yes" : "No"), Photos.GetPhotos(item.Value).Length)];
                 row.Tag = (int)item.Value;
@@ -168,17 +168,24 @@ public partial class PhotoOpEditor : UserControl
         LoadEntries();
     }
 
-    private void B_Undo_Click(object sender, EventArgs e)
+    public bool CanUndo => Photos?.CanUndo == true;
+    public bool CanRedo => Photos?.CanRedo == true;
+
+    public void UndoEdit()
     {
         Photos?.UndoEdit();
         LoadEntries();
     }
 
-    private void B_Redo_Click(object sender, EventArgs e)
+    public void RedoEdit()
     {
         Photos?.RedoEdit();
         LoadEntries();
     }
+
+    private void B_Undo_Click(object sender, EventArgs e) => UndoEdit();
+
+    private void B_Redo_Click(object sender, EventArgs e) => RedoEdit();
 
     private void CB_Photo_SelectedIndexChanged(object sender, EventArgs e)
     {

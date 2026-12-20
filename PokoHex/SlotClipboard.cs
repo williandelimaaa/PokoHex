@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PokoHex.Core;
 
 namespace PokoHex;
 
@@ -38,35 +39,44 @@ public static class SlotClipboard
     }
 }
 
-/// <summary>Stack of undo steps. Each step is the list of slots an edit changed.</summary>
+/// <summary>Undo and redo steps. Each step is the list of slots an edit changed. Only the newest 100 steps are kept.</summary>
 public sealed class SlotUndo
 {
-    private readonly Stack<(int Box, SlotState[] States)> Steps = [];
-    private const int Limit = 200;
+    private readonly HistoryStack<(int Box, SlotState[] States)> Undos = new();
+    private readonly HistoryStack<(int Box, SlotState[] States)> Redos = new();
 
-    public bool CanUndo => Steps.Count != 0;
+    public bool CanUndo => Undos.Count != 0;
+    public bool CanRedo => Redos.Count != 0;
 
-    public void Clear() => Steps.Clear();
+    public void Clear()
+    {
+        Undos.Clear();
+        Redos.Clear();
+    }
 
+    /// <summary>A new edit: it can be undone, and whatever was waiting to be redone is gone.</summary>
     public void Push(int box, IEnumerable<SlotState> states)
     {
         var array = states.ToArray();
         if (array.Length == 0)
             return;
-        Steps.Push((box, array));
-        if (Steps.Count > Limit)
-        {
-            // Drop the oldest step. Rare, so rebuilding the stack is fine.
-            var keep = Steps.Take(Limit).Reverse().ToArray();
-            Steps.Clear();
-            foreach (var step in keep)
-                Steps.Push(step);
-        }
+        Undos.Push((box, array));
+        Redos.Clear();
     }
 
-    public bool TryPop(out int box, out SlotState[] states)
+    /// <summary>Takes the newest step to undo it. The caller restores the slots, then gives the slots as they were just before (<see cref="PushRedo"/>).</summary>
+    public bool TryPop(out int box, out SlotState[] states) => Take(Undos, out box, out states);
+
+    public bool TryPopRedo(out int box, out SlotState[] states) => Take(Redos, out box, out states);
+
+    public void PushRedo(int box, IEnumerable<SlotState> states) => Redos.Push((box, states.ToArray()));
+
+    /// <summary>After a redo: the step can be undone again, and the other steps waiting to be redone stay.</summary>
+    public void PushUndoKeepRedo(int box, IEnumerable<SlotState> states) => Undos.Push((box, states.ToArray()));
+
+    private static bool Take(HistoryStack<(int Box, SlotState[] States)> stack, out int box, out SlotState[] states)
     {
-        if (Steps.TryPop(out var step))
+        if (stack.TryPop(out var step))
         {
             box = step.Box;
             states = step.States;

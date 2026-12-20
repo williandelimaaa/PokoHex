@@ -26,6 +26,10 @@ Descrições dos itens e "Favorito dos Pokémon"
   Onde a tradução não tem descrição, o texto em português foi traduzido para
   o programa, seguindo o estilo da tradução. Nos outros idiomas, esses itens
   mostram a descrição em português.
+- Aba "Favoritos": os 6 favoritos de cada Pokémon (normais, de Evento e do
+  Bubbly) vêm das páginas de favoritos do PokopiaDex
+  (https://pokopiadex.com/pokedex/favorites/...). Os do Dazzling ficaram de
+  fora, porque o jogo ainda não está nessa atualização.
 - Alguns itens do jogo que o PokopiaDex lista (festas, adesivos etc.) ainda
   não estão na tabela de nomes do PokoHex, por isso não aparecem no programa.
 

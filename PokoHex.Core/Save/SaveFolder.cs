@@ -15,6 +15,12 @@ public sealed class SaveFolder
     public int[] StageIds { get; }
     public bool IsEdited => Common.IsEdited || Stages.Values.Any(z => z.IsEdited) || Photos?.Screenshots.IsEdited == true;
 
+    /// <summary>True when any map area (that was opened) has moved or replaced objects.</summary>
+    public bool MapEdited => Stages.Values.Any(z => z.IsEdited);
+
+    /// <summary>Puts every map area back as it was when the save was opened. Each area can still be undone. Returns how many bytes were restored.</summary>
+    public int RestoreMapOriginals() => Stages.Values.Where(z => z.IsEdited).Sum(z => z.RestoreOriginal());
+
     private SaveFolder(string folder, Dictionary<string, byte[]> files)
     {
         Folder = folder;
