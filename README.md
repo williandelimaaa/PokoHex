@@ -1,5 +1,6 @@
-PokoHex
-=====
+<p align="center">
+  <img src="docs/images/logo.png" alt="PokoHex" width="560">
+</p>
 
 ![License](https://img.shields.io/badge/License-GPLv3-blue.svg)
 
@@ -21,6 +22,46 @@ PokoHex
 * Brazilian Portuguese interface and item names/descriptions ("Português Brasileiro" as a 10th item language)
 * **Favorites tab (v1.1.0):** pick a Pokémon (normal, Event or Bubbly), see the items it likes (its 6 favorites) and send the ones you choose to the bag or to a storage box, with undo
 * Light (Windows) and dark look, chosen in the Theme menu; big tabs of the same size; an opening screen whose hexagon outline fills like a loading bar (can be turned off in the Theme menu)
+
+### Screenshots / Capturas de tela
+
+In the order of the tabs of the app. / Na ordem das abas do programa.
+
+**Player / Jogador**
+
+<img src="docs/images/01-jogador.png" alt="Player / Jogador" width="820">
+
+**Bag / Bolsa**
+
+<img src="docs/images/02-bolsa.png" alt="Bag / Bolsa" width="820">
+
+**Storage / Armazenamento**
+
+<img src="docs/images/03-armazenamento.png" alt="Storage / Armazenamento" width="820">
+
+**Favorites / Favoritos**
+
+<img src="docs/images/04-favoritos.png" alt="Favorites / Favoritos" width="820">
+
+**Villagers / Moradores**
+
+<img src="docs/images/05-moradores.png" alt="Villagers / Moradores" width="820">
+
+**Catalogue / Catálogo**
+
+<img src="docs/images/06-catalogo.png" alt="Catalogue / Catálogo" width="820">
+
+**Photo spots / Pontos de foto**
+
+<img src="docs/images/07-pontos-de-foto.png" alt="Photo spots / Pontos de foto" width="820">
+
+**Map / Mapa**
+
+<img src="docs/images/08-mapa.png" alt="Map / Mapa" width="820">
+
+**Flags**
+
+<img src="docs/images/09-flags.png" alt="Flags" width="820">
 
 ### Third-party content included
 
