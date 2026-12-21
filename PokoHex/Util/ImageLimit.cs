@@ -40,6 +40,15 @@ public static class ImageLimit
 /// <summary>A picture box that shows its picture with <see cref="ImageLimit"/>: proportions kept, never magnified too much.</summary>
 public class LimitedPictureBox : PictureBox
 {
+    /// <summary>
+    /// When above 0, the height this box asks for in a table row that sizes itself. Without it, a picture box asks for the size of its
+    /// picture, and a big picture would make the row (and the buttons under it) very tall.
+    /// </summary>
+    public int PreferredHeight { get; set; }
+
+    public override Size GetPreferredSize(Size proposedSize) =>
+        PreferredHeight > 0 ? new Size(0, PreferredHeight) : base.GetPreferredSize(proposedSize);
+
     protected override void OnPaint(PaintEventArgs pe)
     {
         if (Image == null || SizeMode != PictureBoxSizeMode.Zoom)

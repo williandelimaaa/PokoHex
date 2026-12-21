@@ -9,6 +9,9 @@ namespace PokoHex;
 /// <summary>How a color is drawn as a small picture, in the closed box and in the palette (one look everywhere).</summary>
 internal static class PaletteIcons
 {
+    /// <summary>The value of the "No change" choice of the boxes used for several items at once.</summary>
+    public const ushort NoChange = ushort.MaxValue;
+
     /// <summary>
     /// Draws the picture of a color in <paramref name="room"/>: the game's own swatch (kept in proportion, never magnified more than the
     /// picture limit), an empty square with a slash for "Original" (no color chosen), or three bands for "all colors".
@@ -29,6 +32,15 @@ internal static class PaletteIcons
                 using var brush = new SolidBrush(bands[i]);
                 g.FillRectangle(brush, left, room.Top, right - left, room.Height);
             }
+        }
+        else if (value == NoChange)
+        {
+            // An empty square with a dashed border and a dash in the middle: nothing is chosen, the colors stay as they are.
+            g.FillRectangle(Brushes.White, room);
+            using var dashed = new Pen(Color.Gray) { DashStyle = DashStyle.Dash };
+            g.DrawRectangle(dashed, room.X + 3, room.Y + 3, room.Width - 7, room.Height - 7);
+            var middle = room.Top + (room.Height / 2);
+            g.DrawLine(Pens.Gray, room.Left + (room.Width / 2) - 5, middle, room.Left + (room.Width / 2) + 5, middle);
         }
         else if (value is > 0 and <= ItemPaintInfo.ColorCount)
         {

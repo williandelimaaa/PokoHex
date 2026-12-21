@@ -134,9 +134,14 @@ public sealed class ItemTiles : ScrollableControl
     private SplitContainer? Split;
     private int SplitBefore = -1;
     private bool SplitFitted;
-    private int Hover = -1, PressedIndex = -1, Anchor = -1, DropIndex = -1;
+    private int Hover = -1, PressedIndex = -1, SelectionAnchor = -1, DropIndex = -1;
     private Point PressPoint;
     private bool Armed, CollapseOnRelease;
+    // Selection square: pressed on an empty spot of the grid and dragged. Points are in the coordinates of the whole grid (not of what is on screen).
+    private bool MarqueePressed, MarqueeActive, MarqueeAdds;
+    private Point MarqueeStart, MarqueeEnd;
+    private HashSet<int> MarqueeBase = [];
+    private string MarqueeLast = string.Empty;
     private List<DataGridViewRow>? Dragging;
     private DragGhost? Ghost;
 
@@ -428,6 +433,14 @@ public sealed class ItemTiles : ScrollableControl
             var icon = Grid.Rows[i].Cells[IconColumn].Value as Image;
             DrawTile(g, i, rect, icon, isSelected, isSelected ? selectedFill : i == Hover ? hover : idle, line, numberFont, countFont);
         }
+        if (MarqueeActive)
+        {
+            var square = MarqueeRectangle();
+            using var fill = new SolidBrush(Color.FromArgb(48, SystemColors.Highlight));
+            using var border = new Pen(SystemColors.Highlight, 1f);
+            g.FillRectangle(fill, square);
+            g.DrawRectangle(border, square);
+        }
     }
 
     private void DrawTile(Graphics g, int row, Rectangle rect, Image? icon, bool selected, Color fill, Color line, Font numberFont, Font countFont)
@@ -567,6 +580,70 @@ public sealed class ItemTiles : ScrollableControl
 
     private static IReadOnlyCollection<int> Range(int a, int b) => [.. Enumerable.Range(Math.Min(a, b), Math.Abs(a - b) + 1)];
 
+    private Point ToContent(Point screenPoint) => new(screenPoint.X - AutoScrollPosition.X, screenPoint.Y - AutoScrollPosition.Y);
+
+    private Rectangle MarqueeRectangle() =>
+        Rectangle.FromLTRB(Math.Min(MarqueeStart.X, MarqueeEnd.X), Math.Min(MarqueeStart.Y, MarqueeEnd.Y), Math.Max(MarqueeStart.X, MarqueeEnd.X), Math.Max(MarqueeStart.Y, MarqueeEnd.Y));
+
+    /// <summary>The tiles that the square touches.</summary>
+    private List<int> TilesIn(Rectangle square)
+    {
+        var hits = new List<int>();
+        var rowHeight = TileHeight + Gap;
+        var firstRow = Math.Max(0, (square.Top - Pad) / rowHeight);
+        var lastRow = Math.Max(0, (square.Bottom - Pad) / rowHeight);
+        for (var row = firstRow; row <= lastRow; row++)
+        {
+            for (var column = 0; column < Columns; column++)
+            {
+                var index = (row * Columns) + column;
+                if (index >= Count)
+                    return hits;
+                if (TileRect(index).IntersectsWith(square))
+                    hits.Add(index);
+            }
+        }
+        return hits;
+    }
+
+    /// <summary>Follows the mouse: grows the square, scrolls when the mouse is past the top or bottom, and selects the tiles it touches.</summary>
+    private void UpdateMarquee(Point mouse)
+    {
+        if (Grid == null)
+            return;
+        if (!MarqueeActive)
+        {
+            var drag = SystemInformation.DragSize;
+            var origin = new Point(MarqueeStart.X + AutoScrollPosition.X, MarqueeStart.Y + AutoScrollPosition.Y);
+            if (Math.Abs(mouse.X - origin.X) < drag.Width && Math.Abs(mouse.Y - origin.Y) < drag.Height)
+                return;
+            MarqueeActive = true;
+            Tip.SetToolTip(this, string.Empty);
+        }
+        // Past the top or bottom edge, the grid scrolls so the square can go on.
+        var step = Math.Max(8, TileHeight / 3);
+        if (mouse.Y < 0)
+            AutoScrollPosition = new Point(-AutoScrollPosition.X, -AutoScrollPosition.Y - step);
+        else if (mouse.Y > ClientSize.Height)
+            AutoScrollPosition = new Point(-AutoScrollPosition.X, -AutoScrollPosition.Y + step);
+        var content = ToContent(mouse);
+        var width = Math.Max(ClientSize.Width, AutoScrollMinSize.Width);
+        var height = Math.Max(ClientSize.Height, AutoScrollMinSize.Height);
+        MarqueeEnd = new Point(Math.Clamp(content.X, 0, width), Math.Clamp(content.Y, 0, height));
+        var hits = TilesIn(MarqueeRectangle());
+        var wanted = new HashSet<int>(MarqueeBase);
+        wanted.UnionWith(hits);
+        // The selection is only rewritten when the tiles under the square change (every change reaches the rest of the screen).
+        var key = string.Join(',', wanted.OrderBy(z => z));
+        if (key != MarqueeLast)
+        {
+            MarqueeLast = key;
+            var current = hits.Count > 0 ? hits[^1] : -1;
+            SetSelection(wanted, current);
+        }
+        Invalidate();
+    }
+
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
@@ -575,6 +652,18 @@ public sealed class ItemTiles : ScrollableControl
         CollapseOnRelease = false;
         PressedIndex = -1;
         var index = IndexAt(e.Location);
+        MarqueePressed = false;
+        if (Grid != null && e.Button == MouseButtons.Left && Grid.MultiSelect && Count > 0 && (ModifierKeys & Keys.Shift) != 0)
+        {
+            // Shift pressed with the left button: a selection square starts (it shows once the mouse has moved a little).
+            // With Ctrl too, the square adds to what was already selected. Without a drag, Shift+click still selects the range.
+            MarqueePressed = true;
+            MarqueeActive = false;
+            MarqueeAdds = (ModifierKeys & Keys.Control) != 0;
+            MarqueeStart = MarqueeEnd = ToContent(e.Location);
+            MarqueeBase = MarqueeAdds ? [.. Grid.SelectedRows.Cast<DataGridViewRow>().Select(z => z.Index)] : [];
+            MarqueeLast = string.Empty;
+        }
         if (Grid == null || index < 0)
             return;
         if (e.Button == MouseButtons.Right)
@@ -589,7 +678,7 @@ public sealed class ItemTiles : ScrollableControl
         var keys = ModifierKeys;
         if ((keys & Keys.Shift) != 0)
         {
-            var from = Anchor >= 0 ? Anchor : CurrentIndex;
+            var from = SelectionAnchor >= 0 ? SelectionAnchor : CurrentIndex;
             var chosen = new HashSet<int>(Range(from, index));
             if ((keys & Keys.Control) != 0)
                 chosen.UnionWith(Grid.SelectedRows.Cast<DataGridViewRow>().Select(z => z.Index));
@@ -600,12 +689,12 @@ public sealed class ItemTiles : ScrollableControl
             var chosen = new HashSet<int>(Grid.SelectedRows.Cast<DataGridViewRow>().Select(z => z.Index));
             if (!chosen.Remove(index))
                 chosen.Add(index);
-            Anchor = index;
+            SelectionAnchor = index;
             SetSelection(chosen, chosen.Contains(index) ? index : CurrentIndex);
         }
         else
         {
-            Anchor = index;
+            SelectionAnchor = index;
             PressedIndex = index;
             PressPoint = e.Location;
             Armed = true;
@@ -619,6 +708,15 @@ public sealed class ItemTiles : ScrollableControl
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
+        if (MarqueePressed)
+        {
+            var wasActive = MarqueeActive;
+            MarqueePressed = false;
+            MarqueeActive = false;
+            if (wasActive)
+                Invalidate();
+            return;
+        }
         var clicked = Armed && PressedIndex >= 0 && e.Button == MouseButtons.Left && IndexAt(e.Location) == PressedIndex ? PressedIndex : -1;
         if (Armed && CollapseOnRelease && PressedIndex >= 0 && e.Button == MouseButtons.Left)
             SetSelection([PressedIndex], PressedIndex);
@@ -647,6 +745,11 @@ public sealed class ItemTiles : ScrollableControl
             Cursor = index >= 0 ? Cursors.Hand : Cursors.Default;
             Tip.SetToolTip(this, index >= 0 ? TipText(index) : string.Empty);
             Invalidate();
+        }
+        if (MarqueePressed && (e.Button & MouseButtons.Left) != 0)
+        {
+            UpdateMarquee(e.Location);
+            return;
         }
         if (Armed && e.Button == MouseButtons.Left && Grid is DragGrid)
         {
@@ -791,12 +894,12 @@ public sealed class ItemTiles : ScrollableControl
         next = Math.Clamp(next, 0, Count - 1);
         if (e.Shift)
         {
-            Anchor = Anchor >= 0 ? Anchor : current;
-            SetSelection(Range(Anchor, next), next);
+            SelectionAnchor = SelectionAnchor >= 0 ? SelectionAnchor : current;
+            SetSelection(Range(SelectionAnchor, next), next);
         }
         else
         {
-            Anchor = next;
+            SelectionAnchor = next;
             SetSelection([next], next);
         }
         EnsureVisible(next);

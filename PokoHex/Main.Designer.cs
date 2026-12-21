@@ -32,8 +32,8 @@ partial class Main
         Menu_Backups = new ToolStripMenuItem("Manage &backups...", null, Menu_Backups_Click);
         var exit = new ToolStripMenuItem("E&xit", null, Menu_Exit_Click);
         var about = new ToolStripMenuItem("&Credits", null, Menu_About_Click);
-        var shortcuts = new ToolStripMenuItem("&Shortcuts and marks...", null, Menu_Shortcuts_Click);
-        var help = new ToolStripMenuItem("&Help");
+        // "Help" has no list under it: clicking it opens the window with the shortcuts, the marks and the tips.
+        var help = new ToolStripMenuItem("&Help", null, Menu_Shortcuts_Click);
         var theme = new ToolStripMenuItem("&Theme");
         Menu_ThemeLight = new ToolStripMenuItem("&Light (Windows)", null, (_, _) => Menu_Theme_Click(false)) { Checked = !AppSettings.DarkTheme };
         Menu_ThemeDark = new ToolStripMenuItem("&Dark", null, (_, _) => Menu_Theme_Click(true)) { Checked = AppSettings.DarkTheme };
@@ -103,6 +103,7 @@ partial class Main
         B_Paste = new Button();
         B_Duplicate = new Button();
         Editor_Paint = new ItemPaintEditor();
+        Batch = new BatchPanel("Send to storage");
         clear = new Button();
         L_Amount = new Label();
         L_Several = PanelKit.Heading("Several slots", Font);
@@ -118,7 +119,6 @@ partial class Main
         menu.Items.Add(language);
         menu.Items.Add(Menu_Language);
         menu.Items.Add(help);
-        help.DropDownItems.Add(shortcuts);
         // "Credits" is a menu of its own, next to "Help": one click opens the credits.
         menu.Items.Add(about);
         Menu_Edit.DropDownItems.AddRange([Menu_Undo, Menu_Redo, new ToolStripSeparator(), Menu_Copy, Menu_Cut, Menu_Paste, Menu_PasteEmpty, Menu_Duplicate, Menu_Clear, new ToolStripSeparator(), Menu_SelectAll]);
@@ -328,6 +328,12 @@ partial class Main
         Editor_Paint.SizeChanged += Editor_Paint_SizeChanged;
         Editor_Paint.VisibleChanged += Editor_Paint_SizeChanged;
         Editor_Paint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        // What to do with several selected slots at once; it takes the place of the editor of one slot while two or more are selected.
+        Batch.Location = new Point(16, 0);
+        Batch.Size = new Size(352, 300);
+        Batch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        Batch.SizeChanged += Editor_Paint_SizeChanged;
+        Batch.VisibleChanged += Editor_Paint_SizeChanged;
         L_Catalog.Location = new Point(16, 0);
         L_Catalog.Size = new Size(352, 20);
         L_Catalog.ForeColor = SystemColors.GrayText;
@@ -336,7 +342,7 @@ partial class Main
         L_ItemHelp.Location = new Point(16, 0);
         L_ItemHelp.Size = new Size(352, 300);
         L_ItemHelp.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        L_ItemHelp.Text = "Search an item by name, choose the amount and colors, then press Set.\r\nClick a slot to select it. Drag over several slots, or use Shift and Ctrl, to select more.\r\nDrag the selected slots onto another slot to move them (hold Ctrl to copy).\r\nRight-click: Copy, Cut, Paste, Duplicate and Clear.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots, Ctrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\nCtrl+B sends the selected slot to the selected storage slot; Ctrl+Shift+B brings the storage slot into it.";
+        L_ItemHelp.Text = "Pick an item, set the amount and colors, then press Set.\r\nShift + drag selects several slots; Ctrl + click picks them one by one.\r\nDrag slots to move them (Ctrl copies). Right-click for more.\r\nCtrl+B / Ctrl+Shift+B: copy between bag and storage.";
         L_ItemHelp.ForeColor = SystemColors.GrayText;
         L_Several.Location = new Point(16, 0);
         Sep_Actions.Location = new Point(16, 0);
@@ -349,7 +355,9 @@ partial class Main
         Bar_Search.ChosenChanged += Bar_Search_ChosenChanged;
         Bar_Search.SizeChanged += Editor_Paint_SizeChanged;
         Bar_Search.VisibleChanged += Editor_Paint_SizeChanged;
-        split.Panel2.Controls.AddRange([L_Slot, Bar_Search, L_Amount, NUD_Count, Editor_Paint, L_Catalog, Sep_Actions, P_Actions, L_Several, P_Multi, L_ItemHelp]);
+        split.Panel2.Controls.AddRange([L_Slot, Bar_Search, Editor_Paint, Batch, L_Catalog, Sep_Actions, P_Actions, L_Several, P_Multi, L_ItemHelp]);
+        // The amount sits next to the picture of the item, inside the search bar.
+        Bar_Search.HostAmount(L_Amount, NUD_Count);
         split.Panel2.SizeChanged += (_, _) => LayoutRight();
         items.Controls.Add(split);
         Controls.Add(TC_Editor);
@@ -407,6 +415,7 @@ partial class Main
     private SplitContainer split = null!;
     private Button clear = null!;
     private ItemPaintEditor Editor_Paint = null!;
+    private BatchPanel Batch = null!;
     private VillagerEditor Editor_Villagers = null!;
     private MapEditor Editor_Map = null!;
     private FlagEditor Editor_Flags = null!;

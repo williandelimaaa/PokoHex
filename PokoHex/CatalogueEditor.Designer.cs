@@ -139,6 +139,8 @@ partial class CatalogueEditor
         PB_Entry.Name = "PB_Entry";
         PB_Entry.Dock = DockStyle.Fill;
         PB_Entry.MinimumSize = new Size(0, Font.Height * 8);
+        // The picture takes a modest height (the buttons come right under it), whatever the size of the picture is.
+        PB_Entry.PreferredHeight = Font.Height * 9;
         PB_Entry.Margin = new Padding(3, 3, 3, 8);
         PB_Entry.SizeMode = PictureBoxSizeMode.Zoom;
         L_Name.Name = "L_Name";
@@ -219,7 +221,7 @@ partial class CatalogueEditor
     private Label L_Count = null!;
     private GroupBox GB_Entry = null!;
     private TableLayoutPanel Detail = null!;
-    private PictureBox PB_Entry = null!;
+    private LimitedPictureBox PB_Entry = null!;
     private Label L_Name = null!;
     private Label L_State = null!;
     private Button B_Unlock = null!;

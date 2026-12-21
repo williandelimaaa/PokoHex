@@ -362,7 +362,7 @@ public partial class Main
 
     private void Menu_Shortcuts_Click(object? sender, EventArgs e)
     {
-        var text = Loc.T("Shortcuts")
+        var text = Loc.T("Shortcuts and help")
             + "\r\n\r\n" + Loc.T("Ctrl+O   open a save folder")
             + "\r\n" + Loc.T("Ctrl+S   export a copy of the save")
             + "\r\n" + Loc.T("Ctrl+Shift+S   save to the same folder (with backup)")
@@ -372,12 +372,15 @@ public partial class Main
             + "\r\n" + Loc.T("Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots")
             + "\r\n" + Loc.T("Ctrl+D duplicate, Del clear, Ctrl+A select all")
             + "\r\n" + Loc.T("Drag with the mouse to move slots; hold Ctrl to copy them")
+            + "\r\n" + Loc.T("Shift + drag draws a square to select several slots; Ctrl + click picks them one by one")
+            + "\r\n" + Loc.T("With two or more slots selected, the side panel offers color, amount, copy, cut, duplicate, clear and sending to the other tab")
+            + "\r\n" + Loc.T("Ctrl+B copies the bag slot into the storage slot; Ctrl+Shift+B does the opposite")
             + "\r\n\r\n" + Loc.T("Favorites:")
             + "\r\n" + Loc.T("Select items (click, Ctrl or Shift), then Ctrl+C or right-click > Copy, and paste in Items or Storage with Ctrl+V")
             + "\r\n\r\n" + Loc.T("Marks on the tabs:")
             + "\r\n" + Loc.T("Red tab: something was changed but not applied yet (press Set).")
             + "\r\n" + Loc.T("An asterisk (*) in the window title: there are changes not exported yet.");
-        MessageBox.Show(this, text, Loc.T("Shortcuts"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+        MessageBox.Show(this, text, Loc.T("Shortcuts and help"), MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     // ---- "Not applied yet" marks ----

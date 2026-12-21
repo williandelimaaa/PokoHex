@@ -48,6 +48,8 @@ public partial class Main : Form
         };
         Splash.Report(85);
         Editor_Storage.BagChanged += (_, _) => LoadInventory();
+        Editor_Storage.BagTransferRequested += toBag => BagStorageTransfer(toBag);
+        Editor_Storage.SendToBagRequested = BagReceiveItems;
         Editor_Favorites.FreeSlots = FavoritesFreeSlots;
         Editor_Favorites.Send = FavoritesSend;
         CB_Inventory.SelectedIndex = 0;
@@ -615,12 +617,15 @@ public partial class Main : Form
     /// <summary>Puts the controls of the side panel one under the other. Hidden ones (the colors of an item that takes none, the tips) take no room.</summary>
     private void LayoutRight()
     {
-        if (Bar_Search == null || P_Multi == null)
+        if (Bar_Search == null || P_Multi == null || Batch == null)
             return;
+        // While several slots are selected, the color editor of one slot stays away (loading a slot would show it again).
+        if (BatchActive)
+            Editor_Paint.Visible = false;
         FitSidePanel();
         PanelKit.Stack(Bar_Search, L_Slot.Bottom,
+            PanelKit.Row(10, Batch),
             PanelKit.Row(10, Bar_Search),
-            PanelKit.Row(12, L_Amount, NUD_Count),
             PanelKit.Row(12, Editor_Paint),
             PanelKit.Row(8, L_Catalog),
             PanelKit.Row(12, Sep_Actions),
@@ -641,7 +646,7 @@ public partial class Main : Form
         int Need(Button button) => TextRenderer.MeasureText(button.Text, button.Font).Width + (int)(28 * scale);
         var multi = (3 * new[] { Need(B_Copy), Need(B_Paste), Need(B_Duplicate) }.Max()) + 12;
         var actions = (int)Math.Ceiling(Math.Max(Need(B_Set) / 0.62, Need(clear) / 0.38)) + 6;
-        var wanted = (int)(16 * scale) + Math.Max(Math.Max(multi, actions), Bar_Search.RequiredWidth) + (int)(12 * scale) + SystemInformation.VerticalScrollBarWidth;
+        var wanted = (int)(16 * scale) + new[] { multi, actions, Bar_Search.RequiredWidth, Batch.RequiredWidth }.Max() + (int)(12 * scale) + SystemInformation.VerticalScrollBarWidth;
         var minimum = Math.Max((int)(310 * scale), wanted);
         try
         {
@@ -652,7 +657,7 @@ public partial class Main : Form
         Tiles_Items.EnsureGridWidth();
 
         var width = Math.Max((int)(150 * scale), host.ClientSize.Width - (int)(16 * scale) - (int)(12 * scale));
-        foreach (var control in new Control[] { Bar_Search, Editor_Paint, L_Catalog, Sep_Actions, P_Actions, P_Multi, L_ItemHelp })
+        foreach (var control in new Control[] { Bar_Search, Editor_Paint, Batch, L_Catalog, Sep_Actions, P_Actions, P_Multi, L_ItemHelp })
             if (control.Width != width)
                 control.Width = width;
         var helpHeight = TextRenderer.MeasureText(L_ItemHelp.Text, L_ItemHelp.Font, new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height + (int)(8 * scale);
@@ -708,6 +713,15 @@ public partial class Main : Form
             M_Undo.Enabled = has && BagUndo.CanUndo;
         };
         DGV_Items.ContextMenuStrip = BagMenu;
+        // Two or more slots selected: the side panel shows what can be done with all of them.
+        DGV_Items.SelectionChanged += (_, _) => UpdateBatchMode();
+        Batch.ApplyColorClicked += BagBatchColor;
+        Batch.ApplyAmountClicked += BagBatchAmount;
+        Batch.CopyClicked += () => BagCopy(cut: false);
+        Batch.CutClicked += () => BagCopy(cut: true);
+        Batch.DuplicateClicked += BagDuplicate;
+        Batch.ClearClicked += BagClear;
+        Batch.SendClicked += BagBatchSend;
         DGV_Items.RowsDropped += Bag_RowsDropped;
         DragGrid.ForwardEnter = (s, e) => Main_DragEnter(s!, e);
         DragGrid.ForwardDrop = (s, e) => Main_DragDrop(s!, e);
@@ -934,6 +948,148 @@ public partial class Main : Form
         L_Status.Text = Loc.F("Cleared {0} slot(s).", slots.Count);
     }
 
+    // ---- Several slots selected: what to do with all of them ----
+
+    private bool BatchActive;
+
+    /// <summary>Two or more slots selected: the panel for all of them takes the place of the editor of one slot (and back).</summary>
+    private void UpdateBatchMode()
+    {
+        if (Batch == null)
+            return;
+        var many = SAV != null && DGV_Items.SelectedRows.Count >= 2;
+        if (many)
+        {
+            var inventory = SAV!.Common.Inventory;
+            var slots = BagSelectedSlots();
+            var filled = slots.Where(z => !inventory[z].IsEmpty).ToList();
+            var colors = filled.Select(z => inventory[z].PaintCount).ToList();
+            L_Slot.Text = Loc.F("{0} slots selected", slots.Count);
+            Batch.SetSelection(filled.Count, colors.Count == 0 ? 0 : colors.Max(), colors.Count(z => z > 0));
+        }
+        if (many == BatchActive)
+            return;
+        BatchActive = many;
+        // The controls of one slot (only the color editor ever hides itself, when the item takes no color).
+        var single = new Control[] { Bar_Search, L_Catalog, Sep_Actions, P_Actions, L_Several, P_Multi };
+        if (many)
+        {
+            foreach (var control in single)
+                control.Visible = false;
+            Editor_Paint.Visible = false;
+            Batch.Visible = true;
+            Batch.DoLayout();
+        }
+        else
+        {
+            Batch.Visible = false;
+            foreach (var control in single)
+                control.Visible = true;
+            if (SAV != null)
+            {
+                Editor_Paint.Visible = SAV.Common.Inventory[SelectedSlot].PaintCount != 0;
+                UpdateSlotLabel();
+                // The editor of one slot shows the slot again (unless a selection event is in the middle of changing it).
+                if (!Loading && !ChangingSlot)
+                    LoadSlot();
+            }
+        }
+        LayoutRight();
+    }
+
+    /// <summary>The colors chosen in the side panel go to every selected item that has that color (an item with fewer colors ignores the rest).</summary>
+    private void BagBatchColor(ushort?[] colors)
+    {
+        if (SAV == null)
+            return;
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        var inventory = SAV.Common.Inventory;
+        var writes = new List<(int Slot, uint Raw, byte Count)>();
+        var paintable = 0;
+        foreach (var slot in selection)
+        {
+            var item = inventory[slot];
+            if (item.IsEmpty || item.PaintCount == 0)
+                continue;
+            paintable++;
+            var copy = new Item(new byte[Item.SIZE], item.PaintEditable) { RawValue = item.RawValue, Count = item.Count };
+            var paint = copy.Paint;
+            // An item with a pattern keeps the pattern: its first color cannot be changed.
+            var first = paint.Pattern == 0 && colors[0] is { } c1 ? c1 : paint.Color1;
+            try { copy.Paint = new ItemPaint(first, colors[1] ?? paint.Color2, colors[2] ?? paint.Color3, paint.Pattern); }
+            catch (ArgumentException) { continue; }
+            if (copy.RawValue != item.RawValue)
+                writes.Add((slot, copy.RawValue, item.Count));
+        }
+        if (writes.Count == 0)
+        {
+            L_Status.Text = paintable == 0 ? Loc.T("None of the selected items can be painted.") : Loc.T("Nothing changed: the colors were already like that.");
+            return;
+        }
+        BagApply(writes);
+        BagSelect(selection);
+        L_Status.Text = Loc.F("Colors changed in {0} of {1} item(s).", writes.Count, selection.Count(z => !inventory[z].IsEmpty));
+    }
+
+    /// <summary>The same amount in every selected item.</summary>
+    private void BagBatchAmount(int amount)
+    {
+        if (SAV == null)
+            return;
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        var inventory = SAV.Common.Inventory;
+        var filled = selection.Where(z => !inventory[z].IsEmpty).ToList();
+        var writes = filled.Where(z => inventory[z].Count != amount).Select(z => (z, inventory[z].RawValue, (byte)amount)).ToList();
+        if (writes.Count == 0)
+        {
+            L_Status.Text = Loc.T("Nothing changed: the amount was already like that.");
+            return;
+        }
+        BagApply(writes);
+        BagSelect(selection);
+        L_Status.Text = Loc.F("Amount set to {0} in {1} item(s).", amount, writes.Count);
+    }
+
+    /// <summary>"Send to storage": copies the selected items into the free slots of the open storage box, starting at its selected slot.</summary>
+    private void BagBatchSend()
+    {
+        if (SAV == null)
+            return;
+        if (!Editor_Storage.HasStage)
+        {
+            L_Status.Text = Loc.T("Open a save to read the big storage boxes.");
+            return;
+        }
+        var selection = BagSelectedSlots();
+        if (!CommitForm())
+            return;
+        var inventory = SAV.Common.Inventory;
+        var items = selection.Where(z => !inventory[z].IsEmpty).Select(z => (inventory[z].RawValue, inventory[z].Count)).ToList();
+        if (items.Count == 0)
+        {
+            L_Status.Text = Loc.T("Nothing to copy, the selected slots are empty.");
+            return;
+        }
+        L_Status.Text = Editor_Storage.ReceiveItems(items);
+    }
+
+    /// <summary>Items sent from the storage tab: they go into the free slots of the bag (all of them or none). Returns the message to show.</summary>
+    private string BagReceiveItems(IReadOnlyList<(uint Raw, byte Count)> items)
+    {
+        if (SAV == null || !CommitForm())
+            return string.Empty;
+        var inventory = SAV.Common.Inventory;
+        var empties = Enumerable.Range(InventoryStart, BagEnd - InventoryStart).Where(z => inventory[z].IsEmpty).ToList();
+        if (empties.Count < items.Count)
+            return Loc.F("There are not enough empty slots: {0} needed, {1} free. Nothing was changed.", items.Count, empties.Count);
+        BagApply(items.Select((z, i) => (empties[i], z.Raw, z.Count)).ToList());
+        return Loc.F("Copied {0} slot(s) into the bag.", items.Count);
+    }
+
     private void BagUndoLast() => BagStep(redo: false);
 
     private void BagRedoLast() => BagStep(redo: true);
@@ -1069,6 +1225,8 @@ public partial class Main : Form
         LayoutRight();
         FixPlayerHeader();
         Loc.Apply(BagMenu);
+        UpdateBatchMode();
+        Batch.DoLayout();
         Editor_Storage.RefreshUiLanguage();
         Editor_Favorites.RefreshUiLanguage();
         Editor_Catalogue.RefreshUiLanguage();

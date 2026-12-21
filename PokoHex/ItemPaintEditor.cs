@@ -14,14 +14,78 @@ public partial class ItemPaintEditor : UserControl
     private int ColorCount;
     private bool AllowsPattern;
     private bool GalleryOpen;
+    private bool BatchMode;
+
+    /// <summary>Raised in the mode for several items, when a color is chosen or the choices are cleared.</summary>
+    public event EventHandler? BatchChoiceChanged;
     public bool HasChanges => ColorCount != 0 && Value != Loaded;
     public ItemPaint Value => new(GetValue(CB_Color1), GetValue(CB_Color2), GetValue(CB_Color3), GetValue(CB_Pattern));
 
     public ItemPaintEditor() => InitializeComponent();
 
+    /// <summary>
+    /// The editor for several items at once: every box starts with "No change", and only the boxes the items can have are shown
+    /// (the most colors any of them takes).
+    /// </summary>
+    public void LoadBatch(int colorCount)
+    {
+        Loading = true;
+        BatchMode = true;
+        Loaded = default;
+        ColorCount = colorCount;
+        AllowsPattern = false;
+        Visible = colorCount != 0;
+        foreach (var box in new[] { CB_Color1, CB_Color2, CB_Color3 })
+        {
+            var choices = new List<ItemInfo> { new(PaletteIcons.NoChange, Loc.T("No change")) };
+            choices.AddRange(Enumerable.Range(0, ItemPaintInfo.ColorCount + 1).Select(i => new ItemInfo((ushort)i, PaintColors.Name(i))));
+            box.DataSource = choices;
+            box.DisplayMember = nameof(ItemInfo.Text);
+            box.ValueMember = nameof(ItemInfo.Value);
+            box.SelectedIndex = 0;
+            box.Enabled = true;
+        }
+        Bind(CB_Pattern, 0, 0, true);
+        BindColorAll();
+        CB_ColorAll.Enabled = true;
+        ShowBoxes();
+        SyncCaptions();
+        UpdateTips();
+        ApplyHeights();
+        Loading = false;
+    }
+
+    /// <summary>The colors chosen in the mode for several items (null: "No change").</summary>
+    public ushort?[] BatchColors() => new[] { CB_Color1, CB_Color2, CB_Color3 }.Select(z => GetValue(z) == PaletteIcons.NoChange ? (ushort?)null : GetValue(z)).ToArray();
+
+    public bool HasBatchChoice => BatchMode && BatchColors().Any(z => z != null);
+
+    /// <summary>
+    /// Shows only the boxes the item has: one color, one box; two colors, two boxes; and so on. "All" appears only when there is
+    /// more than one color. The boxes follow each other from the left, with no gaps.
+    /// </summary>
+    private void ShowBoxes()
+    {
+        var column = 0;
+        var parts = new[] { (L_Color1, CB_Color1, 1), (L_Color2, CB_Color2, 2), (L_Color3, CB_Color3, 3), (L_ColorAll, CB_ColorAll, 2) };
+        TLP_Paint.SuspendLayout();
+        foreach (var (caption, box, needed) in parts)
+        {
+            var shown = ColorCount >= needed;
+            caption.Visible = box.Visible = shown;
+            if (!shown)
+                continue;
+            TLP_Paint.SetColumn(caption, column);
+            TLP_Paint.SetColumn(box, column);
+            column++;
+        }
+        TLP_Paint.ResumeLayout(true);
+    }
+
     public void LoadItem(Item item)
     {
         Loading = true;
+        BatchMode = false;
         Loaded = item.Paint;
         ColorCount = item.PaintCount;
         AllowsPattern = item.AllowsPattern;
@@ -37,6 +101,7 @@ public partial class ItemPaintEditor : UserControl
         // The box that puts the same color on every part only makes sense for items with more than one part.
         BindColorAll();
         CB_ColorAll.Enabled = ColorCount > 1;
+        ShowBoxes();
         SyncCaptions();
         UpdateTips();
         var area = GetValue(CB_PaintArea);
@@ -67,8 +132,7 @@ public partial class ItemPaintEditor : UserControl
         CB_Pattern.ItemHeight = Scaled(28);
         TLP_Paint.RowStyles[0].Height = Scaled(20);
         TLP_Paint.RowStyles[1].Height = Scaled(48);
-        TLP_Paint.RowStyles[2].Height = Scaled(40);
-        var paintHeight = Scaled(178);
+        var paintHeight = Scaled(112);
         GB_Paint.Height = GalleryOpen ? Scaled(56) : paintHeight;
         Height = GalleryOpen && ColorCount != 0 ? Scaled(316) : paintHeight;
     }
@@ -126,6 +190,8 @@ public partial class ItemPaintEditor : UserControl
         CB_ColorAll.SelectedIndex = -1; // ready for the next choice
         Loading = false;
         RefreshGallery();
+        if (BatchMode)
+            BatchChoiceChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private static ushort GetValue(ComboBox box) => (box.SelectedItem as ItemInfo)?.Value ?? 0;
@@ -156,7 +222,11 @@ public partial class ItemPaintEditor : UserControl
     {
         UpdateTips();
         if (!Loading)
+        {
             RefreshGallery();
+            if (BatchMode)
+                BatchChoiceChanged?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     private void B_Gallery_Click(object sender, EventArgs e)

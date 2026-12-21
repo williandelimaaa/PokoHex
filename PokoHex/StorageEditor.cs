@@ -24,13 +24,9 @@ public sealed class StorageEditor : UserControl
     private readonly Label L_Slot = new();
     private readonly Label L_Amount = new();
     private readonly Label L_Several = PanelKit.Heading("Several slots", SystemFonts.DefaultFont);
-    private readonly Label L_BagHeading = PanelKit.Heading("Between the box and the bag", SystemFonts.DefaultFont);
-    private readonly Label L_BagSlot = new();
     private readonly Label Sep_Actions = PanelKit.Line(352);
-    private readonly Label Sep_Bag = PanelKit.Line(352);
     private TableLayoutPanel P_Actions = null!;
     private TableLayoutPanel P_Multi = null!;
-    private TableLayoutPanel P_Bag = null!;
     private readonly NumericUpDown NUD_Count = new();
     private readonly NumericUpDown NUD_Bag = new();
     private readonly Button B_Set = new();
@@ -38,15 +34,14 @@ public sealed class StorageEditor : UserControl
     private readonly Button B_Copy = new();
     private readonly Button B_Paste = new();
     private readonly Button B_Duplicate = new();
-    private readonly Button B_FromBag = new();
-    private readonly Button B_ToBag = new();
     private readonly Button B_EmptyBox = new();
     private readonly Label L_Status = new();
     private readonly ItemSearchBar Bar_Search = new();
     private ItemInfo[] FullList = [];
     private ItemInfo[] ShownList = [];
     private readonly ItemPaintEditor Editor_Paint = new();
-    private readonly Button B_Paint = new();
+    private readonly BatchPanel Batch = new("Send to bag");
+    private bool BatchActive;
     private bool PaintShown;
     private readonly ContextMenuStrip Menu = new();
     private readonly ToolStripMenuItem M_Copy = new("Copy") { ShortcutKeyDisplayString = "Ctrl+C" };
@@ -136,6 +131,20 @@ public sealed class StorageEditor : UserControl
         DGV_Slots.CurrentCellChanged += DGV_Slots_CurrentCellChanged;
         DGV_Slots.CellMouseDown += DGV_Slots_CellMouseDown;
         DGV_Slots.ContextMenuStrip = Menu;
+        // Two or more slots selected: the side panel shows what can be done with all of them.
+        DGV_Slots.SelectionChanged += (_, _) => UpdateBatchMode();
+        Batch.ApplyColorClicked += BatchColor;
+        Batch.ApplyAmountClicked += BatchAmount;
+        Batch.CopyClicked += () => CopySelected(cut: false);
+        Batch.CutClicked += () => CopySelected(cut: true);
+        Batch.DuplicateClicked += DuplicateSelected;
+        Batch.ClearClicked += ClearSelected;
+        Batch.SendClicked += BatchSendToBag;
+        Batch.Location = new Point(16, 0);
+        Batch.Size = new Size(352, 300);
+        Batch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        Batch.SizeChanged += (_, _) => PaintLayout();
+        Batch.VisibleChanged += (_, _) => PaintLayout();
         split.Panel1.Controls.Add(DGV_Slots);
         split.Panel1.Controls.Add(boxPanel);
         // The grid of big tiles (10 in each row) that can be shown instead of the list.
@@ -179,20 +188,10 @@ public sealed class StorageEditor : UserControl
         P_Actions = PanelKit.Buttons(352, 38, (B_Set, 62f), (B_Clear, 38f));
         P_Multi = PanelKit.Buttons(352, 32, (B_Copy, 1f), (B_Paste, 1f), (B_Duplicate, 1f));
         L_Several.Text = "Several slots";
-        L_BagHeading.Text = "Between the box and the bag";
-        L_BagSlot.Text = "Bag slot (1-130):";
-        L_BagSlot.AutoSize = true;
-        L_BagSlot.Location = new Point(16, 0);
-        NUD_Bag.Location = new Point(140, 0);
-        NUD_Bag.Size = new Size(80, 23);
+        // The bag slot used by Ctrl+B / Ctrl+Shift+B. It is not shown: the slot selected in the bag is the one that counts.
         NUD_Bag.Minimum = 1;
         NUD_Bag.Maximum = 130;
         NUD_Bag.Value = 1;
-        B_FromBag.Text = "Bag to slot";
-        B_FromBag.Click += B_FromBag_Click;
-        B_ToBag.Text = "Slot to bag";
-        B_ToBag.Click += B_ToBag_Click;
-        P_Bag = PanelKit.Buttons(352, 32, (B_FromBag, 1f), (B_ToBag, 1f));
         B_EmptyBox.Text = "Empty this box";
         B_EmptyBox.Size = new Size(150, 30);
         B_EmptyBox.Location = new Point(16, 0);
@@ -202,18 +201,16 @@ public sealed class StorageEditor : UserControl
         Editor_Paint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         Editor_Paint.Visible = false;
         Editor_Paint.SizeChanged += (_, _) => PaintLayout();
-        B_Paint.Text = "Apply color / pattern to the selected slots";
-        B_Paint.Size = new Size(352, 30);
-        B_Paint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        B_Paint.Visible = false;
-        B_Paint.Click += B_Paint_Click;
+        // The amount sits next to the picture of the item, inside the search bar (set up once the bar is made).
         L_Status.Location = new Point(16, 0);
         L_Status.Size = new Size(352, 150);
         L_Status.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        L_Status.Text = "Click a slot to select it. Drag over several slots, or use Shift and Ctrl, to select more.\r\nDrag the selected slots onto another slot to move them (hold Ctrl to copy).\r\nBag to slot and Slot to bag copy the whole item, with its color and pattern.\r\nRight-click: Copy, Cut, Paste, Duplicate and Clear.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots, Ctrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\nCtrl+B bag to slot, Ctrl+Shift+B slot to bag.";
+        L_Status.Text = "Click a slot to select it.\r\nShift + drag selects several slots; Ctrl + click picks them one by one.\r\nDrag slots to move them (Ctrl copies). Right-click for more.\r\nCtrl+B / Ctrl+Shift+B: copy between bag and storage.";
         L_Status.ForeColor = SystemColors.GrayText;
         L_Found.ForeColor = SystemColors.GrayText;
         Bar_Search.Location = new Point(16, 0);
+        // The amount sits next to the picture of the item, inside the search bar.
+        Bar_Search.HostAmount(L_Amount, NUD_Count);
         Bar_Search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         Bar_Search.FilterChanged += (_, _) =>
         {
@@ -232,8 +229,8 @@ public sealed class StorageEditor : UserControl
         Bar_Search.SizeChanged += (_, _) => PaintLayout();
         Bar_Search.VisibleChanged += (_, _) => PaintLayout();
         DGV_Slots.RowsDropped += Slots_RowsDropped;
-        split.Panel2.Controls.AddRange([L_Slot, Bar_Search, L_Amount, NUD_Count, Editor_Paint, B_Paint, Sep_Actions, P_Actions, L_Several, P_Multi,
-            Sep_Bag, L_BagHeading, L_BagSlot, NUD_Bag, P_Bag, B_EmptyBox, L_Status, L_Found]);
+        split.Panel2.Controls.AddRange([L_Slot, Batch, Bar_Search, Editor_Paint, Sep_Actions, P_Actions, L_Several, P_Multi,
+            B_EmptyBox, L_Status, L_Found]);
         L_Status.TextChanged += (_, _) => PaintLayout();
         L_Found.TextChanged += (_, _) => PaintLayout();
         L_Status.SizeChanged += (_, _) => PaintLayout();
@@ -358,14 +355,16 @@ public sealed class StorageEditor : UserControl
             L_Found.Text = Loc.T("Open a save to read the big storage boxes.");
         else
             ScanMap();
+        UpdateBatchMode();
+        Batch.DoLayout();
         PaintLayout();
     }
 
     private void SetSlotControlsEnabled(bool enabled)
     {
-        Bar_Search.Enabled = NUD_Count.Enabled = NUD_Bag.Enabled = enabled;
+        Bar_Search.Enabled = NUD_Count.Enabled = enabled;
         B_Set.Enabled = B_Clear.Enabled = B_Copy.Enabled = B_Duplicate.Enabled = enabled;
-        B_FromBag.Enabled = B_ToBag.Enabled = B_EmptyBox.Enabled = B_Paint.Enabled = enabled;
+        B_EmptyBox.Enabled = enabled;
         B_Paste.Enabled = enabled && SlotClipboard.HasItems;
     }
 
@@ -539,30 +538,24 @@ public sealed class StorageEditor : UserControl
     /// <summary>Puts the controls of the side panel one under the other. Hidden ones (the colors of an item that takes none) take no room.</summary>
     private void PaintLayout()
     {
-        B_Paint.Visible = PaintShown;
+        // While several slots are selected, the color editor of one slot stays away (loading a slot would show it again).
+        if (BatchActive)
+            Editor_Paint.Visible = false;
         FitSidePanel();
         FitLabelHeight(L_Status);
         FitLabelHeight(L_Found);
         L_Slot.Left = (int)(16 * DeviceDpi / 96f);
         PanelKit.Stack(Bar_Search, L_Slot.Bottom, 16,
+            PanelKit.Row(10, Batch),
             PanelKit.Row(10, Bar_Search),
-            PanelKit.Row(12, L_Amount, NUD_Count),
             PanelKit.Row(12, Editor_Paint),
-            PanelKit.Row(4, B_Paint),
             PanelKit.Row(12, Sep_Actions),
             PanelKit.Row(16, L_Several),
             PanelKit.Row(4, P_Multi),
             PanelKit.Row(12, P_Actions),
-            PanelKit.Row(14, Sep_Bag),
-            PanelKit.Row(12, L_BagHeading),
-            PanelKit.Row(6, L_BagSlot, NUD_Bag),
-            PanelKit.Row(6, P_Bag),
-            PanelKit.Row(8, B_EmptyBox),
+            PanelKit.Row(14, B_EmptyBox),
             PanelKit.Row(14, L_Status),
             PanelKit.Row(10, L_Found));
-        // The two number boxes (Amount, Bag slot) start on the same column, after the longest of their words.
-        var column = Math.Max(L_Amount.Right, L_BagSlot.Right) + (int)(8 * DeviceDpi / 96f);
-        NUD_Count.Left = NUD_Bag.Left = column;
         if (SlotsSplit != null)
             SplitGuard.Update(SlotsSplit);
     }
@@ -580,8 +573,7 @@ public sealed class StorageEditor : UserControl
         int Need(Button button) => TextRenderer.MeasureText(button.Text, button.Font).Width + (int)(28 * scale);
         var multi = (3 * new[] { Need(B_Copy), Need(B_Paste), Need(B_Duplicate) }.Max()) + 12;
         var actions = (int)Math.Ceiling(Math.Max(Need(B_Set) / 0.62, Need(B_Clear) / 0.38)) + 6;
-        var bag = (2 * Math.Max(Need(B_FromBag), Need(B_ToBag))) + 9;
-        var content = new[] { multi, actions, bag, Bar_Search.RequiredWidth, B_EmptyBox.Width }.Max();
+        var content = new[] { multi, actions, Bar_Search.RequiredWidth, B_EmptyBox.Width, Batch.RequiredWidth }.Max();
         var wanted = (int)(16 * scale) + content + (int)(12 * scale) + SystemInformation.VerticalScrollBarWidth;
         var minimum = Math.Max((int)(310 * scale), wanted);
         try
@@ -600,34 +592,6 @@ public sealed class StorageEditor : UserControl
         var height = TextRenderer.MeasureText(label.Text, label.Font, new Size(label.Width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height + (int)(8 * label.DeviceDpi / 96f);
         if (label.Height != height)
             label.Height = height;
-    }
-
-    private void B_Paint_Click(object? sender, EventArgs e)
-    {
-        if (Stage == null || SAV == null || !PaintShown)
-            return;
-        var wanted = Editor_Paint.Value;
-        var writes = new List<(int Slot, uint Raw, byte Count)>();
-        var skipped = 0;
-        foreach (var slot in SelectedSlots())
-        {
-            var raw = Stage.GetBigBoxRaw(CurrentBox, slot, out var count);
-            var item = MakeItem(raw, count);
-            if (item.IsEmpty || item.PaintCount == 0)
-            {
-                if (!item.IsEmpty)
-                    skipped++;
-                continue;
-            }
-            try { item.Paint = wanted; }
-            catch (ArgumentException) { skipped++; continue; }
-            if (item.RawValue != raw)
-                writes.Add((slot, item.RawValue, count));
-        }
-        Apply(writes);
-        LoadSlot();
-        L_Status.Text = Loc.F("Painted {0} slot(s).", writes.Count) + (skipped != 0 ? " " + Loc.F("{0} slot(s) were left as they were because that item cannot take this color or pattern.", skipped) : string.Empty);
-        PaintLayout();
     }
 
     private void RefreshRow(int slot)
@@ -649,6 +613,150 @@ public sealed class StorageEditor : UserControl
         if (list.Count == 0)
             list.Add(SelectedSlot);
         return list;
+    }
+
+    /// <summary>Two or more slots selected: the panel for all of them takes the place of the editor of one slot (and back).</summary>
+    private void UpdateBatchMode()
+    {
+        var many = Stage != null && DGV_Slots.SelectedRows.Count >= 2;
+        if (many)
+        {
+            var slots = SelectedSlots();
+            var filled = slots.Where(z => !IsSlotEmpty(z)).ToList();
+            var colors = filled.Select(z => MakeItem(Stage!.GetBigBoxRaw(CurrentBox, z, out var count), count).PaintCount).ToList();
+            L_Slot.Text = Loc.F("{0} slots selected", slots.Count);
+            Batch.SetSelection(filled.Count, colors.Count == 0 ? 0 : colors.Max(), colors.Count(z => z > 0));
+        }
+        if (many == BatchActive)
+            return;
+        BatchActive = many;
+        // The controls of one slot (only the color editor ever hides itself, when the item takes no color).
+        var single = new Control[] { Bar_Search, Sep_Actions, P_Actions, L_Several, P_Multi };
+        if (many)
+        {
+            foreach (var control in single)
+                control.Visible = false;
+            Editor_Paint.Visible = false;
+            Batch.Visible = true;
+            Batch.DoLayout();
+        }
+        else
+        {
+            Batch.Visible = false;
+            foreach (var control in single)
+                control.Visible = true;
+            Editor_Paint.Visible = PaintShown;
+            // The editor of one slot shows the slot again (unless a selection is in the middle of changing it).
+            if (Stage != null && !Loading)
+                LoadSlot();
+        }
+        PaintLayout();
+    }
+
+    /// <summary>The colors chosen in the side panel go to every selected item that has that color (an item with fewer colors ignores the rest).</summary>
+    private void BatchColor(ushort?[] colors)
+    {
+        if (Stage == null)
+            return;
+        var selection = SelectedSlots();
+        var writes = new List<(int Slot, uint Raw, byte Count)>();
+        var filled = 0;
+        var paintable = 0;
+        foreach (var slot in selection)
+        {
+            var raw = Stage.GetBigBoxRaw(CurrentBox, slot, out var count);
+            var copy = MakeItem(raw, count);
+            if (copy.IsEmpty)
+                continue;
+            filled++;
+            if (copy.PaintCount == 0)
+                continue;
+            paintable++;
+            var paint = copy.Paint;
+            // An item with a pattern keeps the pattern: its first color cannot be changed.
+            var first = paint.Pattern == 0 && colors[0] is { } c1 ? c1 : paint.Color1;
+            try { copy.Paint = new ItemPaint(first, colors[1] ?? paint.Color2, colors[2] ?? paint.Color3, paint.Pattern); }
+            catch (ArgumentException) { continue; }
+            if (copy.RawValue != raw)
+                writes.Add((slot, copy.RawValue, count));
+        }
+        if (writes.Count == 0)
+        {
+            L_Status.Text = paintable == 0 ? Loc.T("None of the selected items can be painted.") : Loc.T("Nothing changed: the colors were already like that.");
+            return;
+        }
+        Apply(writes);
+        SelectSlots(selection);
+        L_Status.Text = Loc.F("Colors changed in {0} of {1} item(s).", writes.Count, filled);
+    }
+
+    /// <summary>The same amount in every selected item.</summary>
+    private void BatchAmount(int amount)
+    {
+        if (Stage == null)
+            return;
+        var selection = SelectedSlots();
+        var writes = new List<(int Slot, uint Raw, byte Count)>();
+        foreach (var slot in selection.Where(z => !IsSlotEmpty(z)))
+        {
+            var raw = Stage.GetBigBoxRaw(CurrentBox, slot, out var count);
+            if (count != amount)
+                writes.Add((slot, raw, (byte)amount));
+        }
+        if (writes.Count == 0)
+        {
+            L_Status.Text = Loc.T("Nothing changed: the amount was already like that.");
+            return;
+        }
+        Apply(writes);
+        SelectSlots(selection);
+        L_Status.Text = Loc.F("Amount set to {0} in {1} item(s).", amount, writes.Count);
+    }
+
+    /// <summary>"Send to bag": copies the selected items into the free slots of the bag (the window does it, since the bag is its own).</summary>
+    private void BatchSendToBag()
+    {
+        if (Stage == null)
+            return;
+        var items = new List<(uint Raw, byte Count)>();
+        foreach (var slot in SelectedSlots().Where(z => !IsSlotEmpty(z)))
+        {
+            var raw = Stage.GetBigBoxRaw(CurrentBox, slot, out var count);
+            items.Add((raw, count));
+        }
+        if (items.Count == 0)
+        {
+            L_Status.Text = Loc.T("Nothing to copy, the selected slots are empty.");
+            return;
+        }
+        var message = SendToBagRequested?.Invoke(items) ?? string.Empty;
+        if (message.Length != 0)
+            L_Status.Text = message;
+    }
+
+    /// <summary>The window gives the items to the bag and answers with the message to show.</summary>
+    public Func<IReadOnlyList<(uint Raw, byte Count)>, string>? SendToBagRequested { get; set; }
+
+    /// <summary>
+    /// "Send to storage" from the bag: the items go into the free slots of the open box, starting at the selected slot (all of them or none).
+    /// Can be undone. Returns the message to show.
+    /// </summary>
+    public string ReceiveItems(IReadOnlyList<(uint Raw, byte Count)> items)
+    {
+        if (Stage == null || SAV == null)
+            return Loc.T("Open a save to read the big storage boxes.");
+        var start = Math.Clamp(SelectedSlot, 0, StageSave.BigBoxSlots - 1);
+        var empties = Enumerable.Range(start, StageSave.BigBoxSlots - start).Concat(Enumerable.Range(0, start)).Where(IsSlotEmpty).ToList();
+        if (empties.Count < items.Count)
+        {
+            L_Status.Text = Loc.F("There are not enough empty slots: {0} needed, {1} free. Nothing was changed.", items.Count, empties.Count);
+            return L_Status.Text;
+        }
+        var writes = items.Select((z, i) => (empties[i], z.Raw, z.Count)).ToList();
+        Apply(writes);
+        SelectSlots(writes.Select(z => z.Item1).OrderBy(z => z).ToList());
+        L_Status.Text = Loc.F("Copied {0} slot(s) into box {1}.", writes.Count, CurrentBox + 1);
+        return L_Status.Text;
     }
 
     /// <summary>Slots were dragged with the mouse onto another slot: move them (swap if something is there), or copy with Ctrl.</summary>
@@ -896,6 +1004,9 @@ public sealed class StorageEditor : UserControl
     public string StatusText => L_Status.Text;
 
     /// <summary>Same as the "Bag to slot" button: the bag slot (the one given, or the number in the box) goes into the selected slot of the box.</summary>
+    /// <summary>Ctrl+B (false: bag to slot) or Ctrl+Shift+B (true: slot to bag) in this tab: the window does it with the slot selected in the bag.</summary>
+    public event Action<bool>? BagTransferRequested;
+
     public void BagToSlotCommand(int? bagSlot = null)
     {
         if (bagSlot is { } slot)
@@ -976,8 +1087,8 @@ public sealed class StorageEditor : UserControl
                 case Keys.Control | Keys.Shift | Keys.V: PasteClipboard(intoEmpty: true); return true;
                 case Keys.Control | Keys.D: DuplicateSelected(); return true;
                 case Keys.Control | Keys.A: DGV_Slots.SelectAll(); return true;
-                case Keys.Control | Keys.B: BagToSlotCommand(); return true;
-                case Keys.Control | Keys.Shift | Keys.B: SlotToBagCommand(); return true;
+                case Keys.Control | Keys.B: BagTransferRequested?.Invoke(false); return true;
+                case Keys.Control | Keys.Shift | Keys.B: BagTransferRequested?.Invoke(true); return true;
             }
         }
         return base.ProcessCmdKey(ref msg, keyData);
@@ -998,6 +1109,8 @@ public sealed class StorageEditor : UserControl
         if (item.Value != 0 && count == 0)
             count = 1;
         var slots = SelectedSlots();
+        // The colors chosen in the paint editor go to the selected slots too (only when they were changed there).
+        var paint = PaintShown && Editor_Paint.HasChanges ? (ItemPaint?)Editor_Paint.Value : null;
         var writes = slots.Select(slot =>
         {
             if (item.Value == 0)
@@ -1005,6 +1118,19 @@ public sealed class StorageEditor : UserControl
             var current = Stage.GetBigBoxRaw(CurrentBox, slot, out _);
             // Keep the color and pattern when only the amount changes.
             var raw = (ushort)(current & Item.ItemIdMask) == item.Value ? current : item.Value;
+            if (paint != null)
+            {
+                var painted = MakeItem(raw, count);
+                if (!painted.IsEmpty && painted.PaintCount != 0)
+                {
+                    try
+                    {
+                        painted.Paint = paint.Value;
+                        raw = painted.RawValue;
+                    }
+                    catch (ArgumentException) { }
+                }
+            }
             return (slot, raw, count);
         }).ToList();
         Apply(writes);

@@ -213,8 +213,42 @@ public sealed class ItemSearchBar : UserControl
             }
             var half = Math.Max(Math.Max(Widest(CB_Category), Widest(CB_Favorite)), Widest(CB_Paint)) + SystemInformation.VerticalScrollBarWidth + 14;
             half = Math.Max(half, TextRenderer.MeasureText(B_Languages.Text, B_Languages.Font).Width + 24);
-            return (2 * half) + 4;
+            var required = (2 * half) + 4;
+            if (SideLabel != null)
+            {
+                // The picture is centered, so the amount next to it needs the same room on both sides of it.
+                var scale = DeviceDpi / 96f;
+                var column = Math.Max(TextRenderer.MeasureText(SideLabel.Text, SideLabel.Font).Width + 4, SideBoxWidth());
+                required = Math.Max(required, (int)(104 * scale) + (2 * (column + (int)(8 * scale))));
+            }
+            return required;
         }
+    }
+
+    private Label? SideLabel;
+    private NumericUpDown? SideBox;
+
+    /// <summary>
+    /// Takes the "Amount" label and box of the screen to sit right next to the picture of the item (label over box). The box is only as
+    /// wide as the biggest amount needs.
+    /// </summary>
+    public void HostAmount(Label label, NumericUpDown box)
+    {
+        SideLabel = label;
+        SideBox = box;
+        label.Parent?.Controls.Remove(label);
+        box.Parent?.Controls.Remove(box);
+        label.AutoSize = true;
+        label.SizeChanged += (_, _) => LayoutAll();
+        Controls.Add(label);
+        Controls.Add(box);
+        LayoutAll();
+    }
+
+    private int SideBoxWidth()
+    {
+        var digits = SideBox == null ? 2 : Math.Max(2, SideBox.Maximum.ToString().Length);
+        return TextRenderer.MeasureText(new string('9', digits), SideBox?.Font ?? Font).Width + SystemInformation.VerticalScrollBarWidth + (int)(14 * DeviceDpi / 96f);
     }
 
     private void LayoutAll()
@@ -229,6 +263,16 @@ public sealed class ItemSearchBar : UserControl
             var width = Math.Max(ClientSize.Width, (int)(200 * scale));
             var icon = (int)(104 * scale);
             Pic.SetBounds((width - icon) / 2, 0, icon, icon);
+            if (SideLabel != null && SideBox != null)
+            {
+                SideBox.Width = SideBoxWidth();
+                var column = Pic.Right + gap;
+                var between = (int)(2 * scale);
+                var total = SideLabel.Height + between + SideBox.Height;
+                var top = Math.Max(0, icon - (int)(8 * scale) - total);
+                SideLabel.Location = new Point(column, top);
+                SideBox.Location = new Point(column, top + SideLabel.Height + between);
+            }
             var arrow = (int)(30 * scale);
             var y = icon + gap;
             TB_Search.SetBounds(0, y, width - arrow - 2, TB_Search.Height);

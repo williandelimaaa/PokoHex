@@ -165,8 +165,8 @@ public static class Loc
         ["Paste"] = "Colar",
         ["Duplicate"] = "Duplicar",
         ["Item catalog"] = "Catálogo de itens",
-        ["Search an item by name, choose the amount and colors, then press Set.\r\nClick a slot to select it. Drag over several slots, or use Shift and Ctrl, to select more.\r\nDrag the selected slots onto another slot to move them (hold Ctrl to copy).\r\nRight-click: Copy, Cut, Paste, Duplicate and Clear.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots, Ctrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\nCtrl+B sends the selected slot to the selected storage slot; Ctrl+Shift+B brings the storage slot into it."]
-            = "Busque um item pelo nome, escolha a quantidade e as cores e clique em Aplicar.\r\nClique num slot para selecioná-lo. Arraste sobre vários slots, ou use Shift e Ctrl, para selecionar mais.\r\nArraste os slots selecionados sobre outro slot para movê-los (com Ctrl, copia).\r\nBotão direito: Copiar, Recortar, Colar, Duplicar e Limpar.\r\nAtalhos: Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+Shift+V colar nos slots vazios, Ctrl+D duplicar, Del limpar, Ctrl+Z desfazer, Ctrl+A selecionar tudo.\r\nCtrl+B envia o slot selecionado para o slot selecionado do armazenamento; Ctrl+Shift+B traz o slot do armazenamento para ele.",
+        ["Pick an item, set the amount and colors, then press Set.\r\nShift + drag selects several slots; Ctrl + click picks them one by one.\r\nDrag slots to move them (Ctrl copies). Right-click for more.\r\nCtrl+B / Ctrl+Shift+B: copy between bag and storage."]
+            = "Escolha um item, a quantidade e as cores e clique em Aplicar.\r\nShift + arrastar seleciona vários slots; Ctrl + clicar escolhe um por um.\r\nArraste os slots para movê-los (Ctrl copia). Botão direito para mais opções.\r\nCtrl+B / Ctrl+Shift+B: copiam entre a bolsa e o armazenamento.",
 
         // Batch editing menu (bag and storage)
         ["Cut"] = "Recortar",
@@ -293,8 +293,8 @@ public static class Loc
         ["Filled boxes {0} to {1} with all {2} items. Use File > Export save copy, then place {3} big storage boxes in the game."]
             = "Caixas {0} a {1} preenchidas com todos os {2} itens. Use Arquivo > Exportar cópia do save e depois coloque {3} caixas grandes de armazenamento no jogo.",
         ["Emptied boxes {0} to {1}. Use File > Export save copy."] = "Caixas {0} a {1} esvaziadas. Use Arquivo > Exportar cópia do save.",
-        ["Click a slot to select it. Drag over several slots, or use Shift and Ctrl, to select more.\r\nDrag the selected slots onto another slot to move them (hold Ctrl to copy).\r\nBag to slot and Slot to bag copy the whole item, with its color and pattern.\r\nRight-click: Copy, Cut, Paste, Duplicate and Clear.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots, Ctrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\nCtrl+B bag to slot, Ctrl+Shift+B slot to bag."]
-            = "Clique num slot para selecioná-lo. Arraste sobre vários slots, ou use Shift e Ctrl, para selecionar mais.\r\nArraste os slots selecionados sobre outro slot para movê-los (com Ctrl, copia).\r\nBolsa para slot e Slot para bolsa copiam o item inteiro, com cor e padrão.\r\nBotão direito: Copiar, Recortar, Colar, Duplicar e Limpar.\r\nAtalhos: Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+Shift+V colar nos slots vazios, Ctrl+D duplicar, Del limpar, Ctrl+Z desfazer, Ctrl+A selecionar tudo.\r\nCtrl+B bolsa para slot, Ctrl+Shift+B slot para bolsa.",
+        ["Click a slot to select it.\r\nShift + drag selects several slots; Ctrl + click picks them one by one.\r\nDrag slots to move them (Ctrl copies). Right-click for more.\r\nCtrl+B / Ctrl+Shift+B: copy between bag and storage."]
+            = "Clique num slot para selecioná-lo.\r\nShift + arrastar seleciona vários slots; Ctrl + clicar escolhe um por um.\r\nArraste os slots para movê-los (Ctrl copia). Botão direito para mais opções.\r\nCtrl+B / Ctrl+Shift+B: copiam entre a bolsa e o armazenamento.",
 
         // Other editors
         ["Resident ID: {0:D4}"] = "ID do morador: {0:D4}",
@@ -556,7 +556,6 @@ public static class Loc
         ["C&lear"] = "&Limpar",
         ["Select &all"] = "Selecionar &tudo",
         ["&Help"] = "A&juda",
-        ["&Shortcuts and marks..."] = "&Atalhos e marcas...",
         ["Shortcuts"] = "Atalhos",
         ["Ctrl+O   open a save folder"] = "Ctrl+O   abrir uma pasta de save",
         ["Ctrl+S   export a copy of the save"] = "Ctrl+S   exportar uma cópia do save",
@@ -937,5 +936,26 @@ public static class Loc
         ["Save version not supported"] = "Versão do save não suportada",
         // Guarda-roupa em grade
         ["Outfits and hairstyles. Click a picture to mark it as owned or not owned. The names follow the order of the game; the ones marked “Not checked” may be off by one."] = "Roupas e cabelos. Clique numa imagem para marcar como obtido ou não. Os nomes seguem a ordem do jogo; os marcados com “Não conferido” podem estar trocados por uma posição.",
+        // Several slots selected (bag and storage)
+        ["Send to storage"] = "Mandar para armazenamento",
+        ["Send to bag"] = "Mandar para bolsa",
+        ["Apply color"] = "Aplicar cor",
+        ["Apply amount"] = "Aplicar quantidade",
+        ["No change"] = "Sem mudança",
+        ["{0} slots selected"] = "{0} slots selecionados",
+        ["The selected slots are empty."] = "Os slots selecionados estão vazios.",
+        ["None of the selected items can be painted."] = "Nenhum dos itens selecionados aceita cor.",
+        ["The colors apply to {0} of the {1} items; the others take no color."] = "As cores valem para {0} dos {1} itens; os outros não aceitam cor.",
+        ["Nothing changed: the colors were already like that."] = "Nada mudou: as cores já estavam assim.",
+        ["Nothing changed: the amount was already like that."] = "Nada mudou: a quantidade já era essa.",
+        ["Colors changed in {0} of {1} item(s)."] = "Cores alteradas em {0} de {1} item(ns).",
+        ["Amount set to {0} in {1} item(s)."] = "Quantidade {0} aplicada em {1} item(ns).",
+        ["Copied {0} slot(s) into the bag."] = "{0} slot(s) copiado(s) para a bolsa.",
+        ["Copied {0} slot(s) into box {1}."] = "{0} slot(s) copiado(s) para a caixa {1}.",
+        // Help window
+        ["Shortcuts and help"] = "Atalhos e ajuda",
+        ["Shift + drag draws a square to select several slots; Ctrl + click picks them one by one"] = "Shift + arrastar desenha um quadrado para selecionar vários slots; Ctrl + clicar escolhe um por um",
+        ["With two or more slots selected, the side panel offers color, amount, copy, cut, duplicate, clear and sending to the other tab"] = "Com dois ou mais slots selecionados, o painel da direita oferece cor, quantidade, copiar, recortar, duplicar, limpar e mandar para a outra aba",
+        ["Ctrl+B copies the bag slot into the storage slot; Ctrl+Shift+B does the opposite"] = "Ctrl+B copia o slot da bolsa para o slot do armazenamento; Ctrl+Shift+B faz o contrário",
     };
 }

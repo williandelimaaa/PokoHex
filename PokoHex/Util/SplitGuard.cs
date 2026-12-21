@@ -86,6 +86,8 @@ public static class SplitGuard
         }
         if (c is ItemSearchBar bar)
             return bar.RequiredWidth;
+        if (c is BatchPanel batch)
+            return batch.RequiredWidth;
         return c.MinimumSize.Width;
     }
 }
