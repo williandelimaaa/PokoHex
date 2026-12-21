@@ -19,6 +19,7 @@ partial class AbilityEditor
     {
         components = new Container();
         var split = new SplitContainer();
+        SplitGuard.Attach(split);
         var buttons = new FlowLayoutPanel();
         DGV_Abilities = new DataGridView();
         B_Learn = new Button();
@@ -53,8 +54,6 @@ partial class AbilityEditor
         DGV_Abilities.Columns.Add(new DataGridViewImageColumn { HeaderText = "", Width = 44, AutoSizeMode = DataGridViewAutoSizeColumnMode.None, ImageLayout = DataGridViewImageCellLayout.Zoom, DefaultCellStyle = new DataGridViewCellStyle { NullValue = null, Padding = new Padding(3) } });
         DGV_Abilities.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Move", FillWeight = 70, SortMode = DataGridViewColumnSortMode.NotSortable });
         DGV_Abilities.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "Learned", FillWeight = 15, SortMode = DataGridViewColumnSortMode.NotSortable });
-        DGV_Abilities.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Uses", FillWeight = 15, SortMode = DataGridViewColumnSortMode.NotSortable });
-        DGV_Abilities.CurrentCellChanged += DGV_Abilities_CurrentCellChanged;
         buttons.Dock = DockStyle.Bottom;
         buttons.Height = 42;
         buttons.AutoSize = true;

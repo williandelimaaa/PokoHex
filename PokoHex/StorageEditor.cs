@@ -17,10 +17,10 @@ public sealed class StorageEditor : UserControl
     private readonly SlotUndo Undo = new();
     private Dictionary<ushort, string> Names = [];
 
-    private readonly Button B_Scan = new();
     private readonly Label L_Found = new();
     private readonly NumericUpDown NUD_Box = new();
     private readonly DragGrid DGV_Slots = new();
+    private readonly ItemTiles Tiles_Slots = new() { Name = "Tiles_Slots" };
     private readonly Label L_Slot = new();
     private readonly Label L_Amount = new();
     private readonly Label L_Several = PanelKit.Heading("Several slots", SystemFonts.DefaultFont);
@@ -73,20 +73,18 @@ public sealed class StorageEditor : UserControl
     private readonly Button B_CatAll = new();
     private readonly Button B_CatNone = new();
     private bool UpdatingFill;
+    private SplitContainer? SlotsSplit;
 
     public event EventHandler? BagChanged;
 
     public StorageEditor()
     {
-        var top = new Panel { Dock = DockStyle.Top, Height = 78 };
-        B_Scan.Text = "Scan map";
-        B_Scan.Location = new Point(16, 12);
-        B_Scan.Size = new Size(120, 30);
-        B_Scan.Click += B_Scan_Click;
-        L_Found.Location = new Point(150, 8);
-        L_Found.Size = new Size(900, 64);
-        L_Found.Text = "Open a save and press Scan map to read the big storage boxes.";
-        top.Controls.AddRange([B_Scan, L_Found]);
+        // The map is read as soon as a save is opened, so there is no button for it: only the text about what was found,
+        // and it is kept at the bottom of the side panel, together with the other text.
+        L_Found.Location = new Point(16, 0);
+        L_Found.Size = new Size(352, 130);
+        L_Found.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        L_Found.Text = "Open a save to read the big storage boxes.";
 
         var tabs = new TabControl { Dock = DockStyle.Fill };
         var slotsPage = new TabPage("Edit slots");
@@ -95,6 +93,8 @@ public sealed class StorageEditor : UserControl
 
         // Slot editor page
         var split = new SplitContainer();
+        SlotsSplit = split;
+        SplitGuard.Attach(split);
         split.Dock = DockStyle.Fill;
         split.Size = new Size(1000, 500);
         split.SplitterDistance = 460;
@@ -103,7 +103,7 @@ public sealed class StorageEditor : UserControl
         split.FixedPanel = FixedPanel.Panel2;
         split.Panel2.AutoScroll = true;
 
-        var boxPanel = new Panel { Dock = DockStyle.Top, Height = 40 };
+        var boxPanel = new Panel { Dock = DockStyle.Top, Height = 74 };
         var boxLabel = new Label { Text = "Box number:", AutoSize = true, Location = new Point(8, 12) };
         NUD_Box.Location = new Point(110, 8);
         NUD_Box.Size = new Size(80, 23);
@@ -112,7 +112,8 @@ public sealed class StorageEditor : UserControl
         NUD_Box.Value = 1;
         NUD_Box.Enabled = false;
         NUD_Box.ValueChanged += NUD_Box_ValueChanged;
-        boxPanel.Controls.AddRange([boxLabel, NUD_Box]);
+        var itemView = new ViewSwitch { Location = new Point(8, 40) };
+        boxPanel.Controls.AddRange([boxLabel, NUD_Box, itemView]);
 
         DGV_Slots.Dock = DockStyle.Fill;
         DGV_Slots.AllowUserToAddRows = false;
@@ -137,6 +138,9 @@ public sealed class StorageEditor : UserControl
         DGV_Slots.ContextMenuStrip = Menu;
         split.Panel1.Controls.Add(DGV_Slots);
         split.Panel1.Controls.Add(boxPanel);
+        // The grid of big tiles (10 in each row) that can be shown instead of the list.
+        Tiles_Slots.Attach(DGV_Slots, iconColumn: 1, nameColumn: 2, numberColumn: 0, countColumn: 3, tipColumns: [], split);
+        Tiles_Slots.ColorsOf = SlotColors;
 
         M_Copy.Click += (_, _) => CopySelected(cut: false);
         M_Cut.Click += (_, _) => CopySelected(cut: true);
@@ -194,17 +198,21 @@ public sealed class StorageEditor : UserControl
         B_EmptyBox.Location = new Point(16, 0);
         B_EmptyBox.Click += B_EmptyBox_Click;
         Editor_Paint.Location = new Point(16, 0);
-        Editor_Paint.Size = new Size(352, 240);
+        Editor_Paint.Size = new Size(352, 292);
         Editor_Paint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         Editor_Paint.Visible = false;
         Editor_Paint.SizeChanged += (_, _) => PaintLayout();
         B_Paint.Text = "Apply color / pattern to the selected slots";
         B_Paint.Size = new Size(352, 30);
+        B_Paint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         B_Paint.Visible = false;
         B_Paint.Click += B_Paint_Click;
         L_Status.Location = new Point(16, 0);
         L_Status.Size = new Size(352, 150);
-        L_Status.Text = "Select slots by dragging the mouse, or with Shift and Ctrl. Right-click for the menu. Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+D duplicate, Del clear, Ctrl+Z undo. Bag to slot and Slot to bag copy the whole item, including its color and pattern. Use File > Export save copy when you are done.";
+        L_Status.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        L_Status.Text = "Click a slot to select it. Drag over several slots, or use Shift and Ctrl, to select more.\r\nDrag the selected slots onto another slot to move them (hold Ctrl to copy).\r\nBag to slot and Slot to bag copy the whole item, with its color and pattern.\r\nRight-click: Copy, Cut, Paste, Duplicate and Clear.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots, Ctrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\nCtrl+B bag to slot, Ctrl+Shift+B slot to bag.";
+        L_Status.ForeColor = SystemColors.GrayText;
+        L_Found.ForeColor = SystemColors.GrayText;
         Bar_Search.Location = new Point(16, 0);
         Bar_Search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         Bar_Search.FilterChanged += (_, _) =>
@@ -214,19 +222,29 @@ public sealed class StorageEditor : UserControl
             ApplyItemFilter();
             Bar_Search.UpdateResults(ShownList);
         };
+        Bar_Search.ChosenChanged += (_, _) =>
+        {
+            // "New items start with 99": a new item for an empty amount comes with 99 already typed.
+            if (!Loading && AppSettings.NewItems99 && Bar_Search.Chosen is { Value: not 0 } && NUD_Count.Value == 0)
+                NUD_Count.Value = 99;
+        };
         Bar_Search.OpenListRequested += (_, _) => Bar_Search.ShowResults(ShownList);
         Bar_Search.SizeChanged += (_, _) => PaintLayout();
         Bar_Search.VisibleChanged += (_, _) => PaintLayout();
         DGV_Slots.RowsDropped += Slots_RowsDropped;
         split.Panel2.Controls.AddRange([L_Slot, Bar_Search, L_Amount, NUD_Count, Editor_Paint, B_Paint, Sep_Actions, P_Actions, L_Several, P_Multi,
-            Sep_Bag, L_BagHeading, L_BagSlot, NUD_Bag, P_Bag, B_EmptyBox, L_Status]);
+            Sep_Bag, L_BagHeading, L_BagSlot, NUD_Bag, P_Bag, B_EmptyBox, L_Status, L_Found]);
+        L_Status.TextChanged += (_, _) => PaintLayout();
+        L_Found.TextChanged += (_, _) => PaintLayout();
+        L_Status.SizeChanged += (_, _) => PaintLayout();
+        L_Found.SizeChanged += (_, _) => PaintLayout();
         slotsPage.Controls.Add(split);
 
         // Fill page
         var help = new Label { Location = new Point(16, 16), Size = new Size(760, 150) };
         help.Text = "Fills big storage boxes with one stack of each item you choose. It works BEFORE you place the boxes: " +
             "each big storage box you place gets the next free box number (1, 2, 3...) and the game shows whatever is stored under that number.\r\n\r\n" +
-            "1. Press Scan map. First box to fill is set to the next free number.\r\n" +
+            "1. The map is read by itself when the save is opened. First box to fill is set to the next free number.\r\n" +
             "2. Tick the categories you want (they are the same ones the game uses). The number of boxes is set for you.\r\n" +
             "3. Press Fill boxes, then File > Export save copy, load it in the game and place that many big storage boxes anywhere.\r\n\r\n" +
             "Each big box holds 60 stacks. Always keep a backup of your save.";
@@ -296,7 +314,6 @@ public sealed class StorageEditor : UserControl
         SetSlotControlsEnabled(false);
         BindItems();
         Controls.Add(tabs);
-        Controls.Add(top);
         SlotClipboard.Changed += (_, _) => B_Paste.Enabled = Stage != null && SlotClipboard.HasItems;
     }
 
@@ -311,8 +328,8 @@ public sealed class StorageEditor : UserControl
         NUD_Box.Enabled = false;
         B_Fill.Enabled = B_Empty.Enabled = false;
         SetSlotControlsEnabled(false);
-        L_Found.Text = Loc.T("Press Scan map to read the big storage boxes of this save.");
         L_Result.Text = string.Empty;
+        ScanMap();
     }
 
     /// <summary>Called when the item-name language changes.</summary>
@@ -337,8 +354,11 @@ public sealed class StorageEditor : UserControl
             ShowScan();
             LoadBox();
         }
+        else if (SAV == null)
+            L_Found.Text = Loc.T("Open a save to read the big storage boxes.");
         else
-            L_Found.Text = Loc.T(SAV == null ? "Open a save and press Scan map to read the big storage boxes." : "Press Scan map to read the big storage boxes of this save.");
+            ScanMap();
+        PaintLayout();
     }
 
     private void SetSlotControlsEnabled(bool enabled)
@@ -384,7 +404,8 @@ public sealed class StorageEditor : UserControl
 
     private string GetName(ushort id) => id == 0 ? "(Empty)" : Names.TryGetValue(id, out var name) ? name : $"Item {id:D4}";
 
-    private void B_Scan_Click(object? sender, EventArgs e)
+    /// <summary>Reads the map of the first area to find the big storage boxes. It runs by itself every time a save is opened.</summary>
+    private void ScanMap()
     {
         if (SAV == null)
             return;
@@ -419,7 +440,7 @@ public sealed class StorageEditor : UserControl
         var list = used.Count == 0 ? Loc.T("none") : string.Join(", ", used.Take(40)) + (used.Count > 40 ? ", ..." : string.Empty);
         var all = GetAllItems().Length;
         var needed = (all + StageSave.BigBoxSlots - 1) / StageSave.BigBoxSlots;
-        L_Found.Text = Loc.F("Big storage boxes placed on the map: {0}. Box numbers that hold items: {1}.\r\nEach box you place gets the next free number, so box {2} is the next one you place.\r\nAll {3} items need {4} boxes of {5} slots.",
+        L_Found.Text = Loc.F("Big storage boxes on the map: {0}. Boxes with items: {1}.\r\nThe next box you place will be box {2}.\r\n{3} items need {4} boxes of {5} slots.",
             Stage.BigBoxPartCount, list, Stage.BigBoxPartCount + 1, all, needed, StageSave.BigBoxSlots);
     }
 
@@ -493,6 +514,18 @@ public sealed class StorageEditor : UserControl
         return new Item(buffer);
     }
 
+    /// <summary>The colors of the item in a slot of the open box, for the tiles of the grid.</summary>
+    private IReadOnlyList<Color> SlotColors(int rowIndex)
+    {
+        if (Stage == null || rowIndex < 0 || rowIndex >= DGV_Slots.RowCount || DGV_Slots.Rows[rowIndex].Cells[0].Value is not int number)
+            return [];
+        var slot = number - 1;
+        if (slot < 0 || slot >= StageSave.BigBoxSlots)
+            return [];
+        var raw = Stage.GetBigBoxRaw(CurrentBox, slot, out var count);
+        return PaintColors.Of(MakeItem(raw, count));
+    }
+
     private void LoadPaint(uint raw, byte count)
     {
         var item = MakeItem(raw, count);
@@ -507,21 +540,66 @@ public sealed class StorageEditor : UserControl
     private void PaintLayout()
     {
         B_Paint.Visible = PaintShown;
-        PanelKit.Stack(Bar_Search, L_Slot.Bottom,
+        FitSidePanel();
+        FitLabelHeight(L_Status);
+        FitLabelHeight(L_Found);
+        L_Slot.Left = (int)(16 * DeviceDpi / 96f);
+        PanelKit.Stack(Bar_Search, L_Slot.Bottom, 16,
             PanelKit.Row(10, Bar_Search),
             PanelKit.Row(12, L_Amount, NUD_Count),
             PanelKit.Row(12, Editor_Paint),
             PanelKit.Row(4, B_Paint),
             PanelKit.Row(12, Sep_Actions),
-            PanelKit.Row(12, P_Actions),
             PanelKit.Row(16, L_Several),
             PanelKit.Row(4, P_Multi),
+            PanelKit.Row(12, P_Actions),
             PanelKit.Row(14, Sep_Bag),
             PanelKit.Row(12, L_BagHeading),
             PanelKit.Row(6, L_BagSlot, NUD_Bag),
             PanelKit.Row(6, P_Bag),
             PanelKit.Row(8, B_EmptyBox),
-            PanelKit.Row(14, L_Status));
+            PanelKit.Row(14, L_Status),
+            PanelKit.Row(10, L_Found));
+        // The two number boxes (Amount, Bag slot) start on the same column, after the longest of their words.
+        var column = Math.Max(L_Amount.Right, L_BagSlot.Right) + (int)(8 * DeviceDpi / 96f);
+        NUD_Count.Left = NUD_Bag.Left = column;
+        if (SlotsSplit != null)
+            SplitGuard.Update(SlotsSplit);
+    }
+
+    /// <summary>
+    /// The side panel never gets narrower than its content needs (the words of every button and of the search boxes are never cut,
+    /// in any language), however far the grid is dragged.
+    /// </summary>
+    private void FitSidePanel()
+    {
+        var split = SlotsSplit;
+        if (split == null || split.Width <= 0)
+            return;
+        var scale = DeviceDpi / 96f;
+        int Need(Button button) => TextRenderer.MeasureText(button.Text, button.Font).Width + (int)(28 * scale);
+        var multi = (3 * new[] { Need(B_Copy), Need(B_Paste), Need(B_Duplicate) }.Max()) + 12;
+        var actions = (int)Math.Ceiling(Math.Max(Need(B_Set) / 0.62, Need(B_Clear) / 0.38)) + 6;
+        var bag = (2 * Math.Max(Need(B_FromBag), Need(B_ToBag))) + 9;
+        var content = new[] { multi, actions, bag, Bar_Search.RequiredWidth, B_EmptyBox.Width }.Max();
+        var wanted = (int)(16 * scale) + content + (int)(12 * scale) + SystemInformation.VerticalScrollBarWidth;
+        var minimum = Math.Max((int)(310 * scale), wanted);
+        try
+        {
+            if (split.Panel2MinSize != minimum && split.Width > split.Panel1MinSize + minimum + split.SplitterWidth)
+                split.Panel2MinSize = minimum;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException) { }
+    }
+
+    /// <summary>Gives a text label the height its words need (no empty space under it, and the last line is never cut).</summary>
+    private static void FitLabelHeight(Label label)
+    {
+        if (label.Width <= 0)
+            return;
+        var height = TextRenderer.MeasureText(label.Text, label.Font, new Size(label.Width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height + (int)(8 * label.DeviceDpi / 96f);
+        if (label.Height != height)
+            label.Height = height;
     }
 
     private void B_Paint_Click(object? sender, EventArgs e)
@@ -632,6 +710,55 @@ public sealed class StorageEditor : UserControl
             LoadSlot();
         }
         return writes.Count;
+    }
+
+    /// <summary>Raises the amount of every item in every box to <paramref name="target"/> (never lowers it). Can be undone, box by box. Returns how many slots changed.</summary>
+    /// <summary>How many filled slots of the boxes in use have fewer than "target" in the stack (nothing is changed).</summary>
+    public int CountBelow(byte target)
+    {
+        if (Stage == null || SAV == null)
+            return 0;
+        var total = 0;
+        for (int box = 0; box < StageSave.BigBoxCapacity; box++)
+        {
+            if (!Stage.IsBigBoxUsed(box))
+                continue;
+            for (int slot = 0; slot < StageSave.BigBoxSlots; slot++)
+            {
+                var raw = Stage.GetBigBoxRaw(box, slot, out var count);
+                if ((raw & Item.ItemIdMask) != 0 && count < target)
+                    total++;
+            }
+        }
+        return total;
+    }
+
+    public int RaiseAllCounts(byte target)
+    {
+        if (Stage == null || SAV == null)
+            return 0;
+        var total = 0;
+        for (int box = 0; box < StageSave.BigBoxCapacity; box++)
+        {
+            if (!Stage.IsBigBoxUsed(box))
+                continue;
+            var before = new List<SlotState>();
+            for (int slot = 0; slot < StageSave.BigBoxSlots; slot++)
+            {
+                var raw = Stage.GetBigBoxRaw(box, slot, out var count);
+                if ((raw & Item.ItemIdMask) == 0 || count >= target)
+                    continue;
+                before.Add(new SlotState(slot, raw, count));
+                Stage.SetBigBoxRaw(box, slot, raw, target);
+            }
+            if (before.Count == 0)
+                continue;
+            Undo.Push(box, before);
+            total += before.Count;
+        }
+        if (total != 0)
+            LoadBox();
+        return total;
     }
 
     private bool IsSlotEmpty(int slot) => (Stage!.GetBigBoxRaw(CurrentBox, slot, out _) & Item.ItemIdMask) == 0;
@@ -765,6 +892,25 @@ public sealed class StorageEditor : UserControl
     public bool CanRedo => Stage != null && Undo.CanRedo;
     public bool HasStage => Stage != null;
 
+    /// <summary>The last message of the side panel (what the transfer commands report).</summary>
+    public string StatusText => L_Status.Text;
+
+    /// <summary>Same as the "Bag to slot" button: the bag slot (the one given, or the number in the box) goes into the selected slot of the box.</summary>
+    public void BagToSlotCommand(int? bagSlot = null)
+    {
+        if (bagSlot is { } slot)
+            NUD_Bag.Value = Math.Clamp(slot + 1, NUD_Bag.Minimum, NUD_Bag.Maximum);
+        B_FromBag_Click(this, EventArgs.Empty);
+    }
+
+    /// <summary>Same as the "Slot to bag" button: the selected slot of the box goes into the bag slot (the one given, or the number in the box).</summary>
+    public void SlotToBagCommand(int? bagSlot = null)
+    {
+        if (bagSlot is { } slot)
+            NUD_Bag.Value = Math.Clamp(slot + 1, NUD_Bag.Minimum, NUD_Bag.Maximum);
+        B_ToBag_Click(this, EventArgs.Empty);
+    }
+
     public void UndoLast() => StepHistory(redo: false);
 
     public void RedoLast() => StepHistory(redo: true);
@@ -819,7 +965,7 @@ public sealed class StorageEditor : UserControl
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
         // Only while the slot list has the focus, so the boxes and fields keep their own Ctrl+C / Ctrl+V.
-        if (Stage != null && DGV_Slots.Focused)
+        if (Stage != null && (DGV_Slots.Focused || Tiles_Slots.Focused))
         {
             switch (keyData)
             {
@@ -830,6 +976,8 @@ public sealed class StorageEditor : UserControl
                 case Keys.Control | Keys.Shift | Keys.V: PasteClipboard(intoEmpty: true); return true;
                 case Keys.Control | Keys.D: DuplicateSelected(); return true;
                 case Keys.Control | Keys.A: DGV_Slots.SelectAll(); return true;
+                case Keys.Control | Keys.B: BagToSlotCommand(); return true;
+                case Keys.Control | Keys.Shift | Keys.B: SlotToBagCommand(); return true;
             }
         }
         return base.ProcessCmdKey(ref msg, keyData);

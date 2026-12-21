@@ -27,9 +27,11 @@ partial class Main
         var open = new ToolStripMenuItem("&Open save folder...", null, Menu_Open_Click, Keys.Control | Keys.O);
         Menu_Export = new ToolStripMenuItem("&Export save copy...", null, Menu_Export_Click, Keys.Control | Keys.S);
         Menu_ExportAgain = new ToolStripMenuItem("Save to the same &folder (with backup)", null, Menu_ExportAgain_Click, Keys.Control | Keys.Shift | Keys.S);
+        Menu_OpenLast = new ToolStripMenuItem("Open the last save when the program starts", null, Menu_OpenLast_Click) { CheckOnClick = true, Checked = AppSettings.OpenLastSave };
         Menu_Compare = new ToolStripMenuItem("Show &changes since the save was opened...", null, Menu_Compare_Click);
+        Menu_Backups = new ToolStripMenuItem("Manage &backups...", null, Menu_Backups_Click);
         var exit = new ToolStripMenuItem("E&xit", null, Menu_Exit_Click);
-        var about = new ToolStripMenuItem("&Credits...", null, Menu_About_Click);
+        var about = new ToolStripMenuItem("&Credits", null, Menu_About_Click);
         var shortcuts = new ToolStripMenuItem("&Shortcuts and marks...", null, Menu_Shortcuts_Click);
         var help = new ToolStripMenuItem("&Help");
         var theme = new ToolStripMenuItem("&Theme");
@@ -62,6 +64,19 @@ partial class Main
         var playerSections = new FlowLayoutPanel();
         RB_Skills = new RadioButton();
         RB_Reactions = new RadioButton();
+        RB_Wardrobe = new RadioButton();
+        RB_Collections = new RadioButton();
+        RB_Quick = new RadioButton();
+        Editor_Wardrobe = new WardrobeEditor { Dock = DockStyle.Fill, Visible = false };
+        Editor_Collections = new CollectionsEditor { Dock = DockStyle.Fill, Visible = false };
+        Editor_Quick = new QuickActionsEditor { Dock = DockStyle.Fill, Visible = false };
+        L_PlayerCaption = new Label();
+        L_PlayerName = new Label();
+        L_PlayerInfo = new Label();
+        L_RenameCaption = new Label();
+        L_RenameHint = new Label();
+        B_Rename = new Button();
+        var renameBox = new Panel();
         Editor_Villagers = new VillagerEditor { Dock = DockStyle.Fill };
         Editor_Map = new MapEditor { Dock = DockStyle.Fill };
         Editor_Flags = new FlagEditor { Dock = DockStyle.Fill };
@@ -73,14 +88,13 @@ partial class Main
         Editor_Reactions = new AbilityEditor { Reactions = true, Dock = DockStyle.Fill, Visible = false };
         L_Coins = new Label();
         NUD_LifeCoins = new NumericUpDown();
-        L_Name = new Label();
         Bar_Search = new ItemSearchBar();
         TB_Name = new TextBox();
         DGV_Items = new DragGrid();
         CB_Inventory = new ComboBox();
         var inventoryPanel = new Panel();
         var inventoryLabel = new Label();
-        var split = new SplitContainer();
+        split = new SplitContainer();
         L_Slot = new Label();
         L_Catalog = new Label();
         NUD_Count = new NumericUpDown();
@@ -89,7 +103,7 @@ partial class Main
         B_Paste = new Button();
         B_Duplicate = new Button();
         Editor_Paint = new ItemPaintEditor();
-        var clear = new Button();
+        clear = new Button();
         L_Amount = new Label();
         L_Several = PanelKit.Heading("Several slots", Font);
         Sep_Actions = PanelKit.Line(352);
@@ -104,7 +118,9 @@ partial class Main
         menu.Items.Add(language);
         menu.Items.Add(Menu_Language);
         menu.Items.Add(help);
-        help.DropDownItems.AddRange([shortcuts, new ToolStripSeparator(), about]);
+        help.DropDownItems.Add(shortcuts);
+        // "Credits" is a menu of its own, next to "Help": one click opens the credits.
+        menu.Items.Add(about);
         Menu_Edit.DropDownItems.AddRange([Menu_Undo, Menu_Redo, new ToolStripSeparator(), Menu_Copy, Menu_Cut, Menu_Paste, Menu_PasteEmpty, Menu_Duplicate, Menu_Clear, new ToolStripSeparator(), Menu_SelectAll]);
         Menu_UiLanguage.Name = "Menu_UiLanguage";
         Menu_UiLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -117,10 +133,11 @@ partial class Main
         Menu_Language.Size = new Size(150, 23);
         Menu_Language.DropDownWidth = 150;
         Menu_Language.SelectedIndexChanged += Menu_Language_SelectedIndexChanged;
-        file.DropDownItems.AddRange([open, Menu_Export, Menu_ExportAgain, Menu_Compare, new ToolStripSeparator(), exit]);
+        file.DropDownItems.AddRange([open, Menu_Export, Menu_ExportAgain, Menu_Compare, Menu_Backups, new ToolStripSeparator(), Menu_OpenLast, new ToolStripSeparator(), exit]);
         Menu_Export.Enabled = false;
         Menu_ExportAgain.Enabled = false;
         Menu_Compare.Enabled = false;
+        Menu_Backups.Enabled = false;
         status.Items.Add(L_Status);
         L_Status.Text = "Open a save folder to begin.";
         TC_Editor.Dock = DockStyle.Fill;
@@ -141,46 +158,96 @@ partial class Main
         storage.Controls.Add(Editor_Storage);
         favorites.Controls.Add(Editor_Favorites);
         TC_Editor.SelectedIndexChanged += TC_Editor_SelectedIndexChanged;
-        flags.Controls.Add(Editor_Flags);
+        // Flags or (experimental) quests: a small selector on top of the tab.
+        var flagsSections = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, Padding = new Padding(10, 8, 0, 0), WrapContents = false };
+        RB_FlagsList = new RadioButton();
+        RB_QuestsList = new RadioButton();
+        foreach (var (button, text, name, width) in new[] { (RB_FlagsList, "Flags", "RB_FlagsList", 140), (RB_QuestsList, "Quests (experimental)", "RB_QuestsList", 230) })
+        {
+            button.Name = name;
+            button.Appearance = Appearance.Button;
+            button.Text = text;
+            button.TextAlign = ContentAlignment.MiddleCenter;
+            button.Size = new Size(width, 30);
+            button.Margin = new Padding(0, 0, 2, 0);
+            button.CheckedChanged += RB_FlagsSection_CheckedChanged;
+        }
+        RB_FlagsList.Checked = true;
+        flagsSections.Controls.AddRange([RB_FlagsList, RB_QuestsList]);
+        Editor_Quests = new QuestEditor { Dock = DockStyle.Fill, Visible = false };
+        Editor_Quests.Applied += (_, _) => ReloadAfterQuests();
+        flags.Controls.AddRange([Editor_Quests, Editor_Flags, flagsSections]);
         photos.Controls.Add(Editor_Photos);
         villagers.Controls.Add(Editor_Villagers);
         map.Controls.Add(Editor_Map);
         player.Padding = new Padding(8);
+
+        // The card on top: who the player is, when the save was written, and the box to rename.
         playerHeader.Dock = DockStyle.Top;
-        playerHeader.Height = 92;
-        playerSections.Location = new Point(114, 50);
-        playerSections.Size = new Size(240, 34);
-        playerSections.WrapContents = false;
-        RB_Skills.Name = "RB_Skills";
-        RB_Skills.Appearance = Appearance.Button;
-        RB_Skills.Text = "Skills";
-        RB_Skills.TextAlign = ContentAlignment.MiddleCenter;
-        RB_Skills.Size = new Size(116, 30);
-        RB_Skills.Margin = new Padding(0);
-        RB_Skills.Checked = true;
-        RB_Skills.CheckedChanged += RB_PlayerSection_CheckedChanged;
-        RB_Reactions.Name = "RB_Reactions";
-        RB_Reactions.Appearance = Appearance.Button;
-        RB_Reactions.Text = "Reactions";
-        RB_Reactions.TextAlign = ContentAlignment.MiddleCenter;
-        RB_Reactions.Size = new Size(116, 30);
-        RB_Reactions.Margin = new Padding(0);
-        RB_Reactions.CheckedChanged += RB_PlayerSection_CheckedChanged;
-        playerSections.Controls.AddRange([RB_Skills, RB_Reactions]);
-        L_Name.AutoSize = true;
-        L_Name.Location = new Point(10, 20);
-        L_Name.Text = "Player name:";
+        playerHeader.Height = 132;
+        playerHeader.Padding = new Padding(14, 10, 14, 10);
+        playerHeader.BorderStyle = BorderStyle.FixedSingle;
+        L_PlayerCaption.AutoSize = true;
+        L_PlayerCaption.Text = "PLAYER";
+        L_PlayerCaption.Font = new Font(Font.FontFamily, 8f, FontStyle.Bold);
+        L_PlayerCaption.ForeColor = SystemColors.GrayText;
+        L_PlayerCaption.Location = new Point(14, 10);
+        L_PlayerName.AutoSize = true;
+        L_PlayerName.Font = new Font(Font.FontFamily, 20f, FontStyle.Bold);
+        L_PlayerName.Location = new Point(12, 26);
+        L_PlayerInfo.AutoSize = true;
+        L_PlayerInfo.ForeColor = SystemColors.GrayText;
+        L_PlayerInfo.Location = new Point(14, 72);
         L_Coins.AutoSize = true;
-        L_Coins.Location = new Point(430, 20);
+        L_Coins.Location = new Point(14, 100);
         L_Coins.Text = "Life Coins:";
-        NUD_LifeCoins.Location = new Point(520, 16);
+        NUD_LifeCoins.Location = new Point(110, 96);
         NUD_LifeCoins.Size = new Size(110, 23);
         NUD_LifeCoins.Maximum = int.MaxValue;
-        TB_Name.Location = new Point(114, 16);
-        TB_Name.Size = new Size(244, 23);
-        TB_Name.MaxLength = 24;
-        playerHeader.Controls.AddRange([L_Name, TB_Name, playerSections, L_Coins, NUD_LifeCoins]);
-        player.Controls.AddRange([Editor_Reactions, Editor_Skills, playerHeader]);
+        renameBox.Dock = DockStyle.Right;
+        renameBox.Width = 390;
+        L_RenameCaption.AutoSize = true;
+        L_RenameCaption.Text = "Rename";
+        L_RenameCaption.Font = new Font(Font.FontFamily, 8f, FontStyle.Bold);
+        L_RenameCaption.ForeColor = SystemColors.GrayText;
+        L_RenameCaption.Location = new Point(0, 0);
+        TB_Name.Location = new Point(0, 20);
+        TB_Name.Size = new Size(250, 23);
+        B_Rename.Name = "B_Rename";
+        B_Rename.Text = "Rename";
+        B_Rename.Location = new Point(260, 16);
+        B_Rename.Size = new Size(120, 32);
+        B_Rename.Click += B_Rename_Click;
+        L_RenameHint.AutoSize = true;
+        L_RenameHint.MaximumSize = new Size(380, 0);
+        L_RenameHint.ForeColor = SystemColors.GrayText;
+        L_RenameHint.Location = new Point(0, 58);
+        L_RenameHint.Text = "Up to 24 UTF-8 bytes. Every copy of the name is updated.";
+        renameBox.Controls.AddRange([L_RenameCaption, TB_Name, B_Rename, L_RenameHint]);
+        playerHeader.Controls.AddRange([L_PlayerCaption, L_PlayerName, L_PlayerInfo, L_Coins, NUD_LifeCoins, renameBox]);
+
+        // Quick actions: one click for the things people do most.
+        InitQuickActions();
+
+        // The four parts of the Player tab.
+        playerSections.Dock = DockStyle.Top;
+        playerSections.Height = 42;
+        playerSections.Padding = new Padding(0, 8, 0, 0);
+        playerSections.WrapContents = false;
+        foreach (var (button, text, name) in new[] { (RB_Skills, "Skills", "RB_Skills"), (RB_Reactions, "Reactions", "RB_Reactions"), (RB_Wardrobe, "Outfits and hair", "RB_Wardrobe"), (RB_Collections, "Collections", "RB_Collections"), (RB_Quick, "Quick actions", "RB_Quick") })
+        {
+            button.Name = name;
+            button.Appearance = Appearance.Button;
+            button.Text = text;
+            button.TextAlign = ContentAlignment.MiddleCenter;
+            button.Size = new Size(140, 30);
+            button.Margin = new Padding(0, 0, 2, 0);
+            button.CheckedChanged += RB_PlayerSection_CheckedChanged;
+        }
+        RB_Skills.Checked = true;
+        playerSections.Controls.AddRange([RB_Skills, RB_Reactions, RB_Wardrobe, RB_Collections, RB_Quick]);
+        // The editors fill what is left; the ones added last are placed first (card, then the five buttons).
+        player.Controls.AddRange([Editor_Quick, Editor_Collections, Editor_Wardrobe, Editor_Reactions, Editor_Skills, playerSections, playerHeader]);
         items.Padding = new Padding(8);
         split.Dock = DockStyle.Fill;
         split.Size = new Size(920, 500);
@@ -213,7 +280,7 @@ partial class Main
         DGV_Items.ColumnHeaderMouseClick += DGV_Items_ColumnHeaderMouseClick;
         split.Panel1.Controls.Add(DGV_Items);
         inventoryPanel.Dock = DockStyle.Top;
-        inventoryPanel.Height = 36;
+        inventoryPanel.Height = 70;
         inventoryLabel.AutoSize = true;
         inventoryLabel.Location = new Point(0, 8);
         inventoryLabel.Text = "Inventory:";
@@ -223,8 +290,14 @@ partial class Main
         CB_Inventory.DropDownStyle = ComboBoxStyle.DropDownList;
         CB_Inventory.Items.AddRange(["Main inventory", "Secondary bar"]);
         CB_Inventory.SelectedIndexChanged += CB_Inventory_SelectedIndexChanged;
-        inventoryPanel.Controls.AddRange([inventoryLabel, CB_Inventory]);
+        var itemView = new ViewSwitch { Location = new Point(0, 36) };
+        inventoryPanel.Controls.AddRange([inventoryLabel, CB_Inventory, itemView]);
         split.Panel1.Controls.Add(inventoryPanel);
+        // The grid of big tiles (10 in each row) that can be shown instead of the list.
+        Tiles_Items = new ItemTiles { Name = "Tiles_Items" };
+        Tiles_Items.Attach(DGV_Items, iconColumn: 1, nameColumn: 2, numberColumn: 0, countColumn: 3, tipColumns: [4], split);
+        Tiles_Items.ColorsOf = BagColors;
+        DGV_Items.CellPainting += Items_CellPainting;
         L_Slot.AutoSize = true;
         L_Slot.Location = new Point(16, 16);
         L_Slot.Text = "Slot";
@@ -251,7 +324,7 @@ partial class Main
         P_Actions = PanelKit.Buttons(352, 38, (B_Set, 62f), (clear, 38f));
         P_Multi = PanelKit.Buttons(352, 32, (B_Copy, 1f), (B_Paste, 1f), (B_Duplicate, 1f));
         Editor_Paint.Location = new Point(16, 0);
-        Editor_Paint.Size = new Size(352, 240);
+        Editor_Paint.Size = new Size(352, 292);
         Editor_Paint.SizeChanged += Editor_Paint_SizeChanged;
         Editor_Paint.VisibleChanged += Editor_Paint_SizeChanged;
         Editor_Paint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -263,7 +336,8 @@ partial class Main
         L_ItemHelp.Location = new Point(16, 0);
         L_ItemHelp.Size = new Size(352, 300);
         L_ItemHelp.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        L_ItemHelp.Text = "Type an item name to search.\r\n\r\nSet applies the selected item and amount.\r\nZero clears the slot.\r\n\r\nSelect several slots by dragging the mouse, or with Shift and Ctrl.\r\nCopy remembers the selected slots (item, amount, colors and pattern).\r\nPaste writes them starting at the first selected slot, in either bar.\r\nDuplicate puts copies in the next empty slots of this bar.\r\n\r\nRight-click opens a menu with all of this.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste,\r\nCtrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\n\r\nExport saves your changes to a new folder.";
+        L_ItemHelp.Text = "Search an item by name, choose the amount and colors, then press Set.\r\nClick a slot to select it. Drag over several slots, or use Shift and Ctrl, to select more.\r\nDrag the selected slots onto another slot to move them (hold Ctrl to copy).\r\nRight-click: Copy, Cut, Paste, Duplicate and Clear.\r\nShortcuts: Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots, Ctrl+D duplicate, Del clear, Ctrl+Z undo, Ctrl+A select all.\r\nCtrl+B sends the selected slot to the selected storage slot; Ctrl+Shift+B brings the storage slot into it.";
+        L_ItemHelp.ForeColor = SystemColors.GrayText;
         L_Several.Location = new Point(16, 0);
         Sep_Actions.Location = new Point(16, 0);
         P_Actions.Location = new Point(16, 0);
@@ -276,6 +350,7 @@ partial class Main
         Bar_Search.SizeChanged += Editor_Paint_SizeChanged;
         Bar_Search.VisibleChanged += Editor_Paint_SizeChanged;
         split.Panel2.Controls.AddRange([L_Slot, Bar_Search, L_Amount, NUD_Count, Editor_Paint, L_Catalog, Sep_Actions, P_Actions, L_Several, P_Multi, L_ItemHelp]);
+        split.Panel2.SizeChanged += (_, _) => LayoutRight();
         items.Controls.Add(split);
         Controls.Add(TC_Editor);
         Controls.Add(status);
@@ -296,7 +371,6 @@ partial class Main
         PerformLayout();
     }
 
-    private Label L_Name = null!;
     private ItemSearchBar Bar_Search = null!;
     private ToolStripMenuItem Menu_Edit = null!;
     private ToolStripMenuItem Menu_ThemeLight = null!;
@@ -305,6 +379,8 @@ partial class Main
     private ToolStripMenuItem Menu_Export = null!;
     private ToolStripMenuItem Menu_ExportAgain = null!;
     private ToolStripMenuItem Menu_Compare = null!;
+    private ToolStripMenuItem Menu_Backups = null!;
+    private ToolStripMenuItem Menu_OpenLast = null!;
     private ToolStripComboBox Menu_Language = null!;
     private ToolStripComboBox Menu_UiLanguage = null!;
     private ToolStripStatusLabel L_Status = null!;
@@ -313,6 +389,7 @@ partial class Main
     private Label L_Coins = null!;
     private NumericUpDown NUD_LifeCoins = null!;
     private DragGrid DGV_Items = null!;
+    private ItemTiles Tiles_Items = null!;
     private ComboBox CB_Inventory = null!;
     private Label L_Amount = null!;
     private Label L_Several = null!;
@@ -327,10 +404,15 @@ partial class Main
     private Button B_Copy = null!;
     private Button B_Paste = null!;
     private Button B_Duplicate = null!;
+    private SplitContainer split = null!;
+    private Button clear = null!;
     private ItemPaintEditor Editor_Paint = null!;
     private VillagerEditor Editor_Villagers = null!;
     private MapEditor Editor_Map = null!;
     private FlagEditor Editor_Flags = null!;
+    private QuestEditor Editor_Quests = null!;
+    private RadioButton RB_FlagsList = null!;
+    private RadioButton RB_QuestsList = null!;
     private PhotoOpEditor Editor_Photos = null!;
     private CatalogueEditor Editor_Catalogue = null!;
     private StorageEditor Editor_Storage = null!;
@@ -339,4 +421,16 @@ partial class Main
     private AbilityEditor Editor_Reactions = null!;
     private RadioButton RB_Skills = null!;
     private RadioButton RB_Reactions = null!;
+    private RadioButton RB_Wardrobe = null!;
+    private RadioButton RB_Collections = null!;
+    private RadioButton RB_Quick = null!;
+    private QuickActionsEditor Editor_Quick = null!;
+    private WardrobeEditor Editor_Wardrobe = null!;
+    private CollectionsEditor Editor_Collections = null!;
+    private Label L_PlayerCaption = null!;
+    private Label L_PlayerName = null!;
+    private Label L_PlayerInfo = null!;
+    private Label L_RenameCaption = null!;
+    private Label L_RenameHint = null!;
+    private Button B_Rename = null!;
 }

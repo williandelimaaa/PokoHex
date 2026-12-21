@@ -64,7 +64,11 @@ public partial class Main
         Ticker.Start();
         TC_Editor.Deselecting += (_, _) => CommitHistory();
         Menu_Edit.DropDownOpening += (_, _) => UpdateEditMenu();
-        TB_Name.TextChanged += (_, _) => RefreshIndicators();
+        TB_Name.TextChanged += (_, _) =>
+        {
+            TB_Name_TextChanged_Count();
+            RefreshIndicators();
+        };
     }
 
     private bool ResizingTabs;
@@ -123,22 +127,19 @@ public partial class Main
         var box = Rectangle.Inflate(e.Bounds, -1, 0);
         box.Height -= 1;
         var g = e.Graphics;
-        using (var fill = new SolidBrush(selected ? SystemColors.Window : SystemColors.ControlLight))
+        // Something changed but not applied yet: the whole tab turns red with white letters, so it cannot be missed.
+        var pending = page.ImageIndex == IconDot;
+        var red = selected ? Color.FromArgb(222, 48, 48) : Color.FromArgb(192, 32, 32);
+        using (var fill = new SolidBrush(pending ? red : selected ? SystemColors.Window : SystemColors.ControlLight))
             g.FillRectangle(fill, box);
-        using (var edge = new Pen(SystemColors.ControlDark))
+        using (var edge = new Pen(pending ? Color.FromArgb(120, 10, 10) : SystemColors.ControlDark))
             g.DrawRectangle(edge, box.X, box.Y, box.Width - 1, box.Height - 1);
         if (selected)
         {
-            using var accent = new SolidBrush(SystemColors.Highlight);
+            using var accent = new SolidBrush(pending ? Color.White : SystemColors.Highlight);
             g.FillRectangle(accent, box.X, box.Y, box.Width, Math.Max(3, (int)(3 * scale)));
         }
-        // The mark (orange dot or warning triangle) stays at the left edge, so it never pushes the text off the middle.
-        if (page.ImageIndex >= 0 && TabIcons != null && page.ImageIndex < TabIcons.Images.Count)
-        {
-            var icon = (int)Math.Round(12 * scale);
-            g.DrawImage(TabIcons.Images[page.ImageIndex], box.X + (int)(3 * scale), box.Y + (box.Height - icon) / 2, icon, icon);
-        }
-        TextRenderer.DrawText(g, page.Text, TC_Editor.Font, box, SystemColors.ControlText,
+        TextRenderer.DrawText(g, page.Text, TC_Editor.Font, box, pending ? Color.White : SystemColors.ControlText,
             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
     }
 
@@ -265,8 +266,17 @@ public partial class Main
         }
         Editor_Villagers.ReloadValues();
         Editor_Flags.ReloadValues();
+        Editor_Quests.ReloadValues();
         Editor_Skills.ReloadValues();
         Editor_Reactions.ReloadValues();
+        Editor_Wardrobe.ReloadValues();
+        Editor_Collections.ReloadValues();
+        if (SAV != null)
+        {
+            TB_Name.Text = SAV.Common.PlayerName;
+            UpdatePlayerCard();
+            TB_Name_TextChanged_Count();
+        }
         if (Enum.TryParse<EditorTab>(scope, out var tab) && tab != CurrentTab)
         {
             TC_Editor.SelectedTab = PageOf(tab);
@@ -317,7 +327,9 @@ public partial class Main
         Menu_Undo.Enabled = SAV != null && CanUndoNow(false);
         Menu_Redo.Enabled = SAV != null && CanUndoNow(true);
         Menu_Copy.Enabled = Menu_Cut.Enabled = Menu_Paste.Enabled = Menu_PasteEmpty.Enabled = batch;
-        Menu_Duplicate.Enabled = Menu_Clear.Enabled = Menu_SelectAll.Enabled = batch;
+        Menu_Duplicate.Enabled = Menu_Clear.Enabled = batch;
+        Menu_Copy.Enabled |= tab == EditorTab.Favorites;
+        Menu_SelectAll.Enabled = batch || tab == EditorTab.Favorites;
     }
 
     private void Menu_Undo_Click(object? sender, EventArgs e) => UndoRedo(redo: false);
@@ -325,7 +337,7 @@ public partial class Main
 
     private void EditCopy(bool cut)
     {
-        if (CurrentTab == EditorTab.Items) BagCopy(cut); else if (CurrentTab == EditorTab.Storage) Editor_Storage.CopyCommand(cut);
+        if (CurrentTab == EditorTab.Items) BagCopy(cut); else if (CurrentTab == EditorTab.Storage) Editor_Storage.CopyCommand(cut); else if (CurrentTab == EditorTab.Favorites && !cut) Editor_Favorites.CopySelected();
     }
 
     private void EditPaste(bool intoEmpty)
@@ -345,7 +357,7 @@ public partial class Main
 
     private void EditSelectAll()
     {
-        if (CurrentTab == EditorTab.Items) DGV_Items.SelectAll(); else if (CurrentTab == EditorTab.Storage) Editor_Storage.SelectAllCommand();
+        if (CurrentTab == EditorTab.Items) DGV_Items.SelectAll(); else if (CurrentTab == EditorTab.Storage) Editor_Storage.SelectAllCommand(); else if (CurrentTab == EditorTab.Favorites) Editor_Favorites.SelectAllItems();
     }
 
     private void Menu_Shortcuts_Click(object? sender, EventArgs e)
@@ -360,8 +372,10 @@ public partial class Main
             + "\r\n" + Loc.T("Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+Shift+V paste into empty slots")
             + "\r\n" + Loc.T("Ctrl+D duplicate, Del clear, Ctrl+A select all")
             + "\r\n" + Loc.T("Drag with the mouse to move slots; hold Ctrl to copy them")
+            + "\r\n\r\n" + Loc.T("Favorites:")
+            + "\r\n" + Loc.T("Select items (click, Ctrl or Shift), then Ctrl+C or right-click > Copy, and paste in Items or Storage with Ctrl+V")
             + "\r\n\r\n" + Loc.T("Marks on the tabs:")
-            + "\r\n" + Loc.T("Orange dot: something was changed but not applied yet (press Set).")
+            + "\r\n" + Loc.T("Red tab: something was changed but not applied yet (press Set).")
             + "\r\n" + Loc.T("An asterisk (*) in the window title: there are changes not exported yet.");
         MessageBox.Show(this, text, Loc.T("Shortcuts"), MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
@@ -384,7 +398,7 @@ public partial class Main
         {
             var page = PageOf(tab);
             var pending = PendingIn(tab);
-            var index = pending ? IconDot : -1; // only the orange dot of "not applied yet"; the warning triangle was removed
+            var index = pending ? IconDot : -1; // marks "not applied yet": the tab is painted red (the image itself is no longer drawn)
             if (page.ImageIndex != index)
             {
                 page.ImageIndex = index;

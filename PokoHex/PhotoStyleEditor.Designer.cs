@@ -22,12 +22,13 @@ partial class PhotoStyleEditor
     {
         components = new Container();
         var split = new SplitContainer();
+        SplitGuard.Attach(split);
         var search = new Panel();
         var label = new Label();
         TB_Search = new TextBox();
         FLP_Styles = new FlowLayoutPanel();
         GB_Style = new GroupBox();
-        PB_Style = new PictureBox();
+        PB_Style = new LimitedPictureBox();
         L_Status = new Label();
         IL_Styles = new ImageList(components);
         Tip = new ToolTip(components);
@@ -38,7 +39,7 @@ partial class PhotoStyleEditor
         split.Panel1MinSize = 300;
         split.Panel2MinSize = 260;
         search.Dock = DockStyle.Top;
-        search.Height = 38;
+        search.Size = new Size(500, 38);
         label.Text = "Search:";
         label.AutoSize = true;
         label.Location = new Point(0, 8);

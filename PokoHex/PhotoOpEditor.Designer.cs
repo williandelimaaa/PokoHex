@@ -22,11 +22,12 @@ partial class PhotoOpEditor
     {
         components = new Container();
         var split = new SplitContainer();
+        SplitGuard.Attach(split);
         var filters = new Panel();
         var search = new Label();
         var buttons = new FlowLayoutPanel();
         var views = new FlowLayoutPanel();
-        var camera = new PictureBox();
+        var camera = new LimitedPictureBox();
         var viewLabel = new Label();
         var capture = new FlowLayoutPanel();
         var photoLabel = new Label();
@@ -38,7 +39,7 @@ partial class PhotoOpEditor
         TB_Search = new TextBox();
         DGV_Photos = new DataGridView();
         GB_Photo = new GroupBox();
-        PB_Photo = new PictureBox();
+        PB_Photo = new LimitedPictureBox();
         L_Preview = new Label();
         L_Status = new Label();
         B_Reset = new Button();
@@ -51,7 +52,7 @@ partial class PhotoOpEditor
         split.Panel1MinSize = 300;
         split.Panel2MinSize = 260;
         filters.Dock = DockStyle.Top;
-        filters.Height = 38;
+        filters.Size = new Size(500, 38);
         search.Text = "Search:";
         search.AutoSize = true;
         search.Location = new Point(0, 8);

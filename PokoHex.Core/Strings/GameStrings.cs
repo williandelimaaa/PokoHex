@@ -37,6 +37,8 @@ public sealed class GameStrings
         photofilterlist = GameLanguage.GetStrings("photofilter", language);
         dexlist = GameLanguage.GetStrings("dex", language);
         habitatlist = GameLanguage.GetStrings("habitat", language);
+        if (GameInfo.CapitalizeItemNames)
+            habitatlist = habitatlist.Select(ItemNameStyle.CapitalizeFirst).ToArray();
         PhotoFrameDataSource = GetPhotoStyles(photoframelist);
         PhotoFilterDataSource = GetPhotoStyles(photofilterlist);
         var photos = new List<ItemInfo>();

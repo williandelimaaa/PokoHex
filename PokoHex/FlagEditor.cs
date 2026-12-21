@@ -104,10 +104,12 @@ public partial class FlagEditor : UserControl
                     continue;
                 if (CHK_Changed.Checked && !IsChanged(i))
                     continue;
-                var name = FunctionFlagInfo.GetName(i);
-                if (!TextSearch.Matches(search, name, i))
+                var english = FunctionFlagInfo.GetName(i);
+                var name = Loc.T(english);
+                if (!TextSearch.Matches(search, name, i, english))
                     continue;
-                var row = DGV_Flags.Rows[DGV_Flags.Rows.Add(i, name, SAV.GetFlag(i))];
+                var group = FlagKnowledge.Get(i)?.Group;
+                var row = DGV_Flags.Rows[DGV_Flags.Rows.Add(i, name, SAV.GetFlag(i), group == null ? string.Empty : Loc.T(group))];
                 row.Tag = i;
                 StyleRow(row, i);
                 if (i == SelectedFlag)
@@ -120,11 +122,27 @@ public partial class FlagEditor : UserControl
         LoadFlag();
     }
 
+    /// <summary>The group of a flag and how sure we are about what it does.</summary>
+    private static string Describe(int index)
+    {
+        var detail = FlagKnowledge.Get(index);
+        if (detail == null)
+            return Loc.T("No name known yet for this flag.");
+        var (title, text) = detail.Certainty switch
+        {
+            FlagCertainty.Tested => ("Tested in game", "Behaviour has been checked in the game."),
+            FlagCertainty.GameData => ("From game data", "Read from the game's own code and data; not tested in game."),
+            _ => ("Best guess", "Most likely meaning from the game's code and data; unconfirmed."),
+        };
+        return Loc.F("Group: {0}", Loc.T(detail.Group)) + "\r\n" + Loc.F("How sure: {0}", Loc.T(title)) + "\r\n\r\n" + Loc.T(text);
+    }
+
     private void LoadFlag()
     {
         Loading = true;
         GB_Flag.Enabled = SAV != null && SelectedFlag > 0;
-        L_Name.Text = SelectedFlag > 0 ? FunctionFlagInfo.GetName(SelectedFlag) : "Flag";
+        L_Name.Text = SelectedFlag > 0 ? Loc.T(FunctionFlagInfo.GetName(SelectedFlag)) : "Flag";
+        L_Detail.Text = SelectedFlag > 0 ? Describe(SelectedFlag) : string.Empty;
         LoadedValue = SAV != null && SelectedFlag > 0 && SAV.GetFlag(SelectedFlag);
         CHK_Enabled.Checked = LoadedValue;
         B_Set.Enabled = false;

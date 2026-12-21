@@ -92,9 +92,9 @@ public static class Theme
     /// </summary>
     public static void AlignDropDown(ComboBox combo)
     {
-        combo.DropDown += (_, _) =>
+        void Align()
         {
-            var width = combo.Width;
+            var width = Math.Max(1, combo.Width);
             var scroll = combo.Items.Count > combo.MaxDropDownItems ? SystemInformation.VerticalScrollBarWidth : 0;
             var widest = 0;
             foreach (var item in combo.Items)
@@ -106,8 +106,15 @@ public static class Theme
             // Owner-drawn lists (with pictures) are left at the width of the box.
             if (combo.DrawMode == DrawMode.Normal)
                 width = Math.Max(width, widest + scroll + 10);
-            combo.DropDownWidth = width;
-        };
+            if (combo.DropDownWidth != width)
+                combo.DropDownWidth = width;
+        }
+        // Also when the box changes size or the window moves to another screen, so the list never keeps an old width.
+        combo.DropDown += (_, _) => Align();
+        // (A quick version here, without measuring the entries; the full one runs when the list is opened.)
+        // (A minimized window gives the box a width of 0, and a list cannot have that: it keeps its last width then.)
+        combo.SizeChanged += (_, _) => { if (combo.Width > 0) combo.DropDownWidth = combo.Width; };
+        combo.HandleCreated += (_, _) => { if (combo.Width > 0) combo.DropDownWidth = combo.Width; };
     }
 
     private const int ButtonHeight = 32;

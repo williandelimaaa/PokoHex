@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <ApplicationIcon>Resources\Brand\PokoHex.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -14,6 +14,8 @@
     <EmbeddedResource Include="Resources\Brand\PokoHex.ico" LogicalName="PokoHex.Brand.ico" />
     <EmbeddedResource Include="Resources\Brand\logo.png" LogicalName="PokoHex.Brand.logo.png" />
     <EmbeddedResource Include="Resources\Brand\splash-icon.png" LogicalName="PokoHex.Brand.splash-icon.png" />
+    <EmbeddedResource Include="Resources\Wardrobe\*.png" LogicalName="PokoHex.Wardrobe.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\Habitat\*.jpg" LogicalName="PokoHex.Habitat.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

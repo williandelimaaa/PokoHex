@@ -116,8 +116,9 @@ public sealed class SaveFolder
     public sealed record InPlaceResult(int FilesWritten, string? BackupFolder);
 
     /// <summary>
-    /// Writes the edited save over an earlier export. Only the files that really changed are written,
-    /// and the old version of each one is copied first to a new folder next to the destination.
+    /// Writes the edited save over an earlier export. Only the files that really changed are written.
+    /// Before that, the WHOLE old save (the B00, G00 and S00 folders and everything else in it) is copied to a new folder
+    /// next to the destination, so the backup is a complete save that the game can open by itself.
     /// </summary>
     public InPlaceResult ExportInPlace(string destination)
     {
@@ -141,15 +142,7 @@ public sealed class SaveFolder
             backup = destination + "-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
             for (int n = 2; Directory.Exists(backup); n++)
                 backup = destination + "-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + n;
-            foreach (var (relative, _) in changed)
-            {
-                var old = Path.Combine(destination, relative);
-                if (!File.Exists(old))
-                    continue;
-                var copy = Path.Combine(backup, relative);
-                Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
-                File.Copy(old, copy);
-            }
+            CopyWholeSave(destination, backup);
         }
         foreach (var (relative, data) in changed)
         {
@@ -160,6 +153,21 @@ public sealed class SaveFolder
             File.Move(temp, target, true);
         }
         return new InPlaceResult(changed.Count, backup);
+    }
+
+    /// <summary>Copies every file of a save folder (all its subfolders too) and checks that each copy has the same size.</summary>
+    public static void CopyWholeSave(string from, string to)
+    {
+        foreach (var file in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
+        {
+            if (file.EndsWith(".pokohex-tmp", StringComparison.OrdinalIgnoreCase))
+                continue;
+            var copy = Path.Combine(to, Path.GetRelativePath(from, file));
+            Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+            File.Copy(file, copy);
+            if (new FileInfo(copy).Length != new FileInfo(file).Length)
+                throw new IOException("The backup copy of a file is not complete. Nothing was changed.");
+        }
     }
 
     public Dictionary<string, byte[]> ExportFiles()

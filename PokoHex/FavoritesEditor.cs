@@ -23,14 +23,18 @@ public sealed class FavoritesEditor : UserControl
 
     private readonly TextBox TB_Search = new();
     private readonly ComboBox CB_Kind = new();
+    private readonly ComboBox CB_PokeSort = new();
+    private readonly CheckBox CHK_Mine = new();
+    private HashSet<string>? Residents;
     private readonly DataGridView DGV_Pokemon = new();
-    private readonly PictureBox PB_Pokemon = new();
+    private readonly PictureBox PB_Pokemon = new LimitedPictureBox();
     private readonly Label L_Name = new();
     private readonly Label L_Kind = new();
     private readonly Label L_Likes = new();
     private readonly Panel Chips = new();
     private readonly Panel Header = new();
     private readonly DataGridView DGV_Items = new();
+    private readonly ItemTiles Tiles_Items = new() { Name = "Tiles_FavoriteItems" };
     private readonly Label L_Amount = new();
     private readonly NumericUpDown NUD_Amount = new();
     private readonly Label L_Dest = new();
@@ -54,6 +58,7 @@ public sealed class FavoritesEditor : UserControl
 
         // The size comes first: the splitter limits are checked against the width as soon as they are set.
         var split = new SplitContainer { Size = new Size(1000, 500) };
+        SplitGuard.Attach(split);
         split.SplitterDistance = 330;
         split.Panel1MinSize = 240;
         split.Panel2MinSize = 360;
@@ -62,7 +67,9 @@ public sealed class FavoritesEditor : UserControl
         Controls.Add(split);
 
         // Left: the Pokémon.
-        var top = new Panel { Dock = DockStyle.Top, Height = 66 };
+        // The panel gets a width that is already wide enough for the boxes in it: boxes that stretch with the panel would otherwise
+        // keep a negative margin on the right and come out wider than the panel (the list of a menu then opens wider than its box).
+        var top = new Panel { Dock = DockStyle.Top, Size = new Size(330, 124) };
         TB_Search.Location = new Point(6, 6);
         TB_Search.Size = new Size(300, 23);
         TB_Search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -72,7 +79,17 @@ public sealed class FavoritesEditor : UserControl
         CB_Kind.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         CB_Kind.DropDownStyle = ComboBoxStyle.DropDownList;
         CB_Kind.SelectedIndexChanged += (_, _) => FillPokemon();
-        top.Controls.AddRange([TB_Search, CB_Kind]);
+        CB_PokeSort.Location = new Point(6, 64);
+        CB_PokeSort.Size = new Size(300, 23);
+        CB_PokeSort.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        CB_PokeSort.DropDownStyle = ComboBoxStyle.DropDownList;
+        CB_PokeSort.SelectedIndexChanged += (_, _) => FillPokemon();
+        CHK_Mine.Location = new Point(8, 94);
+        CHK_Mine.Size = new Size(298, 22);
+        CHK_Mine.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        CHK_Mine.Text = "Only the residents I already have";
+        CHK_Mine.CheckedChanged += (_, _) => FillPokemon();
+        top.Controls.AddRange([TB_Search, CB_Kind, CB_PokeSort, CHK_Mine]);
         SetupGrid(DGV_Pokemon, 42);
         DGV_Pokemon.MultiSelect = false;
         DGV_Pokemon.Columns.Add(new DataGridViewImageColumn { HeaderText = "", Width = 46, AutoSizeMode = DataGridViewAutoSizeColumnMode.None, ImageLayout = DataGridViewImageCellLayout.Zoom, DefaultCellStyle = new DataGridViewCellStyle { NullValue = null } });
@@ -85,7 +102,7 @@ public sealed class FavoritesEditor : UserControl
         // Right: the six favorites and the items.
         var header = Header;
         header.Dock = DockStyle.Top;
-        header.Height = 122;
+        header.Size = new Size(780, 122);
         PB_Pokemon.Location = new Point(8, 8);
         PB_Pokemon.Size = new Size(84, 84);
         PB_Pokemon.SizeMode = PictureBoxSizeMode.Zoom;
@@ -147,7 +164,8 @@ public sealed class FavoritesEditor : UserControl
         CB_Sort.Size = new Size(220, 23);
         CB_Sort.Margin = new Padding(0, 4, 0, 0);
         CB_Sort.SelectedIndexChanged += (_, _) => FillItems();
-        listBar.Controls.AddRange([L_Category, CB_Category, L_Sort, CB_Sort]);
+        CB_Sort.Margin = new Padding(0, 4, 18, 0);
+        listBar.Controls.AddRange([L_Category, CB_Category, L_Sort, CB_Sort, new ViewSwitch { Margin = new Padding(0, 1, 0, 0) }]);
 
         SetupGrid(DGV_Items, 36);
         DGV_Items.MultiSelect = true;
@@ -157,11 +175,46 @@ public sealed class FavoritesEditor : UserControl
         DGV_Items.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Liked as", FillWeight = 40 });
         DGV_Items.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Matches", FillWeight = 10 });
         DGV_Items.SelectionChanged += (_, _) => UpdateInfo();
+        // Copy one or many items (Ctrl+C or right-click) and paste them in the Items or Storage tab.
+        var menu = new ContextMenuStrip();
+        var copy = new ToolStripMenuItem("Copy", null, (_, _) => CopySelected()) { ShortcutKeyDisplayString = "Ctrl+C" };
+        var selectAll = new ToolStripMenuItem("Select all", null, (_, _) => DGV_Items.SelectAll()) { ShortcutKeyDisplayString = "Ctrl+A" };
+        var send = new ToolStripMenuItem("Send to the place chosen below", null, (_, _) => B_Send_Click(null, EventArgs.Empty));
+        menu.Items.AddRange([copy, selectAll, new ToolStripSeparator(), send]);
+        menu.Opening += (_, e) => { copy.Enabled = send.Enabled = DGV_Items.SelectedRows.Count > 0; Loc.Apply(menu); };
+        DGV_Items.ContextMenuStrip = menu;
+        DGV_Items.CellMouseDown += (_, e) =>
+        {
+            // Right-click on an item that is not selected selects it (a selected group stays as it is).
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0 && !DGV_Items.Rows[e.RowIndex].Selected)
+            {
+                DGV_Items.ClearSelection();
+                DGV_Items.Rows[e.RowIndex].Selected = true;
+            }
+        };
+        KeyEventHandler keys = (_, e) =>
+        {
+            if (e.Control && e.KeyCode == Keys.C)
+            {
+                CopySelected();
+                e.Handled = e.SuppressKeyPress = true;
+            }
+            else if (e.Control && e.KeyCode == Keys.A)
+            {
+                DGV_Items.SelectAll();
+                e.Handled = e.SuppressKeyPress = true;
+            }
+        };
+        DGV_Items.KeyDown += keys;
+        Tiles_Items.KeyDown += keys;
+        Tiles_Items.ItemDoubleClick += (_, _) => B_Send_Click(null, EventArgs.Empty);
         DGV_Items.CellDoubleClick += (_, e) => { if (e.RowIndex >= 0) B_Send_Click(null, EventArgs.Empty); };
         split.Panel2.Controls.Add(DGV_Items);
         split.Panel2.Controls.Add(listBar);
         split.Panel2.Controls.Add(header);
         split.Panel2.Controls.Add(bottom);
+        // The grid of big tiles (10 in each row) that can be shown instead of the list.
+        Tiles_Items.Attach(DGV_Items, iconColumn: 0, nameColumn: 1, numberColumn: -1, countColumn: -1, tipColumns: [2, 3]);
 
         FillTexts();
     }
@@ -194,6 +247,11 @@ public sealed class FavoritesEditor : UserControl
         CB_Kind.Items.Clear();
         CB_Kind.Items.AddRange([Loc.T("All Pokémon"), Loc.T("Normal"), Loc.T("Event"), Loc.T("Bubbly")]);
         CB_Kind.SelectedIndex = kind;
+        // The Pokédex number is the order the list starts with.
+        var pokeSort = CB_PokeSort.SelectedIndex < 0 ? 2 : CB_PokeSort.SelectedIndex;
+        CB_PokeSort.Items.Clear();
+        CB_PokeSort.Items.AddRange([Loc.T("Game order"), Loc.T("Name (A to Z)"), Loc.T("Pokédex number")]);
+        CB_PokeSort.SelectedIndex = pokeSort;
         CB_Dest.Items.Clear();
         CB_Dest.Items.AddRange([Loc.T("Bag (main bar)"), Loc.T("Bag (secondary bar)"), Loc.T("Storage (box open in the Storage tab)")]);
         CB_Dest.SelectedIndex = dest;
@@ -219,6 +277,19 @@ public sealed class FavoritesEditor : UserControl
     private string PokemonName(PokemonFavorite pokemon) => PokemonFavorites.DisplayName(pokemon, GameInfo.Strings);
 
     private string ItemName(ushort id) => Names.TryGetValue(id, out var name) ? name : $"Item {id:D4}";
+
+    private static string FoldName(string text) => text.Replace('\u2019', '\'').Trim().ToLowerInvariant();
+
+    /// <summary>Gives the editor the (English) names of the residents that already live in the save; null when no save is open.</summary>
+    public void SetResidents(IEnumerable<string>? englishNames)
+    {
+        Residents = englishNames == null ? null : englishNames.Where(z => z.Length != 0).Select(FoldName).ToHashSet();
+        CHK_Mine.Enabled = Residents != null;
+        if (Residents == null && CHK_Mine.Checked)
+            CHK_Mine.Checked = false;
+        else if (CHK_Mine.Checked)
+            FillPokemon();
+    }
 
     /// <summary>Called when the tab is shown.</summary>
     public void RefreshValues()
@@ -267,9 +338,17 @@ public sealed class FavoritesEditor : UserControl
         try
         {
             DGV_Pokemon.Rows.Clear();
-            foreach (var pokemon in PokemonFavorites.All)
+            var ordered = CB_PokeSort.SelectedIndex switch
+            {
+                1 => PokemonFavorites.All.OrderBy(z => PokemonName(z), StringComparer.CurrentCultureIgnoreCase).ToList(),
+                2 => PokemonFavorites.All.OrderBy(z => z.DexNumber == 0 ? int.MaxValue : z.DexNumber).ThenBy(z => z.Kind).ThenBy(z => PokemonName(z), StringComparer.CurrentCultureIgnoreCase).ToList(),
+                _ => PokemonFavorites.All.ToList(),
+            };
+            foreach (var pokemon in ordered)
             {
                 if (kind >= 0 && pokemon.Kind != kind)
+                    continue;
+                if (CHK_Mine.Checked && Residents != null && !Residents.Contains(FoldName(pokemon.BaseName)))
                     continue;
                 var name = PokemonName(pokemon);
                 if (query.Length != 0 && !TextSearch.Matches(query, name, -1, pokemon.Name))
@@ -335,8 +414,9 @@ public sealed class FavoritesEditor : UserControl
     }
 
     /// <summary>
-    /// Puts the six buttons one after the other, going to the next line when the row is full. Each button is as wide as its text needs;
-    /// a text longer than the whole row wraps onto two lines inside its button. Nothing is ever cut.
+    /// Puts the buttons side by side on ONE line, all with the same height (and the same width when there is room). When the row is
+    /// too narrow for the whole texts, every button gets an equal share and its text goes to a second line; if one word is still too
+    /// wide, the letters get a little smaller. Nothing is ever cut.
     /// </summary>
     private void LayoutChips()
     {
@@ -351,23 +431,32 @@ public sealed class FavoritesEditor : UserControl
         var padW = (int)(26 * scale);
         var padH = (int)(14 * scale);
         var avail = Math.Max(Chips.Width, (int)(200 * scale));
-        int x = 0, y = 0, rowHeight = 0;
-        Chips.SuspendLayout();
-        foreach (var chip in chips)
+        var gaps = gap * (chips.Count - 1);
+        var natural = chips.Select(z => z.NaturalWidth(padW)).ToList();
+        int[] widths;
+        if (natural.Sum() + gaps <= avail)
         {
-            var (width, height) = chip.Measure(avail, padW, padH);
-            if (x > 0 && x + width > avail)
-            {
-                x = 0;
-                y += rowHeight + gap;
-                rowHeight = 0;
-            }
-            chip.SetBounds(x, y, width, height);
-            x += width + gap;
-            rowHeight = Math.Max(rowHeight, height);
+            // Everything fits on one line: the same width for all when that fits too, otherwise each as wide as its text.
+            var equal = natural.Max();
+            widths = (equal * chips.Count) + gaps <= avail ? [.. chips.Select(_ => equal)] : [.. natural];
+        }
+        else
+        {
+            var share = Math.Max(20, (avail - gaps) / chips.Count);
+            widths = [.. chips.Select(_ => share)];
+        }
+        var rowHeight = 0;
+        for (var i = 0; i < chips.Count; i++)
+            rowHeight = Math.Max(rowHeight, chips[i].FitInto(widths[i], padW) + padH);
+        Chips.SuspendLayout();
+        var x = 0;
+        for (var i = 0; i < chips.Count; i++)
+        {
+            chips[i].SetBounds(x, 0, widths[i], rowHeight);
+            x += widths[i] + gap;
         }
         Chips.ResumeLayout();
-        var total = y + rowHeight;
+        var total = rowHeight;
         if (Chips.Height != total)
             Chips.Height = total;
         Header.Height = Chips.Top + total + (int)(6 * scale);
@@ -429,6 +518,28 @@ public sealed class FavoritesEditor : UserControl
         L_Info.Text = Loc.F("{0} item(s) in the list, {1} selected.", DGV_Items.Rows.Count, count);
     }
 
+    /// <summary>
+    /// Copies the selected items (in the order of the list, with the amount typed below) to the clipboard of the bag and the storage,
+    /// so Ctrl+V pastes them there. Also used by the Edit menu.
+    /// </summary>
+    public void CopySelected()
+    {
+        var picked = DGV_Items.SelectedRows.Cast<DataGridViewRow>().OrderBy(z => z.Index).Where(z => z.Tag is ushort).Select(z => (ushort)z.Tag!).ToList();
+        if (picked.Count == 0)
+        {
+            L_Info.Text = Loc.T("Choose the items first (click them in the list; Ctrl or Shift selects more than one).");
+            return;
+        }
+        var amount = (byte)NUD_Amount.Value;
+        SlotClipboard.Set(picked.Select((id, i) => (i, (uint)id, amount)));
+        L_Info.Text = Loc.F("{0} item(s) copied. Paste them with Ctrl+V in the Items or Storage tab.", picked.Count);
+    }
+
+    /// <summary>The amount typed under the list: 99 when "New items start with 99" is on, else 1.</summary>
+    public void UseDefaultAmount(bool ninetyNine) => NUD_Amount.Value = ninetyNine ? 99 : 1;
+
+    public void SelectAllItems() => DGV_Items.SelectAll();
+
     private void B_Send_Click(object? sender, EventArgs e)
     {
         var picked = DGV_Items.SelectedRows.Cast<DataGridViewRow>().OrderBy(z => z.Index).Select(z => (ushort)z.Tag!).ToList();
@@ -441,7 +552,7 @@ public sealed class FavoritesEditor : UserControl
         var free = FreeSlots?.Invoke(dest) ?? -1;
         if (free < 0)
         {
-            MessageBox.Show(this, Loc.T("The storage boxes were not read yet. Open the Storage tab and press Scan map first."), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, Loc.T("The storage boxes of this save could not be read. See the message in the Storage tab."), "PokoHex", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         if (free == 0)
@@ -476,6 +587,9 @@ internal sealed class ChipButton : Control
 
     public bool Wrap { get; private set; }
 
+    /// <summary>1 for the normal letter size; smaller when a word would not fit the width of the button otherwise.</summary>
+    private float Shrink = 1f;
+
     public ChipButton()
     {
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Selectable | ControlStyles.StandardClick, true);
@@ -499,17 +613,43 @@ internal sealed class ChipButton : Control
     private TextFormatFlags Flags => TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
         | (Wrap ? TextFormatFlags.WordBreak : TextFormatFlags.SingleLine);
 
-    /// <summary>The size this button needs when the row is <paramref name="available"/> pixels wide.</summary>
-    public (int Width, int Height) Measure(int available, int padW, int padH)
+    private const TextFormatFlags Plain = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
+
+    private Font DrawFont() => Shrink >= 0.999f ? (Font)Font.Clone() : new Font(Font.FontFamily, Font.Size * Shrink, Font.Style);
+
+    /// <summary>The width this button needs to show its whole text on one line.</summary>
+    public int NaturalWidth(int padW)
     {
-        var plain = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
-        var one = TextRenderer.MeasureText(Text, Font, new Size(int.MaxValue, int.MaxValue), plain | TextFormatFlags.SingleLine);
+        Shrink = 1f;
         Wrap = false;
-        if (one.Width + padW <= available)
-            return (one.Width + padW, one.Height + padH);
-        Wrap = true;
-        var wrapped = TextRenderer.MeasureText(Text, Font, new Size(Math.Max(20, available - padW), int.MaxValue), plain | TextFormatFlags.WordBreak);
-        return (Math.Min(available, wrapped.Width + padW), wrapped.Height + padH);
+        return TextRenderer.MeasureText(Text, Font, new Size(int.MaxValue, int.MaxValue), Plain | TextFormatFlags.SingleLine).Width + padW;
+    }
+
+    /// <summary>
+    /// Chooses how the text is drawn in a button of this width (one line, two lines, or smaller letters) so that none of it is cut,
+    /// and returns the height of the text.
+    /// </summary>
+    public int FitInto(int width, int padW)
+    {
+        var inner = Math.Max(20, width - padW);
+        Shrink = 1f;
+        while (true)
+        {
+            using var font = DrawFont();
+            var one = TextRenderer.MeasureText(Text, font, new Size(int.MaxValue, int.MaxValue), Plain | TextFormatFlags.SingleLine);
+            if (one.Width <= inner)
+            {
+                Wrap = false;
+                return one.Height;
+            }
+            var longest = Text.Split(' ', '-', '/').Max(word => TextRenderer.MeasureText(word, font, new Size(int.MaxValue, int.MaxValue), Plain | TextFormatFlags.SingleLine).Width);
+            if (longest <= inner || Shrink <= 0.55f)
+            {
+                Wrap = true;
+                return TextRenderer.MeasureText(Text, font, new Size(inner, int.MaxValue), Plain | TextFormatFlags.WordBreak).Height;
+            }
+            Shrink -= 0.05f;
+        }
     }
 
     protected override void OnPaint(PaintEventArgs e)
@@ -544,7 +684,8 @@ internal sealed class ChipButton : Control
             g.FillPath(brush, path);
             g.DrawPath(pen, path);
         }
-        TextRenderer.DrawText(g, Text, Font, new Rectangle(2, 1, Width - 4, Height - 2), text, Flags);
+        using (var font = DrawFont())
+            TextRenderer.DrawText(g, Text, font, new Rectangle(2, 1, Width - 4, Height - 2), text, Flags);
         if (Focused && ShowFocusCues)
             ControlPaint.DrawFocusRectangle(g, new Rectangle(3, 3, Width - 6, Height - 6));
     }

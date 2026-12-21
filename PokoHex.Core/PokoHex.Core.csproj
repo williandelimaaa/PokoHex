@@ -205,6 +205,12 @@
     <EmbeddedResource Include="Resources\text\zhs\text_area_zhs.txt" />
     <EmbeddedResource Include="Resources\text\zht\text_area_zht.txt" />
 
+    <None Remove="Resources\byte\catalogue_records.bin" />
+    <EmbeddedResource Include="Resources\byte\catalogue_records.bin" />
+    <None Remove="Resources\byte\catalogue_artifacts.bin" />
+    <EmbeddedResource Include="Resources\byte\catalogue_artifacts.bin" />
+    <None Remove="Resources\data\*.json" />
+    <EmbeddedResource Include="Resources\data\*.json" />
     <None Remove="Resources\data\*.txt" />
     <EmbeddedResource Include="Resources\data\*.txt" />
     <None Remove="Resources\text\pt\*.txt" />

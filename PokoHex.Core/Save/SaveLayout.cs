@@ -30,6 +30,16 @@ public sealed class SaveLayout
     public int RecipeOffset => Version == Version381.Version ? 0x3FCB4C : 0;
     public int CookingOffset => Version == Version381.Version ? 0x3FEE74 : 0;
     public int ObtainedItemsOffset => Version == Version381.Version ? 0x402ED9 : 0;
+    /// <summary>Play time in seconds, saved as a double (read only).</summary>
+    public int PlaytimeOffset => Version == Version381.Version ? 0x223269 : 0;
+    /// <summary>Human Records: one byte per record number (bit 0 = found).</summary>
+    public int RecordsOffset => Version == Version381.Version ? 0x4670BC : 0;
+    /// <summary>Ancient Artifacts: one byte per row of the game's artifact table (bit 0 = found).</summary>
+    public int ArtifactsOffset => Version == Version381.Version ? 0x4671E8 : 0;
+    /// <summary>Quests 0-800 and 1000: two bytes per quest. Quests 801-1000 have a separate block.</summary>
+    public int QuestsOffset => Version == Version381.Version ? 0x221F5C : 0;
+    public int QuestsBubblyOffset => Version == Version381.Version ? 0x22275C : 0;
+    public const int QuestCount = 1001;
     private SaveLayout(uint version, int dataSize, int playerNameOffset, int inventoryOffset, int villagerCount = 0, int villagerHomeOffset = 0, int playerAbilitiesOffset = 0, int functionFlagsOffset = 0, int lifeCoinsOffset = 0, int photoHistoryOffset = 0)
     {
         Version = version;
@@ -48,6 +58,18 @@ public sealed class SaveLayout
     {
         0x02000046 => Version70,
         0x0200017D => Version381,
-        _ => throw new InvalidDataException("This save version is not supported."),
+        _ => throw new UnsupportedSaveVersionException(version),
     };
+}
+
+/// <summary>The file is a Pokopia save, but its version number is not one PokoHex knows (a newer game version, for example).</summary>
+public sealed class UnsupportedSaveVersionException : IOException
+{
+    /// <summary>The version number written in the save header.</summary>
+    public uint Version { get; }
+
+    /// <summary>True when the number is higher than the newest one PokoHex supports (so it is probably from a newer game update).</summary>
+    public bool IsNewer => Version > SaveLayout.Version381.Version;
+
+    public UnsupportedSaveVersionException(uint version) : base("This save version is not supported.") => Version = version;
 }

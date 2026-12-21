@@ -35,6 +35,35 @@ public static class PanelKit
         return y;
     }
 
+    /// <summary>
+    /// Like the other Stack, and also puts every row on the same left edge (<paramref name="left"/>, in 100% screen scaling units),
+    /// so all the controls of the panel line up. The controls of one row follow each other with a small space between them.
+    /// </summary>
+    public static int Stack(Control host, int top, int left, params PanelRow[] rows)
+    {
+        var scale = host.DeviceDpi / 96f;
+        var edge = (int)(left * scale);
+        var space = (int)(8 * scale);
+        var y = top;
+        foreach (var row in rows)
+        {
+            var shown = row.Controls.Where(z => z.Visible).ToList();
+            if (shown.Count == 0)
+                continue;
+            y += (int)(row.Gap * scale);
+            var height = shown.Max(z => z.Height);
+            var next = edge;
+            foreach (var control in shown)
+            {
+                control.Left = next;
+                control.Top = y + (height - control.Height) / 2;
+                next = control.Right + space;
+            }
+            y += height;
+        }
+        return y;
+    }
+
     /// <summary>A row of buttons that share the width of the panel, in the given proportions.</summary>
     public static TableLayoutPanel Buttons(int width, int height, params (Button Button, float Weight)[] columns)
     {

@@ -7,10 +7,16 @@ namespace PokoHex;
 partial class ItemPaintEditor
 {
     private IContainer components = null!;
-    private ComboBox CB_Color1 = null!;
-    private ComboBox CB_Color2 = null!;
-    private ComboBox CB_Color3 = null!;
+    private PaletteCombo CB_Color1 = null!;
+    private PaletteCombo CB_Color2 = null!;
+    private PaletteCombo CB_Color3 = null!;
     private ComboBox CB_Pattern = null!;
+    private PaletteCombo CB_ColorAll = null!;
+    private Label L_Color1 = null!;
+    private Label L_Color2 = null!;
+    private Label L_Color3 = null!;
+    private Label L_Pattern = null!;
+    private Label L_ColorAll = null!;
     private Button B_Gallery = null!;
     private ComboBox CB_PaintArea = null!;
     private Panel P_Gallery = null!;
@@ -32,10 +38,16 @@ partial class ItemPaintEditor
         components = new Container();
         GB_Paint = new GroupBox();
         TLP_Paint = new TableLayoutPanel();
-        CB_Color1 = new ComboBox();
-        CB_Color2 = new ComboBox();
-        CB_Color3 = new ComboBox();
+        CB_Color1 = new PaletteCombo();
+        CB_Color2 = new PaletteCombo();
+        CB_Color3 = new PaletteCombo();
         CB_Pattern = new ComboBox();
+        CB_ColorAll = new PaletteCombo { AllColors = true };
+        L_Color1 = new Label();
+        L_Color2 = new Label();
+        L_Color3 = new Label();
+        L_Pattern = new Label();
+        L_ColorAll = new Label();
         B_Gallery = new Button();
         CB_PaintArea = new ComboBox();
         P_Gallery = new Panel();
@@ -45,30 +57,57 @@ partial class ItemPaintEditor
         SuspendLayout();
         GB_Paint.Text = "Paint";
         GB_Paint.Dock = DockStyle.Top;
-        GB_Paint.Height = 240;
+        GB_Paint.Height = 292;
         GB_Paint.Padding = new Padding(8);
         TLP_Paint.Dock = DockStyle.Fill;
-        TLP_Paint.ColumnCount = 2;
-        TLP_Paint.RowCount = 4;
-        TLP_Paint.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));
-        TLP_Paint.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        var boxes = new[] { CB_Color1, CB_Color2, CB_Color3, CB_Pattern };
-        var names = new[] { "Color 1", "Color 2", "Color 3", "Pattern" };
-        for (int i = 0; i < boxes.Length; i++)
+        TLP_Paint.ColumnCount = 4;
+        TLP_Paint.RowCount = 3;
+        for (int i = 0; i < 4; i++)
+            TLP_Paint.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
+        // The real heights (they depend on the screen scaling) are set in ApplyHeights.
+        TLP_Paint.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        TLP_Paint.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        TLP_Paint.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+        // Color 1, 2, 3 and the box that puts one color on all the parts, side by side: only the pictures of the colors are shown,
+        // and the name of a color appears in a little window when the mouse rests on it.
+        var swatches = new[] { CB_Color1, CB_Color2, CB_Color3, CB_ColorAll };
+        var captions = new[] { L_Color1, L_Color2, L_Color3, L_ColorAll };
+        var captionTexts = new[] { "Color 1", "Color 2", "Color 3", "All" };
+        var swatchNames = new[] { "CB_Color1", "CB_Color2", "CB_Color3", "CB_ColorAll" };
+        for (int i = 0; i < swatches.Length; i++)
         {
-            TLP_Paint.RowStyles.Add(new RowStyle(SizeType.Percent, 25));
-            var box = boxes[i];
-            box.Name = i == 3 ? "CB_Pattern" : $"CB_Color{i + 1}";
+            var caption = captions[i];
+            caption.Text = captionTexts[i];
+            caption.AutoSize = false;
+            caption.Dock = DockStyle.Fill;
+            caption.Margin = new Padding(0);
+            caption.TextAlign = ContentAlignment.BottomCenter;
+            var box = swatches[i];
+            box.Name = swatchNames[i];
             box.Dock = DockStyle.Fill;
-            box.DropDownStyle = ComboBoxStyle.DropDownList;
-            box.DrawMode = DrawMode.OwnerDrawFixed;
-            box.ItemHeight = 30;
-            box.IntegralHeight = false;
-            box.DropDownHeight = 320;
-            box.DrawItem += CB_Paint_DrawItem;
-            TLP_Paint.Controls.Add(new Label { Text = names[i], Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, i);
-            TLP_Paint.Controls.Add(box, 1, i);
+            box.Margin = new Padding(3, 2, 3, 2);
+            box.ItemHeight = 36;
+            TLP_Paint.Controls.Add(caption, i, 0);
+            TLP_Paint.Controls.Add(box, i, 1);
         }
+        L_Pattern.Text = "Pattern";
+        L_Pattern.AutoSize = false;
+        L_Pattern.Dock = DockStyle.Fill;
+        L_Pattern.Margin = new Padding(0);
+        L_Pattern.TextAlign = ContentAlignment.MiddleLeft;
+        CB_Pattern.Name = "CB_Pattern";
+        CB_Pattern.Dock = DockStyle.Fill;
+        CB_Pattern.Margin = new Padding(3, 4, 3, 4);
+        CB_Pattern.DropDownStyle = ComboBoxStyle.DropDownList;
+        CB_Pattern.DrawMode = DrawMode.OwnerDrawFixed;
+        CB_Pattern.ItemHeight = 28;
+        CB_Pattern.IntegralHeight = false;
+        CB_Pattern.DropDownHeight = 320;
+        CB_Pattern.DrawItem += CB_Paint_DrawItem;
+        TLP_Paint.Controls.Add(L_Pattern, 0, 2);
+        TLP_Paint.Controls.Add(CB_Pattern, 1, 2);
+        TLP_Paint.SetColumnSpan(CB_Pattern, 3);
+        CB_ColorAll.SelectedIndexChanged += CB_ColorAll_SelectedIndexChanged;
         CB_Pattern.SelectedIndexChanged += CB_Pattern_SelectedIndexChanged;
         CB_Color1.SelectedIndexChanged += CB_Color_SelectedIndexChanged;
         CB_Color2.SelectedIndexChanged += CB_Color_SelectedIndexChanged;

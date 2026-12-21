@@ -148,6 +148,31 @@ public sealed class PlayerAbilities
         return ReactionWheel.Span[slot * 2];
     }
 
+    /// <summary>Swaps two places of the skill wheel (used when a move is dragged onto another place).</summary>
+    public void SwapSkillSlots(int first, int second)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(first);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(first, SkillWheelCount);
+        ArgumentOutOfRangeException.ThrowIfNegative(second);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(second, SkillWheelCount);
+        var wheel = SkillWheel.Span;
+        (wheel[first], wheel[second]) = (wheel[second], wheel[first]);
+    }
+
+    /// <summary>Learns every reaction (emote) of the game. Returns how many were new.</summary>
+    public int LearnAllReactions()
+    {
+        var count = 0;
+        for (int i = 1; i < Reactions.Length; i++)
+        {
+            if (!Reaction.IsPublic(i) || Reactions[i].Learned)
+                continue;
+            LearnReaction(i);
+            count++;
+        }
+        return count;
+    }
+
     public void SetSkillSlot(int slot, byte index)
     {
         var previous = GetSkillSlot(slot);

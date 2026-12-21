@@ -29,12 +29,16 @@ public sealed class DragGrid : DataGridView
     private DataGridViewRow? PressedRow;
     private Point PressPoint;
     private List<DataGridViewRow>? Dragging;
+    private DragGhost? Ghost;
     private int DropRowIndex = -1;
 
     public DragGrid()
     {
         AllowDrop = true;
     }
+
+    /// <summary>The grid of tiles that stands in front of this list reports its drops here, so the window handles them the same way.</summary>
+    public void DropRows(IReadOnlyList<DataGridViewRow> sources, DataGridViewRow target, bool copy) => RowsDropped?.Invoke(sources, target, copy);
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
@@ -80,6 +84,7 @@ public sealed class DragGrid : DataGridView
         if (rows.Count == 0)
             return;
         Dragging = rows;
+        Ghost = DragGhost.Create(rows, 48);
         try
         {
             DoDragDrop(new DataObject(Format, rows.Count), DragDropEffects.Move | DragDropEffects.Copy);
@@ -87,8 +92,18 @@ public sealed class DragGrid : DataGridView
         finally
         {
             Dragging = null;
+            Ghost?.Dispose();
+            Ghost = null;
             SetDropRow(-1);
         }
+    }
+
+    protected override void OnGiveFeedback(GiveFeedbackEventArgs e)
+    {
+        if (Ghost != null)
+            Ghost.Feedback(e);
+        else
+            base.OnGiveFeedback(e);
     }
 
     protected override void OnMouseUp(MouseEventArgs e)

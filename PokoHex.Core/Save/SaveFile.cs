@@ -22,6 +22,9 @@ public sealed class SaveFile
     public PhotoHistory? Photos { get; }
     public PhotoStyleHistory? PhotoStyles { get; }
     public Catalogue? Catalogue { get; }
+    public Wardrobe? Wardrobe { get; }
+    public ExtraCollections? Collections { get; }
+    public QuestLog? Quests { get; }
     public bool IsEdited => !Data.AsSpan().SequenceEqual(OriginalData);
 
     private SaveFile(byte[] original, byte[] data, SaveLayout layout)
@@ -48,9 +51,19 @@ public sealed class SaveFile
                 Data.AsMemory(layout.HabitatOffset, Catalogue.HabitatCount * Catalogue.HabitatSize),
                 Data.AsMemory(layout.RecipeOffset, Catalogue.RecipeCount * Catalogue.RecipeSize),
                 Data.AsMemory(layout.CookingOffset, Catalogue.CookingCount));
+        if (layout.ObtainedItemsOffset != 0)
+        {
+            var obtained = Data.AsMemory(layout.ObtainedItemsOffset, SaveLayout.ObtainedItemsCount);
+            Wardrobe = new Wardrobe(obtained);
+            Collections = new ExtraCollections(obtained, Data.AsMemory(layout.RecordsOffset, ExtraCollections.RecordCount),
+                Data.AsMemory(layout.ArtifactsOffset, ExtraCollections.ArtifactRows));
+        }
         if (layout.PlayerAbilitiesOffset != 0)
             Abilities = new PlayerAbilities(Data.AsMemory(layout.PlayerAbilitiesOffset, PlayerAbilities.SIZE),
                 Data.AsMemory(layout.FunctionFlagsOffset, FunctionFlags.SIZE));
+        if (layout.QuestsOffset != 0)
+            Quests = new QuestLog(Data.AsMemory(layout.QuestsOffset, layout.QuestsBubblyOffset - layout.QuestsOffset + (2 * 201)),
+                layout.QuestsOffset, layout.QuestsBubblyOffset, Flags, Abilities, Data.AsMemory(layout.RecipeOffset, Catalogue.RecipeCount * Catalogue.RecipeSize));
     }
 
     /// <summary>Marks an item as obtained in the Collection, like the game does for the first copy of an item.</summary>
@@ -60,6 +73,18 @@ public sealed class SaveFile
             return;
         if (Data[Layout.ObtainedItemsOffset + itemId] == 0)
             Data[Layout.ObtainedItemsOffset + itemId] = 0x43;
+    }
+
+    /// <summary>Play time in seconds, or null when this save version does not have it. Read only.</summary>
+    public double? PlaySeconds
+    {
+        get
+        {
+            if (Layout.PlaytimeOffset == 0)
+                return null;
+            var value = BitConverter.ToDouble(Data, Layout.PlaytimeOffset);
+            return value is >= 0 and < 3.6e7 ? value : null;
+        }
     }
 
     public bool LifeCoinsEditable => Layout.LifeCoinsOffset != 0;

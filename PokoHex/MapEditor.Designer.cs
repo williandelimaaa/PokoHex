@@ -29,6 +29,7 @@ partial class MapEditor
         var height = new Label();
         var search = new Label();
         var split = new SplitContainer();
+        SplitGuard.Attach(split);
         var details = new Panel();
         var x = new Label();
         var y = new Label();
@@ -42,7 +43,7 @@ partial class MapEditor
         TB_Search = new TextBox();
         LB_Parts = new ListBox();
         PB_Map = new PictureBox();
-        PB_Item = new PictureBox();
+        PB_Item = new LimitedPictureBox();
         GB_Details = new GroupBox();
         L_Item = new Label();
         L_Details = new Label();
@@ -65,7 +66,7 @@ partial class MapEditor
         var interior = new Label();
         SuspendLayout();
         filters.Dock = DockStyle.Top;
-        filters.Height = 126;
+        filters.Size = new Size(900, 126);
         area.Text = "Area:";
         area.Location = new Point(4, 10);
         area.Size = new Size(46, 20);

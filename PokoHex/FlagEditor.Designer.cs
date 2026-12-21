@@ -19,6 +19,7 @@ partial class FlagEditor
     {
         components = new Container();
         var split = new SplitContainer();
+        SplitGuard.Attach(split);
         var filters = new Panel();
         var search = new Label();
         var warning = new Label();
@@ -31,6 +32,7 @@ partial class FlagEditor
         L_Count = new Label();
         GB_Flag = new GroupBox();
         L_Name = new Label();
+        L_Detail = new Label();
         CHK_Enabled = new CheckBox();
         B_Set = new Button();
         SuspendLayout();
@@ -89,6 +91,7 @@ partial class FlagEditor
         DGV_Flags.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "ID", ReadOnly = true, Width = 55, AutoSizeMode = DataGridViewAutoSizeColumnMode.None, SortMode = DataGridViewColumnSortMode.NotSortable });
         DGV_Flags.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Name", ReadOnly = true, SortMode = DataGridViewColumnSortMode.NotSortable });
         DGV_Flags.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "Enabled", Width = 70, AutoSizeMode = DataGridViewAutoSizeColumnMode.None, SortMode = DataGridViewColumnSortMode.NotSortable });
+        DGV_Flags.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Group", ReadOnly = true, FillWeight = 40, SortMode = DataGridViewColumnSortMode.NotSortable });
         DGV_Flags.CurrentCellChanged += DGV_Flags_CurrentCellChanged;
         DGV_Flags.CurrentCellDirtyStateChanged += DGV_Flags_CurrentCellDirtyStateChanged;
         DGV_Flags.CellValueChanged += DGV_Flags_CellValueChanged;
@@ -116,7 +119,12 @@ partial class FlagEditor
         B_Set.Location = new Point(16, 150);
         B_Set.Size = new Size(100, 30);
         B_Set.Click += B_Set_Click;
-        GB_Flag.Controls.AddRange([L_Name, CHK_Enabled, B_Set]);
+        L_Detail.Name = "L_Detail";
+        L_Detail.Location = new Point(16, 196);
+        L_Detail.Size = new Size(264, 170);
+        L_Detail.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        L_Detail.ForeColor = SystemColors.GrayText;
+        GB_Flag.Controls.AddRange([L_Name, CHK_Enabled, B_Set, L_Detail]);
         split.Panel2.Controls.Add(GB_Flag);
         warning.Dock = DockStyle.Top;
         warning.Height = 40;
@@ -139,6 +147,7 @@ partial class FlagEditor
     private Label L_Count = null!;
     private GroupBox GB_Flag = null!;
     private Label L_Name = null!;
+    private Label L_Detail = null!;
     private CheckBox CHK_Enabled = null!;
     private Button B_Set = null!;
 }

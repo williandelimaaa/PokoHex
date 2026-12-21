@@ -19,6 +19,7 @@ partial class CatalogueEditor
     {
         components = new Container();
         var split = new SplitContainer();
+        SplitGuard.Attach(split);
         var filters = new Panel();
         var view = new Label();
         var search = new Label();
@@ -32,12 +33,14 @@ partial class CatalogueEditor
         DGV_Entries = new DataGridView();
         L_Count = new Label();
         GB_Entry = new GroupBox();
-        PB_Entry = new PictureBox();
+        PB_Entry = new LimitedPictureBox();
         L_Name = new Label();
         L_State = new Label();
         B_Unlock = new Button();
         B_Partial = new Button();
         B_All = new Button();
+        B_PartialAll = new Button();
+        B_Shown = new Button();
         B_Undo = new Button();
         B_Redo = new Button();
         SuspendLayout();
@@ -49,7 +52,7 @@ partial class CatalogueEditor
         split.FixedPanel = FixedPanel.Panel2;
         split.Panel2.AutoScroll = true;
         filters.Dock = DockStyle.Top;
-        filters.Size = new Size(600, 98);
+        filters.Size = new Size(600, 134);
         view.Text = "View:";
         view.AutoSize = true;
         view.Location = new Point(0, 8);
@@ -85,7 +88,8 @@ partial class CatalogueEditor
         TB_Search.Size = new Size(530, 23);
         TB_Search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         TB_Search.TextChanged += TB_Search_TextChanged;
-        filters.Controls.AddRange([view, CB_View, stateLabel, CB_State, search, TB_Search, PB_Progress, L_Progress]);
+        var viewSwitch = new ViewSwitch { Location = new Point(60, 98), ShowCaption = false };
+        filters.Controls.AddRange([view, CB_View, stateLabel, CB_State, search, TB_Search, PB_Progress, L_Progress, viewSwitch]);
         DGV_Entries.Name = "DGV_Entries";
         DGV_Entries.Dock = DockStyle.Fill;
         DGV_Entries.ReadOnly = true;
@@ -108,42 +112,57 @@ partial class CatalogueEditor
         L_Count.Height = 28;
         L_Count.TextAlign = ContentAlignment.MiddleLeft;
         split.Panel1.Controls.Add(DGV_Entries);
+        // The entries are a list or a grid of pictures with names; the grid is the one shown first.
+        Tiles_Entries = new ItemTiles { Name = "Tiles_Entries", Columns = 8, WantedTile = 96, ShowNames = true };
+        Tiles_Entries.Attach(DGV_Entries, iconColumn: 0, nameColumn: 2, numberColumn: -1, countColumn: -1, tipColumns: [3], split);
+        Tiles_Entries.StateOf = EntryState;
         split.Panel1.Controls.Add(filters);
         split.Panel1.Controls.Add(L_Count);
         // The side panel is laid out in a table, so nothing can overlap and every button has the same height.
         GB_Entry.Name = "GB_Entry";
         GB_Entry.Dock = DockStyle.Top;
-        GB_Entry.Size = new Size(316, 420);
+        GB_Entry.AutoSize = true;
+        GB_Entry.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         GB_Entry.Padding = new Padding(10, 8, 10, 10);
+        // Every row takes the height its content needs, and every button has the same height (taken from the font, so it follows
+        // the screen scaling and the text is never squeezed), with the same space between them.
         Detail = new TableLayoutPanel();
-        Detail.Dock = DockStyle.Fill;
+        Detail.Dock = DockStyle.Top;
+        Detail.AutoSize = true;
+        Detail.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         Detail.ColumnCount = 2;
-        Detail.RowCount = 6;
+        Detail.RowCount = 8;
         Detail.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
         Detail.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-        Detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 164F));
-        Detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-        Detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-        Detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-        Detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-        Detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+        for (var row = 0; row < 8; row++)
+            Detail.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         PB_Entry.Name = "PB_Entry";
         PB_Entry.Dock = DockStyle.Fill;
+        PB_Entry.MinimumSize = new Size(0, Font.Height * 8);
+        PB_Entry.Margin = new Padding(3, 3, 3, 8);
         PB_Entry.SizeMode = PictureBoxSizeMode.Zoom;
         L_Name.Name = "L_Name";
         L_Name.Dock = DockStyle.Fill;
         L_Name.AutoSize = false;
+        L_Name.MinimumSize = new Size(0, Font.Height * 3);
         L_Name.TextAlign = ContentAlignment.MiddleCenter;
         L_Name.Font = new Font(Font, FontStyle.Bold);
         L_State.Name = "L_State";
         L_State.Dock = DockStyle.Fill;
         L_State.AutoSize = false;
+        L_State.MinimumSize = new Size(0, Font.Height + 12);
         L_State.TextAlign = ContentAlignment.MiddleCenter;
-        foreach (var button in new[] { B_Unlock, B_Partial, B_All, B_Undo, B_Redo })
+        foreach (var button in new[] { B_Unlock, B_Partial, B_All, B_PartialAll, B_Shown, B_Undo, B_Redo })
         {
             button.Dock = DockStyle.Fill;
-            button.Margin = new Padding(3, 4, 3, 4);
+            button.AutoSize = false;
+            button.MinimumSize = new Size(0, Font.Height + 16);
+            button.Margin = new Padding(3, 3, 3, 3);
         }
+        // The buttons come in groups, with more room between the groups than inside them: what this entry does, what the whole
+        // catalogue does, what the list shown does, and undo / redo.
+        foreach (var first in new[] { B_All, B_Shown, B_Undo, B_Redo })
+            first.Margin = new Padding(3, 14, 3, 3);
         B_Unlock.Name = "B_Unlock";
         B_Unlock.Click += B_Unlock_Click;
         B_Partial.Name = "B_Partial";
@@ -151,6 +170,13 @@ partial class CatalogueEditor
         B_All.Name = "B_All";
         B_All.Click += B_All_Click;
         Tips.SetToolTip(B_All, "Applies to the whole selected catalogue.");
+        B_PartialAll.Name = "B_PartialAll";
+        B_PartialAll.Click += B_PartialAll_Click;
+        Tips.SetToolTip(B_PartialAll, "Applies to the whole selected catalogue.");
+        B_Shown.Name = "B_Shown";
+        B_Shown.Text = "Apply to the ones shown";
+        B_Shown.Click += B_Shown_Click;
+        Tips.SetToolTip(B_Shown, "Does the first button for every entry that is in the list now (after the search and the state filter).");
         B_Undo.Name = "B_Undo";
         B_Undo.Text = "Undo";
         B_Undo.Click += B_Undo_Click;
@@ -167,8 +193,12 @@ partial class CatalogueEditor
         Detail.Controls.Add(B_Partial, 1, 3);
         Detail.Controls.Add(B_All, 0, 4);
         Detail.SetColumnSpan(B_All, 2);
-        Detail.Controls.Add(B_Undo, 0, 5);
-        Detail.Controls.Add(B_Redo, 1, 5);
+        Detail.Controls.Add(B_PartialAll, 0, 5);
+        Detail.SetColumnSpan(B_PartialAll, 2);
+        Detail.Controls.Add(B_Shown, 0, 6);
+        Detail.SetColumnSpan(B_Shown, 2);
+        Detail.Controls.Add(B_Undo, 0, 7);
+        Detail.Controls.Add(B_Redo, 1, 7);
         GB_Entry.Controls.Add(Detail);
         split.Panel2.Controls.Add(GB_Entry);
         Controls.Add(split);
@@ -185,6 +215,7 @@ partial class CatalogueEditor
     private ProgressBar PB_Progress = null!;
     private Label L_Progress = null!;
     private DataGridView DGV_Entries = null!;
+    private ItemTiles Tiles_Entries = null!;
     private Label L_Count = null!;
     private GroupBox GB_Entry = null!;
     private TableLayoutPanel Detail = null!;
@@ -194,6 +225,8 @@ partial class CatalogueEditor
     private Button B_Unlock = null!;
     private Button B_Partial = null!;
     private Button B_All = null!;
+    private Button B_PartialAll = null!;
+    private Button B_Shown = null!;
     private Button B_Undo = null!;
     private Button B_Redo = null!;
 }

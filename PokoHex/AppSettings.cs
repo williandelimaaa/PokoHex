@@ -25,6 +25,18 @@ public static class AppSettings
     public static bool WindowMaximized { get; set; }
     public static string LastTab { get; set; } = string.Empty;
 
+    /// <summary>True when the program opens the save folder it worked on last when it starts (the File menu turns it on or off).</summary>
+    public static bool OpenLastSave { get; set; } = true;
+    /// <summary>When on, an item that is chosen for an empty slot starts with 99 instead of 1.</summary>
+    public static bool NewItems99 { get; set; }
+
+    /// <summary>True when the item lists (Items, Storage, Favorites) are shown as a grid of tiles instead of a list.</summary>
+    /// <summary>Items are shown as a grid unless the person chose the list. (Saved as "itemList", so the grid is also the start for those who tried the first version.)</summary>
+    public static bool ItemGrid { get; set; } = true;
+
+    /// <summary>The save folder that was opened last.</summary>
+    public static string LastSavePath { get; set; } = string.Empty;
+
     /// <summary>True when the dark look is chosen. It is used the next time the program starts.</summary>
     public static bool DarkTheme { get; set; }
 
@@ -80,6 +92,14 @@ public static class AppSettings
                     WindowMaximized = value == "1";
                 else if (key == "lastTab")
                     LastTab = value;
+                else if (key == "openLastSave")
+                    OpenLastSave = value != "0";
+                else if (key == "newItems99")
+                    NewItems99 = value == "1";
+                else if (key == "itemList")
+                    ItemGrid = value != "1";
+                else if (key == "lastSave")
+                    LastSavePath = value;
                 else if (key == "theme")
                     DarkTheme = value == "dark";
                 else if (key == "splash")
@@ -98,7 +118,8 @@ public static class AppSettings
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
             var languages = ItemSearch.EnabledLanguages == null ? "all" : string.Join(",", ItemSearch.EnabledLanguages.OrderBy(z => z, StringComparer.Ordinal));
             File.WriteAllLines(FilePath, [$"itemLanguage={ItemLanguage}", $"searchLanguages={languages}", $"groupMode={GroupMode}",
-                $"windowX={WindowX}", $"windowY={WindowY}", $"windowWidth={WindowWidth}", $"windowHeight={WindowHeight}", $"windowMaximized={(WindowMaximized ? 1 : 0)}", $"lastTab={LastTab}", $"theme={(DarkTheme ? "dark" : "light")}", $"splash={(ShowSplash ? "on" : "off")}"]);
+                $"windowX={WindowX}", $"windowY={WindowY}", $"windowWidth={WindowWidth}", $"windowHeight={WindowHeight}", $"windowMaximized={(WindowMaximized ? 1 : 0)}", $"lastTab={LastTab}", $"theme={(DarkTheme ? "dark" : "light")}", $"splash={(ShowSplash ? "on" : "off")}",
+                $"openLastSave={(OpenLastSave ? 1 : 0)}", $"newItems99={(NewItems99 ? 1 : 0)}", $"itemList={(ItemGrid ? 0 : 1)}", $"lastSave={LastSavePath}"]);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }

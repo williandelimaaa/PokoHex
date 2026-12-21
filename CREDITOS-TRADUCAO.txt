@@ -33,6 +33,25 @@ Descrições dos itens e "Favorito dos Pokémon"
 - Alguns itens do jogo que o PokopiaDex lista (festas, adesivos etc.) ainda
   não estão na tabela de nomes do PokoHex, por isso não aparecem no programa.
 
+Dados do Pokopia-Editor (cycalo) e nomes de missões
+===================================================
+- Flags de função (nomes, grupos e o quanto se tem certeza de cada uma),
+  missões (lista, tipos, o que cada uma liga no save), Registros Humanos e
+  Artefatos Antigos (tabelas) e a lista de roupas/cabelos vêm do projeto
+  Pokopia-Editor, de cycalo (https://github.com/cycalo/Pokopia-Editor,
+  GPL-3.0, a mesma licença do PokoHex).
+- Os nomes das missões vêm de MrGrangerplays, e a pesquisa inicial sobre o
+  formato do save, de cippy-9, ambos citados pelo projeto de cycalo.
+- As imagens de roupas e cabelos do guarda-roupa são os ícones do próprio jogo,
+  extraídos pela ferramenta do Pokopia-Editor (cycalo, GPL-3.0).
+- As missões ainda são EXPERIMENTAIS: o projeto de cycalo avisa que não foram
+  editadas no jogo. O PokoHex mostra esse aviso na própria tela.
+
+Imagens dos habitats
+====================
+- As imagens dos habitats do Catálogo (reduzidas) foram obtidas do site
+  PokopiaDex (https://pokopiadex.com/habitats). São imagens do próprio jogo.
+
 Créditos do programa
 ====================
 Esta é uma versão modificada (fork) do PokoHex, de berichan

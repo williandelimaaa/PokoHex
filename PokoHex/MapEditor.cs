@@ -392,7 +392,7 @@ public partial class MapEditor : UserControl
         var image = ItemSprite.GetItemSprite(entry.Part.Info.ItemId);
         var size = e.Bounds.Height - 4;
         if (image != null)
-            e.Graphics.DrawImage(image, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size));
+            e.Graphics.DrawImage(image, ImageLimit.Fit(image.Size, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size)));
         var bounds = new Rectangle(e.Bounds.Left + size + 6, e.Bounds.Top, e.Bounds.Width - size - 6, e.Bounds.Height);
         TextRenderer.DrawText(e.Graphics, entry.Text, e.Font ?? LB_Parts.Font, bounds, e.ForeColor,
             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
@@ -407,7 +407,7 @@ public partial class MapEditor : UserControl
         var image = ItemSprite.GetItemSprite(MapPartInfo.Get(item.Value).ItemId);
         var size = e.Bounds.Height - 4;
         if (image != null)
-            e.Graphics.DrawImage(image, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size));
+            e.Graphics.DrawImage(image, ImageLimit.Fit(image.Size, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size)));
         var bounds = new Rectangle(e.Bounds.Left + size + 6, e.Bounds.Top, e.Bounds.Width - size - 6, e.Bounds.Height);
         TextRenderer.DrawText(e.Graphics, item.Display, e.Font ?? CB_Item.Font, bounds, e.ForeColor,
             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
@@ -463,7 +463,7 @@ public partial class MapEditor : UserControl
             if (image != null)
             {
                 var size = Math.Min(36, Math.Min(rect.Width, rect.Height));
-                g.DrawImage(image, new Rectangle(rect.X + (rect.Width - size) / 2, rect.Y + (rect.Height - size) / 2, size, size));
+                g.DrawImage(image, ImageLimit.Fit(image.Size, new Rectangle(rect.X + (rect.Width - size) / 2, rect.Y + (rect.Height - size) / 2, size, size)));
             }
         }
         if (SelectedPart != null && IsVisible(SelectedPart))

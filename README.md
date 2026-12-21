@@ -24,17 +24,18 @@ Editor de saves do **Pokopia** (Poko a Pokémon). Edita saves extraídos (dump) 
 
 * Use o seu próprio save: este programa **não** extrai o save do seu console.
 
-**Versão atual: v1.1.0** (veja a página de [Releases](https://github.com/williandelimaaa/PokoHex/releases)).
+**Versão atual: v1.2.0** (veja a página de [Releases](https://github.com/williandelimaaa/PokoHex/releases)).
 
 ### O que este fork adiciona
 
 * Copiar, colar e duplicar itens, arrastar e soltar slots, edição em lote (seleção com o mouse, menu de contexto e atalhos de teclado)
 * Aba **Armazenamento**: edite as caixas de armazenamento grandes slot por slot, preencha por categoria oficial e edite a pintura (cor/padrão)
-* Exportar no mesmo lugar com backup automático e comparação com o save original antes de exportar
+* Exportar no mesmo lugar com backup automático do save inteiro (B00, G00 e S00) e comparação com o save original antes de exportar
 * Barra única de busca de itens: busca aproximada, por número, em vários idiomas ao mesmo tempo, por categoria e por grupo de "Favorito dos Pokémon", com lista de resultados agrupada
 * Ficha do item com a descrição oficial, a categoria e os grupos de favoritos dos Pokémon
 * Interface em português do Brasil e nomes/descrições de itens em português ("Português Brasileiro" como 10º idioma de itens)
-* **Aba Favoritos (v1.1.0):** escolha um Pokémon (normal, Event ou Bubbly), veja os itens que ele gosta (os 6 favoritos) e envie os que quiser para a bolsa ou para uma caixa de armazenamento, com desfazer
+* **Aba Favoritos (v1.1.0):** escolha um Pokémon (normal, Event ou Bubbly), veja os itens que ele gosta (os 6 favoritos) e envie os que quiser para a bolsa ou para uma caixa de armazenamento, com desfazer. Na v1.2.0 também dá para ordenar (A a Z, número da Pokédex), mostrar só os moradores que você já tem e copiar itens (Ctrl+C ou botão direito) para colar na Bolsa/Armazenamento
+* **Novidades da v1.2.0:** cartão do jogador (nome, tempo de jogo, último save, renomear), atalhos (amizade máxima, 99 de cada item, todos os emotes, todas as roupas e cabelos), Roda de Habilidades de verdade (clique e arraste), Guarda-Roupa e Coleções, 4ª opção de cor ("todas as cores"), abrir direto o último save, nomes e grupos de 78 flags com grau de certeza, Missões (experimental), gerenciador de backups e data de chegada dos moradores
 * Visual claro (Windows) e escuro, escolhido no menu Tema; abas grandes e do mesmo tamanho; tela de abertura cujo contorno do hexágono se enche como uma barra de carregamento (pode ser desligada no menu Tema)
 
 ### Como baixar e usar (Windows)
@@ -49,6 +50,7 @@ As builds do programa original ficam nos [Releases originais](https://github.com
 
 * Textos em português (Brasil) e descrições de itens/nomes de grupos de favoritos em todos os idiomas: tradução de fã **"Pokémon Pokopia PT-BR", de LucianoNeo** (https://github.com/LucianoNeo/pokemon-pokopia-pt-br, Rev. 3.0.0).
 * Descrições de itens em inglês, listas de Favoritos dos Pokémon por item, os 6 favoritos de cada Pokémon e categorias: lidos do [PokopiaDex](https://pokopiadex.com/items).
+* Nomes de flags, lista de missões, Registros Humanos, Artefatos Antigos, roupas/cabelos e as imagens de roupas/cabelos: do projeto [Pokopia-Editor](https://github.com/cycalo/Pokopia-Editor), de **cycalo** (GPL-3.0). Nomes das missões: **MrGrangerplays**. Pesquisa inicial do save: **cippy-9**.
 * Os textos do jogo pertencem à Nintendo / Creatures Inc. / GAME FREAK inc. Este projeto não é oficial e não tem ligação com elas.
 * Se você é dono de algum desses conteúdos e quer que seja removido ou creditado de outra forma, abra uma issue que isso será resolvido.
 
@@ -71,17 +73,18 @@ Save editor for **Pokopia** (Poko a Pokémon). Edits savedata dumped from the Ni
 
 * Bring your own save file data; this program does not dump it from your console.
 
-**Current version: v1.1.0** (see the [Releases](https://github.com/williandelimaaa/PokoHex/releases) page).
+**Current version: v1.2.0** (see the [Releases](https://github.com/williandelimaaa/PokoHex/releases) page).
 
 ### What this fork adds
 
 * Copy / paste / duplicate items, drag & drop of slots, batch editing (mouse selection, context menu, keyboard shortcuts)
 * **Storage** tab: edit big storage boxes slot by slot, fill by official category, paint (color/pattern) editing
-* Export in place with automatic backup, and comparison with the original save before exporting
+* Export in place with an automatic backup of the whole save (B00, G00 and S00), and comparison with the original save before exporting
 * Single item search bar: fuzzy search, by number, in several languages at once, by category and by "Pokémon Favorite" group, with a grouped result list
 * Item card with the official description, category and Pokémon Favorite groups
 * Brazilian Portuguese interface and item names/descriptions ("Português Brasileiro" as a 10th item language)
-* **Favorites tab (v1.1.0):** pick a Pokémon (normal, Event or Bubbly), see the items it likes (its 6 favorites) and send the ones you choose to the bag or to a storage box, with undo
+* **Favorites tab (v1.1.0):** pick a Pokémon (normal, Event or Bubbly), see the items it likes (its 6 favorites) and send the ones you choose to the bag or to a storage box, with undo. In v1.2.0 you can also sort (A to Z, Pokédex number), show only the residents you already have, and copy items (Ctrl+C or right-click) to paste in Items/Storage
+* **New in v1.2.0:** player card (name, play time, last saved, rename), shortcuts (max friendship, 99 of every item, all emotes, all outfits and hairstyles), a real Skill Wheel (click and drag), Wardrobe and Collections, a 4th color option ("all colors"), open the last save on start, names and groups for 78 flags with a certainty level, Quests (experimental), a backup manager and the date each resident arrived
 * Light (Windows) and dark look, chosen in the Theme menu; big tabs of the same size; an opening screen whose hexagon outline fills like a loading bar (can be turned off in the Theme menu)
 
 ### Download and use (Windows)
@@ -96,6 +99,7 @@ The original program's builds are in the [original Releases](https://github.com/
 
 * Portuguese (Brazil) texts and the item descriptions/favorite-group names in all languages: fan translation **"Pokémon Pokopia PT-BR" by LucianoNeo** (https://github.com/LucianoNeo/pokemon-pokopia-pt-br, Rev. 3.0.0).
 * English item descriptions, Pokémon Favorite lists per item, the 6 favorites of each Pokémon and categories: read from [PokopiaDex](https://pokopiadex.com/items).
+* Flag names, quest list, Human Records, Ancient Artifacts, outfits/hairstyles and their pictures: from the [Pokopia-Editor](https://github.com/cycalo/Pokopia-Editor) project by **cycalo** (GPL-3.0). Quest names: **MrGrangerplays**. Early save research: **cippy-9**.
 * Game text belongs to Nintendo / Creatures Inc. / GAME FREAK inc. This project is unofficial and not affiliated with them.
 * If you are the owner of any of this content and want it removed or credited differently, please open an issue and it will be handled.
 

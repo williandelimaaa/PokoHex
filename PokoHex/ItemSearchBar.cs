@@ -199,6 +199,24 @@ public sealed class ItemSearchBar : UserControl
     }
 
     /// <summary>Places the picture, the search box and the three filters, whatever the screen scaling is.</summary>
+    /// <summary>The narrowest this bar can be without cutting the words of its boxes: two columns, each as wide as the longest text of any box.</summary>
+    public int RequiredWidth
+    {
+        get
+        {
+            int Widest(ComboBox box)
+            {
+                var widest = 0;
+                foreach (var entry in box.Items)
+                    widest = Math.Max(widest, TextRenderer.MeasureText(entry?.ToString() ?? string.Empty, box.Font).Width);
+                return widest;
+            }
+            var half = Math.Max(Math.Max(Widest(CB_Category), Widest(CB_Favorite)), Widest(CB_Paint)) + SystemInformation.VerticalScrollBarWidth + 14;
+            half = Math.Max(half, TextRenderer.MeasureText(B_Languages.Text, B_Languages.Font).Width + 24);
+            return (2 * half) + 4;
+        }
+    }
+
     private void LayoutAll()
     {
         if (Laying)
@@ -781,7 +799,7 @@ public sealed class ItemSearchBar : UserControl
         var size = e.Bounds.Height - 4;
         var image = ItemSprite.GetItemSprite(item.Value);
         if (image != null)
-            e.Graphics.DrawImage(image, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size));
+            e.Graphics.DrawImage(image, ImageLimit.Fit(image.Size, new Rectangle(e.Bounds.Left + 2, e.Bounds.Top + 2, size, size)));
         var left = e.Bounds.Left + size + 6;
         var right = e.Bounds.Right - 4;
         const TextFormatFlags Flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding;
@@ -1054,8 +1072,7 @@ public sealed class ItemSearchBar : UserControl
             {
                 g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                 g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-                var side = Math.Min(inner.Width, inner.Height);
-                g.DrawImage(picture, new Rectangle(inner.Left + (inner.Width - side) / 2, inner.Top + (inner.Height - side) / 2, side, side));
+                g.DrawImage(picture, ImageLimit.Fit(picture.Size, inner));
                 return;
             }
             var hole = (int)(Math.Min(inner.Width, inner.Height) * 0.5);

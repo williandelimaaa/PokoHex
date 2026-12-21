@@ -33,7 +33,7 @@ public static class FunctionFlagInfo
         [135] = "Workbench Craft option",
     };
 
-    public static bool IsKnown(int index) => index is 54 or 56 or 57 or 71 or 72 or 73 or 74 or 125 or 148 or 153 || Names.ContainsKey(index);
+    public static bool IsKnown(int index) => index is 54 or 56 or 57 or 71 or 72 or 73 or 74 or 125 or 148 or 153 || Names.ContainsKey(index) || FlagKnowledge.Details.ContainsKey(index);
 
     public static string GetName(int index) => index switch
     {
@@ -47,6 +47,6 @@ public static class FunctionFlagInfo
         125 => $"{GameInfo.Strings.skilllist[4]} extra food effect",
         148 => "Dive unlocked",
         153 => $"{GameInfo.Strings.skilllist[10]} food boost",
-        _ => Names.TryGetValue(index, out var name) ? name : $"function_{index}",
+        _ => Names.TryGetValue(index, out var name) ? name : FlagKnowledge.Get(index)?.Name ?? $"function_{index}",
     };
 }

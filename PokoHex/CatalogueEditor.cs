@@ -42,6 +42,11 @@ public partial class CatalogueEditor : UserControl
 
     public void RefreshLanguage()
     {
+        // The habitats have wide pictures: fewer, bigger tiles (6 in each row). The other catalogues keep 8 in a row.
+        if (View == CatalogueType.Habitats)
+            Tiles_Entries.SetLayout(6, 150, 190, 0.75f);
+        else
+            Tiles_Entries.SetLayout(8, 96, 112, 1f);
         Entries = CatalogueInfo.GetEntries(View);
         BindStates();
         LoadEntries();
@@ -99,8 +104,18 @@ public partial class CatalogueEditor : UserControl
             LoadEntries();
         }
         Tips.SetToolTip(B_All, Loc.T("Applies to the whole selected catalogue."));
+        Tips.SetToolTip(B_PartialAll, Loc.T("Applies to the whole selected catalogue."));
+        Tips.SetToolTip(B_Shown, Loc.T("Does the first button for every entry that is in the list now (after the search and the state filter)."));
         RefreshValues();
         LoadEntry();
+    }
+
+    /// <summary>How far an entry is (0 not yet, 1 half way, 2 done), for the fading and the green check of the grid.</summary>
+    private int EntryState(int rowIndex)
+    {
+        if (SAV == null || rowIndex < 0 || rowIndex >= DGV_Entries.RowCount || DGV_Entries.Rows[rowIndex].Tag is not int id)
+            return -1;
+        return Math.Clamp(SAV.GetState(View, id), 0, 2);
     }
 
     public void RefreshValues()
@@ -156,6 +171,13 @@ public partial class CatalogueEditor : UserControl
         B_Unlock.Enabled = SAV != null && chosen.Any(z => SAV.CanUnlock(View, z));
         B_Partial.Enabled = SAV != null && chosen.Any(z => SAV.CanUnlock(View, z, true));
         B_All.Enabled = SAV != null && Entries.Any(z => SAV.CanUnlock(View, z.Value));
+        // "Mark all seen" only exists where an entry can be only seen (the Pokédex and the habitats).
+        B_PartialAll.Visible = B_Partial.Visible;
+        B_PartialAll.Text = Loc.T(View == CatalogueType.Pokedex ? "Mark all seen" : "Discover all");
+        B_PartialAll.Enabled = SAV != null && B_PartialAll.Visible && Entries.Any(z => SAV.CanUnlock(View, z.Value, true));
+        B_Shown.Text = Loc.T("Apply to the ones shown");
+        B_Shown.Enabled = SAV != null && DGV_Entries.Rows.Cast<DataGridViewRow>().Any(z => z.Tag is int id && SAV.CanUnlock(View, id));
+        Detail.RowStyles[5].Height = B_PartialAll.Visible ? 44F : 0F;
         B_Undo.Enabled = SAV?.CanUndo == true;
         B_Redo.Enabled = SAV?.CanRedo == true;
         var done = SAV == null ? 0 : Entries.Count(z => SAV.GetState(View, z.Value) == 2);
@@ -213,6 +235,8 @@ public partial class CatalogueEditor : UserControl
     private void B_Unlock_Click(object sender, EventArgs e) => Apply(z => z.UnlockMany(View, SelectedIds()));
     private void B_Partial_Click(object sender, EventArgs e) => Apply(z => z.UnlockMany(View, SelectedIds(), true));
     private void B_All_Click(object sender, EventArgs e) => Apply(z => z.UnlockAll(View));
+    private void B_PartialAll_Click(object sender, EventArgs e) => Apply(z => z.UnlockMany(View, Entries.Select(x => (int)x.Value), true));
+    private void B_Shown_Click(object sender, EventArgs e) => Apply(z => z.UnlockMany(View, DGV_Entries.Rows.Cast<DataGridViewRow>().Where(x => x.Tag is int).Select(x => (int)x.Tag!)));
     private void B_Undo_Click(object sender, EventArgs e) => UndoEdit();
     private void B_Redo_Click(object sender, EventArgs e) => RedoEdit();
 }

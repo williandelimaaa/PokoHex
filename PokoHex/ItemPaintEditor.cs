@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -33,17 +34,98 @@ public partial class ItemPaintEditor : UserControl
         CB_Color2.Enabled = ColorCount > 1;
         CB_Color3.Enabled = ColorCount > 2;
         CB_Pattern.Enabled = item.AllowsPattern || Loaded.Pattern != 0;
+        // The box that puts the same color on every part only makes sense for items with more than one part.
+        BindColorAll();
+        CB_ColorAll.Enabled = ColorCount > 1;
+        SyncCaptions();
+        UpdateTips();
         var area = GetValue(CB_PaintArea);
         var areas = Enumerable.Range(0, ColorCount).Select(i => new ItemInfo((ushort)i, Loc.F("Color {0}", i + 1))).ToList();
+        if (ColorCount > 1)
+            areas.Add(new(4, Loc.T("All colors")));
         if (AllowsPattern || Loaded.Pattern != 0)
             areas.Add(new(3, Loc.T("Pattern")));
         CB_PaintArea.DataSource = areas;
         CB_PaintArea.DisplayMember = nameof(ItemInfo.Text);
         CB_PaintArea.ValueMember = nameof(ItemInfo.Value);
         CB_PaintArea.SelectedValue = areas.Any(z => z.Value == area) ? area : (ushort)0;
-        Height = GalleryOpen && ColorCount != 0 ? 316 : 240;
+        ApplyHeights();
         Loading = false;
         LoadGallery();
+    }
+
+    /// <summary>
+    /// Gives the group and the whole editor their height in real pixels. The heights used to be plain numbers, which are right at 100% screen
+    /// scaling only: at 150% or 175% the group was taller than the editor and the last rows (All colors, Pattern) were cut off.
+    /// </summary>
+    private void ApplyHeights()
+    {
+        int Scaled(int value) => (int)Math.Round(value * DeviceDpi / 96f);
+        // The boxes of the colors are tall (their pictures are big enough to tell the colors apart); the heights of the rows follow them.
+        foreach (var box in new[] { CB_Color1, CB_Color2, CB_Color3, CB_ColorAll })
+            box.ItemHeight = Scaled(36);
+        CB_Pattern.ItemHeight = Scaled(28);
+        TLP_Paint.RowStyles[0].Height = Scaled(20);
+        TLP_Paint.RowStyles[1].Height = Scaled(48);
+        TLP_Paint.RowStyles[2].Height = Scaled(40);
+        var paintHeight = Scaled(178);
+        GB_Paint.Height = GalleryOpen ? Scaled(56) : paintHeight;
+        Height = GalleryOpen && ColorCount != 0 ? Scaled(316) : paintHeight;
+    }
+
+    /// <summary>The words of the little windows over the boxes of the colors (the boxes show only pictures).</summary>
+    private void UpdateTips()
+    {
+        var boxes = new[] { CB_Color1, CB_Color2, CB_Color3 };
+        for (var i = 0; i < boxes.Length; i++)
+            Tip.SetToolTip(boxes[i], Loc.F("Color {0}", i + 1) + ": " + ((boxes[i].SelectedItem as ItemInfo)?.Text ?? string.Empty));
+        Tip.SetToolTip(CB_ColorAll, Loc.T("All colors"));
+    }
+
+    /// <summary>A box that cannot be used shows its caption faded too.</summary>
+    private void SyncCaptions()
+    {
+        L_Color1.Enabled = CB_Color1.Enabled;
+        L_Color2.Enabled = CB_Color2.Enabled;
+        L_Color3.Enabled = CB_Color3.Enabled;
+        L_Pattern.Enabled = CB_Pattern.Enabled;
+        L_ColorAll.Enabled = CB_ColorAll.Enabled;
+    }
+
+    /// <summary>Fills the "All colors" box. It starts with nothing chosen: choosing a color there puts it on every part that has a color.</summary>
+    private void BindColorAll()
+    {
+        var choices = Enumerable.Range(0, ItemPaintInfo.ColorCount + 1).Select(i => new ItemInfo((ushort)i, PaintColors.Name(i))).ToList();
+        CB_ColorAll.DataSource = choices;
+        CB_ColorAll.DisplayMember = nameof(ItemInfo.Text);
+        CB_ColorAll.ValueMember = nameof(ItemInfo.Value);
+        CB_ColorAll.SelectedIndex = -1;
+    }
+
+    /// <summary>The same color on every part (a pattern, if there is one, keeps the first part).</summary>
+    private void SetAllColors(ushort value)
+    {
+        var loading = Loading;
+        Loading = true;
+        if (GetValue(CB_Pattern) == 0 && ColorCount > 0)
+            CB_Color1.SelectedValue = value;
+        if (ColorCount > 1)
+            CB_Color2.SelectedValue = value;
+        if (ColorCount > 2)
+            CB_Color3.SelectedValue = value;
+        Loading = loading;
+        UpdateTips();
+    }
+
+    private void CB_ColorAll_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (Loading || CB_ColorAll.SelectedItem is not ItemInfo choice)
+            return;
+        SetAllColors(choice.Value);
+        Loading = true;
+        CB_ColorAll.SelectedIndex = -1; // ready for the next choice
+        Loading = false;
+        RefreshGallery();
     }
 
     private static ushort GetValue(ComboBox box) => (box.SelectedItem as ItemInfo)?.Value ?? 0;
@@ -51,7 +133,7 @@ public partial class ItemPaintEditor : UserControl
     private static void Bind(ComboBox box, int count, ushort value, bool pattern)
     {
         var choices = Enumerable.Range(0, count + 1)
-            .Select(i => new ItemInfo((ushort)i, pattern ? i == 0 ? Loc.T("None") : Loc.F("Pattern {0}", i) : ItemPaintInfo.GetColorName(i))).ToList();
+            .Select(i => new ItemInfo((ushort)i, pattern ? i == 0 ? Loc.T("None") : Loc.F("Pattern {0}", i) : PaintColors.Name(i))).ToList();
         if (value > count)
             choices.Add(new(value, Loc.F("Unknown ({0})", value)));
         box.DataSource = choices;
@@ -65,12 +147,14 @@ public partial class ItemPaintEditor : UserControl
         if (!Loading)
         {
             CB_Color1.Enabled = ColorCount > 0 && GetValue(CB_Pattern) == 0;
+            SyncCaptions();
             RefreshGallery();
         }
     }
 
     private void CB_Color_SelectedIndexChanged(object sender, EventArgs e)
     {
+        UpdateTips();
         if (!Loading)
             RefreshGallery();
     }
@@ -80,8 +164,7 @@ public partial class ItemPaintEditor : UserControl
         GalleryOpen = !GalleryOpen;
         P_Gallery.Visible = GalleryOpen;
         TLP_Paint.Visible = !GalleryOpen;
-        GB_Paint.Height = GalleryOpen ? 56 : 240;
-        Height = GalleryOpen ? 316 : 240;
+        ApplyHeights();
         B_Gallery.Text = Loc.T(GalleryOpen ? "Hide gallery" : "Gallery");
         LoadGallery();
     }
@@ -110,7 +193,7 @@ public partial class ItemPaintEditor : UserControl
             FLP_Swatches.Controls[0].Dispose();
         for (ushort i = 0; i <= count; i++)
         {
-            var name = pattern ? i == 0 ? Loc.T("None") : Loc.F("Pattern {0}", i) : ItemPaintInfo.GetColorName(i);
+            var name = pattern ? i == 0 ? Loc.T("None") : Loc.F("Pattern {0}", i) : PaintColors.Name(i);
             var button = new Button
             {
                 Size = new Size(72, 70), Margin = new Padding(1), Tag = i,
@@ -134,8 +217,22 @@ public partial class ItemPaintEditor : UserControl
         0 => GetValue(CB_Pattern) == 0 ? GetValue(CB_Color1) : -1,
         1 => GetValue(CB_Color2),
         2 => GetValue(CB_Color3),
+        4 => AllSame() ? GetValue(CB_Color2) : -1,
         _ => GetValue(CB_Pattern),
     };
+
+    /// <summary>True when every part of the item that can have a color has the same one.</summary>
+    private bool AllSame()
+    {
+        var values = new List<ushort>();
+        if (GetValue(CB_Pattern) == 0)
+            values.Add(GetValue(CB_Color1));
+        if (ColorCount > 1)
+            values.Add(GetValue(CB_Color2));
+        if (ColorCount > 2)
+            values.Add(GetValue(CB_Color3));
+        return values.Distinct().Count() == 1;
+    }
 
     private void RefreshGallery()
     {
@@ -157,6 +254,7 @@ public partial class ItemPaintEditor : UserControl
             case 1: CB_Color2.SelectedValue = value; break;
             case 2: CB_Color3.SelectedValue = value; break;
             case 3: CB_Pattern.SelectedValue = value; break;
+            case 4: SetAllColors(value); break;
         }
         RefreshGallery();
     }
