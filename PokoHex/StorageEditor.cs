@@ -589,7 +589,7 @@ public sealed class StorageEditor : UserControl
     {
         if (label.Width <= 0)
             return;
-        var height = TextRenderer.MeasureText(label.Text, label.Font, new Size(label.Width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height + (int)(8 * label.DeviceDpi / 96f);
+        var height = PanelKit.WrappedHeight(label, label.Width);
         if (label.Height != height)
             label.Height = height;
     }

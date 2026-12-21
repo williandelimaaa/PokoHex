@@ -660,7 +660,7 @@ public partial class Main : Form
         foreach (var control in new Control[] { Bar_Search, Editor_Paint, Batch, L_Catalog, Sep_Actions, P_Actions, P_Multi, L_ItemHelp })
             if (control.Width != width)
                 control.Width = width;
-        var helpHeight = TextRenderer.MeasureText(L_ItemHelp.Text, L_ItemHelp.Font, new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height + (int)(8 * scale);
+        var helpHeight = PanelKit.WrappedHeight(L_ItemHelp, width);
         if (L_ItemHelp.Height != helpHeight)
             L_ItemHelp.Height = helpHeight;
     }

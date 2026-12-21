@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -12,6 +13,22 @@ public readonly record struct PanelRow(int Gap, Control[] Controls);
 public static class PanelKit
 {
     public static PanelRow Row(int gap, params Control[] controls) => new(gap, controls);
+
+    /// <summary>
+    /// Height that a label of the given width needs for all its lines. The label itself and the text measuring can break the lines
+    /// a little differently, so both are asked and the taller answer wins (a last line is never cut), with a little room below.
+    /// </summary>
+    public static int WrappedHeight(Label label, int width)
+    {
+        var scale = label.DeviceDpi / 96f;
+        var narrow = Math.Max(10, width - (int)(6 * scale));
+        var flags = TextFormatFlags.WordBreak | TextFormatFlags.NoPadding;
+        var measured = Math.Max(
+            TextRenderer.MeasureText(label.Text, label.Font, new Size(width, int.MaxValue), flags).Height,
+            TextRenderer.MeasureText(label.Text, label.Font, new Size(narrow, int.MaxValue), flags).Height);
+        var asked = label.GetPreferredSize(new Size(narrow, 0)).Height;
+        return Math.Max(measured, asked) + (int)(8 * scale);
+    }
 
     /// <summary>
     /// Puts the rows one under the other, starting at <paramref name="top"/>. Hidden controls take no room, and the controls

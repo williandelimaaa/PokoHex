@@ -141,7 +141,7 @@ public sealed class BatchPanel : Panel
         Place(Colors, ShowColors, 0, Colors.Height);
         Place(B_ApplyColor, ShowColors, 6, S(32));
         var infoHeight = L_Info.Text.Length == 0 ? 0
-            : TextRenderer.MeasureText(L_Info.Text, L_Info.Font, new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height + S(6);
+            : PanelKit.WrappedHeight(L_Info, width) - S(2);
         Place(L_Info, ShowInfo, 6, infoHeight);
 
         // Amount: the caption, the box and the button side by side.
