@@ -218,7 +218,7 @@ public static class DumpTests
         var path = Environment.GetEnvironmentVariable("POKOHEX_GAME_PATH");
         Assert.SkipUnless(Directory.Exists(path), "Set POKOHEX_GAME_PATH to a game dump.");
         var items = GameItemDumper.ReadItems(path!);
-        Assert.InRange(items.Length, 1000, 4600);
+        Assert.InRange(items.Length, 1000, SaveLayout.MaxObtainedItemsCount);
         Assert.Equal(items.Length, items.Select(z => z.Value).Distinct().Count());
         Assert.Contains(items, z => z.Value == 404 && z.Text.Length != 0);
         Assert.Contains(items, z => z.Value == 1419 && z.Text.Length != 0);
