@@ -171,7 +171,15 @@ public static class DumpTests
         var path = Environment.GetEnvironmentVariable("POKOHEX_GAME_PATH");
         Assert.SkipUnless(Directory.Exists(path), "Set POKOHEX_GAME_PATH to the update game dump.");
         var parts = GameMapDumper.GetPartList(path!);
-        Assert.Equal(ResourceUtil.GetBinaryResource("map_parts.bin"), parts);
+        // The bundled list is from the 3.0.0 game and also holds the parts that only exist there, which a 2.0.1 dump lacks.
+        var bundled = ResourceUtil.GetBinaryResource("map_parts.bin");
+        for (int i = 0; i < parts.Length; i += MapPartInfo.SIZE)
+        {
+            var row = parts.AsSpan(i, MapPartInfo.SIZE);
+            if (!row.ContainsAnyExcept((byte)0))
+                continue;
+            Assert.True(row.SequenceEqual(bundled.AsSpan(i, MapPartInfo.SIZE)));
+        }
         Assert.Equal(1357, MapPartInfo.Get(1498).ItemId);
         Assert.Equal(2, MapPartInfo.Get(1498).Width);
         Assert.Equal(1628, MapPartInfo.Get(3197).ItemId);
@@ -258,7 +266,7 @@ public static class DumpTests
         var file = Path.Combine(save.Folder, "G00", "CMNDAT.BIN");
         var original = File.ReadAllBytes(file);
         var expected = (byte[])common.Data.Clone();
-        var entry = GameInfo.Strings.ItemDataSource.FirstOrDefault(z => z.Value != 0 && z.Value < SaveLayout.ObtainedItemsCount && expected[layout.ObtainedItemsOffset + z.Value] == 0);
+        var entry = GameInfo.Strings.ItemDataSource.FirstOrDefault(z => z.Value != 0 && z.Value < layout.ObtainedItemsCount && expected[layout.ObtainedItemsOffset + z.Value] == 0);
         Assert.SkipUnless(entry != null, "This save has no unregistered catalog item.");
         var id = entry!.Value;
         var pending = new Item(new byte[Item.SIZE]);
