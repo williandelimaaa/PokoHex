@@ -9,19 +9,38 @@ namespace PokoHex.Core;
 
 public sealed class StageSave
 {
+    /// <summary>Island file version of game 2.0.x.</summary>
     public const uint Version = 0x0300018B;
+    /// <summary>Island file version of game 3.0.0. The game moved everything but the terrain grid.</summary>
+    public const uint Version300 = 0x0300025D;
     public const int HeaderSize = 0x124;
     public const int DataSize = 0x83FFDB8;
-    private const int ChunkMap = 0x58571B;
-    private const int ChunkCount = 0x58771B;
-    private const int PartCount = 0x58771F;
-    private const int PartPool = 0x587723;
     private const int PartCapacity = 0xC8000;
-    private const int Points = 0x1207723;
     private const int Grid = 0x23FFEDC;
     private const int ChunkCells = 0x20000;
-    private const int Buildings = 0x4C6418;
     private const int BuildingSize = 18;
+
+    /// <summary>Where things are in the island file of one game version (3.0.0 places: Pokopia-Editor by cycalo, checked on a real save).</summary>
+    private sealed record Places(int ChunkMap, int Buildings, int BigBoxStart)
+    {
+        public int ChunkCount => ChunkMap + 0x2000;
+        public int PartCount => ChunkMap + 0x2004;
+        public int PartPool => ChunkMap + 0x2008;
+        public int Points => PartPool + PartCapacity * 16;
+    }
+
+    private static readonly Places Places201 = new(0x58571B, 0x4C6418, 0x56B1A9);
+    private static readonly Places Places300 = new(0x5907F2, 0x4CEE9D, 0x575240);
+    private readonly Places P;
+    private int ChunkMap => P.ChunkMap;
+    private int ChunkCount => P.ChunkCount;
+    private int PartCount => P.PartCount;
+    private int PartPool => P.PartPool;
+    private int Points => P.Points;
+    private int Buildings => P.Buildings;
+    private int BigBoxStart => P.BigBoxStart;
+    /// <summary>The game version of this island file ("2.0.x" or "3.0.0").</summary>
+    public string GameVersion => ReferenceEquals(P, Places300) ? "3.0.0" : "2.0.x";
     private readonly byte[] Original;
     private readonly byte[] Raw;
     private readonly Dictionary<int, byte> Changed = [];
@@ -37,10 +56,11 @@ public sealed class StageSave
     public bool CanUndo => Undo.Count != 0;
     public bool CanRedo => Redo.Count != 0;
 
-    private StageSave(byte[] original, byte[] raw)
+    private StageSave(byte[] original, byte[] raw, Places places)
     {
         Original = original;
         Raw = raw;
+        P = places;
         var count = ReadInt32LittleEndian(raw.AsSpan(PartCount));
         var chunks = ReadInt32LittleEndian(raw.AsSpan(ChunkCount));
         if (count is < 1 or > PartCapacity || chunks is < 1 or > 256 || Grid + (long)chunks * ChunkCells * 3 > raw.Length)
@@ -279,15 +299,16 @@ public sealed class StageSave
     // Each slot has the same 5 byte layout as an inventory item.
     public const int BigBoxSlots = 60;
     public const ushort BigBoxItemId = 2067;
-    private const int BigBoxStart = 0x56B1A9;
     private const int BigBoxSize = BigBoxSlots * Item.SIZE;
-    public static int BigBoxCapacity => (ChunkMap - BigBoxStart) / BigBoxSize;
+    /// <summary>Boxes every supported game version has room for (the editor lists this many).</summary>
+    public static int BigBoxCapacity => (Places201.ChunkMap - Places201.BigBoxStart) / BigBoxSize;
+    private int BigBoxLimit => (ChunkMap - BigBoxStart) / BigBoxSize;
     public int BigBoxPartCount => Parts.Count(z => z.Info.ItemId == BigBoxItemId);
 
-    private static int GetBigBoxSlotOffset(int box, int slot)
+    private int GetBigBoxSlotOffset(int box, int slot)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(box);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(box, BigBoxCapacity);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(box, BigBoxLimit);
         ArgumentOutOfRangeException.ThrowIfNegative(slot);
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(slot, BigBoxSlots);
         return BigBoxStart + box * BigBoxSize + slot * Item.SIZE;
@@ -296,7 +317,7 @@ public sealed class StageSave
     public bool IsBigBoxUsed(int box)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(box);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(box, BigBoxCapacity);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(box, BigBoxLimit);
         return Raw.AsSpan(BigBoxStart + box * BigBoxSize, BigBoxSize).ContainsAnyExcept((byte)0);
     }
 
@@ -328,8 +349,8 @@ public sealed class StageSave
     {
         ArgumentOutOfRangeException.ThrowIfNegative(firstBox);
         ArgumentOutOfRangeException.ThrowIfLessThan(boxCount, 1);
-        if (firstBox + boxCount > BigBoxCapacity)
-            throw new ArgumentException($"Only {BigBoxCapacity} big storage box records are available.");
+        if (firstBox + boxCount > BigBoxLimit)
+            throw new ArgumentException($"Only {BigBoxLimit} big storage box records are available.");
         if (stacks.Count > boxCount * BigBoxSlots)
             throw new ArgumentException("There are more item stacks than slots in the selected boxes.");
         var target = new byte[boxCount * BigBoxSize];
@@ -362,8 +383,14 @@ public sealed class StageSave
 
     public static StageSave Read(byte[] data)
     {
-        if (data.Length < HeaderSize || ReadUInt32LittleEndian(data) != 0x31227687 || ReadUInt32LittleEndian(data.AsSpan(4)) != Version)
+        if (data.Length < HeaderSize || ReadUInt32LittleEndian(data) != 0x31227687)
             throw new InvalidDataException("Map editing is not available for this stage version.");
+        var places = ReadUInt32LittleEndian(data.AsSpan(4)) switch
+        {
+            Version => Places201,
+            Version300 => Places300,
+            _ => throw new InvalidDataException("Map editing is not available for this stage version."),
+        };
         var length = ReadInt32LittleEndian(data.AsSpan(0x10));
         if (length <= HeaderSize || length > data.Length)
             throw new InvalidDataException("The compressed stage length is invalid.");
@@ -373,7 +400,7 @@ public sealed class StageSave
         zlib.ReadExactly(raw);
         if (zlib.ReadByte() != -1)
             throw new InvalidDataException("The stage layout is not supported.");
-        return new StageSave((byte[])data.Clone(), raw);
+        return new StageSave((byte[])data.Clone(), raw, places);
     }
 
     public byte[] Write()

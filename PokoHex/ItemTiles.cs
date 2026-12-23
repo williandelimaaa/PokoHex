@@ -147,6 +147,12 @@ public sealed class ItemTiles : ScrollableControl
 
     /// <summary>Tells the colors chosen for the item of a row, to fill the tile with them (set by the screens whose items can be painted).</summary>
     public Func<int, IReadOnlyList<Color>>? ColorsOf { get; set; }
+
+    /// <summary>
+    /// Small pictures drawn in a row along the top of a tile (what a resident wears, for example), with no square behind them.
+    /// When this is set, every tile keeps a strip at the top for the row, so the main pictures stay level.
+    /// </summary>
+    public Func<int, IReadOnlyList<Image>>? BadgesOf { get; set; }
     private bool RefreshQueued;
     private readonly ToolTip Tip = new() { InitialDelay = 350, ReshowDelay = 100, AutoPopDelay = 8000 };
 
@@ -475,6 +481,11 @@ public sealed class ItemTiles : ScrollableControl
         {
             // As big as the tile allows, with the picture's own proportions.
             var room = new Rectangle(square.X + 4, square.Y + 4, square.Width - 8, square.Height - 8);
+            if (BadgesOf != null)
+            {
+                var strip = BadgeSize(square.Width) + 3;
+                room = new Rectangle(room.X, room.Y + strip, room.Width, Math.Max(8, room.Height - strip));
+            }
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             var target = ImageLimit.Fit(icon.Size, room);
@@ -492,6 +503,9 @@ public sealed class ItemTiles : ScrollableControl
                 g.DrawImage(icon, target);
             }
         }
+
+        if (BadgesOf != null)
+            DrawBadges(g, BadgesOf(row), square);
 
         if (progress == 2)
         {
@@ -530,6 +544,27 @@ public sealed class ItemTiles : ScrollableControl
         {
             using var pen = new Pen(SystemColors.Highlight, 3f);
             g.DrawRectangle(pen, rect.X + 1, rect.Y + 1, rect.Width - 3, rect.Height - 3);
+        }
+    }
+
+    private static int BadgeSize(int tileWidth) => Math.Clamp((tileWidth - 8) / 6, 12, 26);
+
+    /// <summary>Draws the small pictures side by side along the top of the tile, from the left, as small as needed to fit all of them.</summary>
+    private static void DrawBadges(Graphics g, IReadOnlyList<Image> badges, Rectangle square)
+    {
+        if (badges.Count == 0)
+            return;
+        var size = BadgeSize(square.Width);
+        var available = square.Width - 8;
+        if (badges.Count * size > available)
+            size = Math.Max(6, available / badges.Count);
+        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+        for (var i = 0; i < badges.Count; i++)
+        {
+            var target = ImageLimit.Fit(badges[i].Size, new Rectangle(square.X + 4 + (i * size), square.Y + 4, size, size));
+            if (!target.IsEmpty)
+                g.DrawImage(badges[i], target);
         }
     }
 

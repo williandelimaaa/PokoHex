@@ -568,30 +568,30 @@ Prova a usarle quando crei un tetto: sembrano perfette per gli angoli.
 Posizionale agli angoli del tetto per giocare un po' con la sua forma.
 
 Da installare sui tetti. Dona un tocco di personalità, sia da sola che in combinazione con altre.
+Un regalo che farà felice chiunque lo riceva, impacchettato con cura. Portalo a Delibird.
 
+Pentola gigante, ideale per cucinare a una festa. Mettici dentro dei pacchi regalo rossi.
+Albero decorato con varie bambole Pokémon. Si illumina se collegato alla corrente.
+Una slitta ricolma di regali. Si abbina alla perfezione con una decorazione Stantler.
+Una graziosa tenda da sole tutta decorata. Si illumina se collegata alla corrente.
+Calza da riempire con tante cose. Chissà, magari sotto le feste qualcuno ci infilerà un regalo...
+Grandi, piccoli, medi... Tanti regali per tutti i gusti! Starebbero bene sotto un albero a punta.
+Addobbo raffigurante uno Stantler che avanza tra la neve. Si illumina se collegato alla corrente.
+Un addobbo di morbide foglie, fiocchi e decorazioni varie, da appendere per dare un tocco di allegria.
+Un grande orologio con due campanelle. Delibird spunta puntualmente per far sapere l'ora.
 
+Fette di polpettone di fagioli e un albero di riso: un addobbo particolare per tavolate e occasioni.
+Un apparecchio che spara fuochi d'artificio per celebrare con gioia un evento annuale unico.
+Ha la forma di un Ditto festaiolo. Accendi i neon collegandola alla corrente.
 
+Un dispositivo per registrare e modificare i suoni. Collegalo alla corrente e spara decibel a volontà!
+Palcoscenico di dimensioni ridotte. Dei Pokémon piccoli potrebbero salirci sopra a ballare.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Un riflettore da appendere al soffitto, perfetto per illuminare un palcoscenico dall'alto.
+Apparecchio che produce tantissime bolle, ideale per vivacizzare un palcoscenico.
+Apparecchio che emette colonne di fuoco, ideale per vivacizzare un palcoscenico.
+Apparecchio che sparge coriandoli tutto intorno, ideale per vivacizzare un palcoscenico.
+Un palloncino a forma di Ditto senza filo per tenerlo. Prova a lasciarlo fluttuare in aria.
 Un'insegna da montare sui tetti, ideale per segnalare un supermercato.
 Un'insegna da montare sui tetti, ideale per segnalare un negozio di souvenir.
 Un'insegna da montare sui tetti, ideale per segnalare un ristorante.
@@ -639,16 +639,16 @@ Roccia formata da sabbia che si è accumulata e indurita a poco a poco nel corso
 
 
 
+Bancone da montare a una parete. Si adatta perfettamente anche agli angoli.
+Un tipo di sgabello spesso utilizzato insieme a un bancone. Sieditici sopra con un balzo.
+Torte vivacemente colorate dall'aspetto delizioso. Sembra che alcune siano ispirate a dei Pokémon.
+Espositori pieni di biscotti, pasticcini e dolci vari. Sembra che si possano anche montare alle pareti.
 
-
-
-
-
-
-
-
-
-
+Tutto l'occorrente per gustarsi frutta e biscotti intingendoli nel cioccolato fuso.
+Dei soffici pancake cotti a puntino. Abbinati a uno sciroppo dolce sono una vera delizia.
+Un dessert in coppa con un carinissimo Buneary che fa capolino dalla panna.
+Cappuccino con interessanti decorazioni di schiuma. Prova a posizionarne vari in giro e vedrai!
+Macchinetta che prepara un caffè intenso e corposo: premi il pulsante e te ne verserà un po' in una tazza.
 Lampada da appendere al soffitto. Puoi regolarne la lunghezza collegandola a delle catene.
 Pianta da appendere a una parete. Ciò che sembrano fiori sono in realtà delle foglie.
 Un espositore di quelli che si vedono nei negozi, pieno di strumenti utili per le tue avventure.
@@ -683,8 +683,8 @@ Puoi posizionarne solo uno o allinearne tanti uguali. Il risultato è comunque p
 Un'insegna da montare sui tetti, ideale per segnalare un negozio di biciclette.
 
 
-
-
+Torta preparata in una speciale casseruola da festa invernale. Se la mangi, recuperi PP.
+Dessert di cioccolato dolcissimo. Portalo a Swirlix.
 Rivestimento lucido dalle tonalità tenui, perfetto per dare un tocco di colore a una cucina o a un bagno.
 Muro con una sfumatura verticale applicata dall'alto. Si abbina bene a un pavimento semplice.
 Muro con una sfumatura verticale applicata dal basso. Si abbina bene a un pavimento semplice.
@@ -818,7 +818,7 @@ Piantina germogliata da un seme di patata. Ci vorrà ancora un po' prima che pro
 Pianta di grano con giovani spighe. Quando si fanno belle dorate sono pronte per la messe.
 Grano dorato, pronto per la mietitura. Raccoglilo tirando con forza.
 Oggetto ottenuto con un metodo speciale e che può essere posizionato così com'è.
-
+Una casa rosa in cui potrai passare dei momenti dolcissimi. Costruiscila insieme ai Pokémon.
 Un frullato agro che scoppietta in bocca. Potenzia Surf.
 Un frullato dolce a base di Baccamela. Potenzia Surf.
 Un frullato talmente pepato da bruciare la lingua. Potenzia Surf.
@@ -854,7 +854,7 @@ Gioia, sorpresa, tristezza... Goditi le diverse espressioni di Ditto con questo 
 
 
 
-
+Un negozio sofisticato con tanti vestiti alla moda in esposizione. Costruiscilo insieme ai Pokémon.
 
 Un vivace tavolo che sembra fatto per il mare, con coralli, conchiglie e vetro di mare.
 Uno sgabello molto carino che sembra un corallo. È un po' duro, ma non è scomodo.
@@ -923,7 +923,7 @@ Piccola pianta che si è seccata. Se l'annaffi tornerà verde come prima.
 Piccola pianta che si è seccata. Se l'annaffi tornerà verde come prima.
 Piccola pianta che si è seccata. Se l'annaffi tornerà verde come prima.
 Piccola pianta che si è seccata. Se l'annaffi tornerà verde come prima.
-
+Un accessorio da mettere al petto. Dallo a un Pokémon per farglielo indossare.
 Rivestimento liscio con un bel motivo a scaglie colorate.
 Rivestimento di piastrelle semplici e dall'aspetto pulito. Sono lisce e idrorepellenti.
 Muro resistente fatto di metallo pesante, perfetto per le pareti di un sottomarino.
@@ -1270,7 +1270,7 @@ Una bambola di Castform reversibile. Pare che quando cambia forma cambi anche il
 
 
 I Pokémon si divertono a farle girare, soprattutto quelli in grado di produrre raffiche di vento.
-
+Un'altalena che si muove su e giù quando ci salgono due Pokémon.
 
 Un gioco di costruzioni di legno da impilare. Mettiti alla prova e scopri tutte le possibili combinazioni!
 
@@ -1649,7 +1649,7 @@ Un letto spazioso che starebbe bene in qualsiasi stanza. Può ospitare anche i P
 Uno sgabello rotondo e senza pretese. Le gambe di metallo sono sorprendentemente robuste.
 Una semplice panchina fatta di legno e ferro, come quelle che troveresti in parchi o viali.
 Una scrivania di legno con delle splendide venature. Sembra essere adatta anche agli esterni.
-
+Scaffali su cui poter appoggiare molte cose. Possono essere decorati sopra, sotto e in mezzo.
 Quando ci si sdraia, sembra di essere dentro a una capsula. È così soffice che ci si dorme benissimo.
 Ha un design delicato con gli angoli smussati. Puoi cambiare il colore dello schienale e del cuscino.
 Un divano dalle forme gentili e morbide. Le curve lo rendono particolarmente grazioso.
@@ -1791,7 +1791,7 @@ Un semplice portasciugamani completo di asciugamano. Starebbe bene accanto a un 
 Enorme estrattore da installare orizzontalmente. Si può trovare sui tetti di case o altri edifici.
 Se ne metti vari uno accanto all'altro alcuni diventano una barriera. Perfetti se ci sono dei lavori in corso.
 Una catasta di tubi di ferro tipica dei cantieri.
-
+Permette di scoprire delle informazioni su un habitat.
 Se collegato alla corrente si accende di una luce blu. Potresti usarlo per mostrare a tutti le tue foto.
 Un piccolo sgabello rotondo. Il cuscino di tre colori lo rende particolarmente ricercato.
 Metti questo portamatite su uno scrittoio per non rimanere mai a corto di matite.
@@ -1801,7 +1801,7 @@ Questa porta, rinforzata con delle assi incrociate, è perfetta per navi o capan
 Installala vicino a una fonte d'acqua calda e sembrerà di stare alle terme.
 Oggetto ottenuto con un metodo speciale e che può essere posizionato così com'è.
 Un dispositivo per riprodurre musica. Se trovi dei CD, prova a inserirceli.
-
+Permette di scoprire delle informazioni su un habitat.
 Un tappeto creato intrecciando liane. Potresti appoggiarci sopra bambole o altre decorazioni.
 Un tappeto così soffice da far venire voglia di sdraiarcisi. Elegante anche sotto altri oggetti d'arredo.
 Un tappeto in pizzo finemente intrecciato. Elegante anche sotto altri oggetti d'arredo.
@@ -1819,7 +1819,7 @@ Un robusto ponteggio usato nei cantieri. La superficie irregolare lo rende antis
 
 Piace molto a Eevee e i suoi amici. Prova ad aggiungerci un tavolo e una sedia.
 Piace molto a Eevee e i suoi amici. Prova ad aggiungerci un tavolo e una sedia.
-
+Permette di scoprire delle informazioni su un habitat.
 Seme da cui nascerà un albero di Baccamela. Prova a piantarlo nel terreno.
 
 
@@ -1845,7 +1845,7 @@ Una grossa fotocopiatrice professionale, perfetta per un ufficio o altri luoghi 
 Al centro c'è l'immagine di una grossa Poké Ball. Sembra l'ingresso di un covo segreto.
 Un apparecchio da installare alla parete che serve a leggere schede e Pokédex.
 Un piatto da servire alle feste. Gustalo insieme agli altri Pokémon.
-
+Un grazioso motivo a cuori in delicate tinte pastello.
 Strumento wireless da collegare a un generatore, facile da attivare e disattivare.
 Ovunque tu lo metta, questo utilissimo apparecchio genererà elettricità automaticamente.
 Mettici dentro una sfera pirotecnica o un Pokémon specializzato in botti e accendi la miccia.
@@ -1950,7 +1950,7 @@ Una lastra di pietra misteriosa con un disegno inciso sulla parte frontale e deg
 Una lastra di pietra misteriosa con un disegno inciso sulla parte frontale e degli strani caratteri sul retro.
 Una lastra di pietra misteriosa con un disegno inciso sulla parte frontale e degli strani caratteri sul retro.
 Una lastra di pietra misteriosa con un disegno inciso sulla parte frontale e degli strani caratteri sul retro.
-
+Un motivo con tante file di cuoricini che si abbina alla perfezione a mobili graziosi.
 Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo.
 Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo.
 Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo.
@@ -1962,10 +1962,10 @@ Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo
 Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo.
 Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo.
 Puoi connettere tra loro tubi di ferro di vario tipo per crearne uno molto lungo.
-
-
-
-
+Un motivo ricoperto con il logo di un certo team. A vederlo viene voglia di combinare qualche guaio.
+Senza doversi trasformare, Ditto riesce a passare inosservato anche dentro a dei quadrati!
+Se ti addormenti guardando le soffici nuvole e le stelle colorate, farai senz'altro dei sogni d'oro.
+Un motivo a triangoli e rombi come quelli sul corpo di Liepard.
 Da installare sui tetti. Dona un tocco di personalità, sia da solo che in combinazione con altri.
 Una casa può guadagnarci in stile se dotata di un tetto con una parte in piano.
 Dona un dettaglio di pregio a qualsiasi tetto.
@@ -1982,7 +1982,7 @@ Una casa può guadagnarci in stile se dotata di un tetto con una parte in piano.
 Puoi allinearne vari, sia in orizzontale che in verticale, per creare tetti.
 Prova a usarlo quando crei un tetto: sembra perfetto per gli angoli.
 Posizionale agli angoli del tetto per giocare un po' con la sua forma.
-
+Uno motivo stiloso con bonbon di mille colori.
 Puoi sederti su questo tronco per riposarti un po'. Forse anche altri Pokémon vorranno fare lo stesso.
 Rendi più eleganti fiori, piante, orti e anche piccoli stagni contornandoli con questi mattoni.
 Rendi più eleganti fiori, piante, orti e anche piccoli stagni contornandoli con questi mattoni.
@@ -1991,7 +1991,7 @@ Dei libri in disordine con delle pagine strappate. Sembra che siano cascati giù
 Sabbia che può essere lavorata per creare Pezzi stella. La puoi trovare sulle isole oniriche.
 
 
-
+Una fetta di pane ricoperta di panna, tanto dolce quanto carina. Potenzia Taglio.
 
 Un giornale visibilmente sporco. Di sicuro odora di carta vecchia.
 Un classico della letteratura dalla copertina sporca. Dev'essere pieno di paroloni difficili.
@@ -2000,7 +2000,7 @@ Una lettera ingiallita ancora sigillata. È affrancata con un francobollo a form
 Dei fogli ingialliti scritti fitti fitti, con dei grafici colorati.
 Un dispositivo facile da portare in giro. Ha una cover rigida, ma lo schermo è crepato.
 Un dispositivo con lo schermo crepato. Si accende, ma è impossibile fare chiamate.
-
+Una confettura dal gusto strano a base di Baccamela sbriciolate. Usala per attirare il Maestro Smeargle.
 
 Tappeto che raffigura uno Slowpoke sdraiato. Il suo sorriso inebetito è adorabile.
 Tappeto che raffigura un Charizard che sputa fuoco. La sua imponente figura è di grande effetto.
@@ -2108,7 +2108,7 @@ Uno zerbino con il disegno di una Poké Ball, ideale davanti alla porta d'ingres
 Una puleggia che può essere attaccata al soffitto, perfetta come decorazione o per appendere corde.
 Un cavo che può reggere qualsiasi peso, ottimo per appendere gli oggetti d'arredo da soffitto.
 Un set da spiaggia con secchiello, paletta e rastrello, perfetto per giocare in spiaggia o in una sabbiera.
-
+Usalo per far volare in cielo la fotocamera e scattare foto dall'alto.
 
 Ferraglia trovata per terra. Non sembra facile da lavorare.
 Una roccia rovente raffreddata con dell'acqua. Se la metti vicino alla lava, ritorna incandescente.
@@ -2116,9 +2116,9 @@ Dissuasore ad arco dal design peculiare che, a ben guardare, ricorda un po' Oddi
 
 
 
-
-
-
+Ha la forma di una grande torta piena di panna montata. Dormirci sopra fa fare sogni dolcissimi.
+Sembra un coloratissimo dolce di frutta e gelato. Siediti e scatta foto supertrendy.
+Ha la forma di un cono gelato a tre gusti con tante decorazioni graziose. Diffonde una luce adorabile.
 
 È così incandescente che non si può toccare. Se la raffreddi versandoci sopra dell'acqua, si solidifica.
 Una bacca rovinata ricevuta da Greeglia. Se la mangi, recuperi un po' di PP.
@@ -2151,8 +2151,8 @@ Se collegato alla corrente, produce bolle. Usalo vicino al fango o alle colture 
 
 
 
-
-
+Sembra un delizioso macaron, ma in realtà è un pouf leggermente rigido.
+Sembra un delizioso macaron, ma in realtà è un tavolo molto robusto.
 Cumulo di sabbia con un grande buco al centro. Dentro vi si potrebbero nascondere dei Pokémon.
 La sua forma a conchiglia ricorda Clamperl. Apri il guscio e ci troverai dentro un morbido cuscino.
 Permette di realizzare splendidi muri con facilità.
@@ -2195,7 +2195,7 @@ Permette di realizzare splendidi muri con facilità.
 
 
 
-
+Uno schermo a parete di grandi dimensioni. Potresti usarlo per mostrare a tutti le tue foto.
 
 
 
@@ -2287,8 +2287,8 @@ CD musicale nº 106. Se hai un lettore, potrai ascoltare un brano inquietante.
 CD musicale nº 107. Se hai un lettore, potrai ascoltare un brano dal sapore antico.
 CD musicale nº 108. Se hai un lettore, potrai ascoltare un brano di una città movimentata.
 CD musicale nº 109. Se hai un lettore, potrai ascoltare un brano calmo.
-
-
+Uno schermo a parete da appendere in verticale. Potresti usarlo per mostrare a tutti le tue foto.
+Un camerino come quelli dei negozi di vestiti. I Pokémon potrebbero entrarci per giocare.
 
 
 
@@ -2337,17 +2337,17 @@ Piccola replica di una Poké Ball. Ne esistono vari modelli da collezionare ed e
 
 
 
-
+Un espositore su cui mettere in bella mostra degli accessori. Prova a dare sfogo alla tua fantasia.
 Bacca dal sapore semplice. Se la mangi, recuperi PP.
 
-
-
-
-
-
-
-
-
+Uno schermo a parete di grandi dimensioni. Potresti usarlo per mostrare a tutti le tue foto.
+Uno schermo a parete da appendere in verticale. Potresti usarlo per mostrare a tutti le tue foto.
+Un camerino come quelli dei negozi di vestiti. I Pokémon potrebbero entrarci per giocare.
+Un espositore su cui mettere in bella mostra degli accessori. Prova a dare sfogo alla tua fantasia.
+Un appendiabiti con tanti vestiti eleganti in fila. Collocalo in un negozio di abbigliamento.
+Una piccola mensola da appendere al muro. Prova a metterci sopra tante cose diverse.
+Parte inferiore di un set per l'illuminazione di studi fotografici, da combinare con un'asta e un faro.
+Parte centrale di un set per l'illuminazione di studi fotografici, da combinare con un faro e uno stativo.
 Permette di realizzare magnifiche colonne con facilità.
 Permette di realizzare splendidi muri con facilità.
 Permette di realizzare magnifiche colonne con facilità.
@@ -2387,9 +2387,9 @@ Un set che ti permetterà di realizzare con facilità della carta da parati da a
 Un set che ti permetterà di realizzare con facilità della carta da parati da applicare negli spazi interni.
 Un set che ti permetterà di realizzare con facilità della carta da parati da applicare negli spazi interni.
 Permette di realizzare strade con strisce bianche con facilità.
-
-
-
+Parte superiore di un set per l'illuminazione di studi fotografici, da combinare con un'asta e uno stativo.
+Basta posizionare la faccia dietro le apposite aperture per dare vita a un Exeggutor di Alola.
+Un adesivo da attaccare ai muri o ai pavimenti. Prova a decorarci i luoghi più disparati.
 
 
 
@@ -2456,6 +2456,8 @@ Una semplice parete per delimitare gli spazi di una casa.
 
 
 
+Se ti ci fermi davanti, i Pokémon di grandi dimensioni che sono con te ci saliranno sopra, restando immobili.
+Se ti ci fermi davanti, i Pokémon di piccola taglia che sono con te ci saliranno sopra, restando immobili.
 
 
 
@@ -2478,27 +2480,25 @@ Una semplice parete per delimitare gli spazi di una casa.
 
 
 
+Se collegato alla corrente, il grande cuore s'illumina diventando la scenografia perfetta per una foto.
+S'illuminano se appesi e collegati alla corrente. Usali come sfondo per foto supertrendy.
+Un futon soffice e piacevolissimo al tatto. Infilati sotto la coperta per un profondo sonno ristoratore.
+Fiori adorabili dai colori vivaci. Sembrano il soggetto ideale per foto supertrendy.
+Fiori adorabili dai colori vivaci. Sembrano il soggetto ideale per foto supertrendy.
+Fiori adorabili dai colori vivaci. Sembrano il soggetto ideale per foto supertrendy.
+Fiori adorabili dai colori vivaci. Sembrano il soggetto ideale per foto supertrendy.
+Fiori adorabili dai colori vivaci. Sembrano il soggetto ideale per foto supertrendy.
+Semi da cui nasceranno dei fiori adorabili. Prova a piantarli nel terreno.
+Semi da cui nasceranno dei fiori adorabili. Prova a piantarli nel terreno.
+Semi da cui nasceranno dei fiori adorabili. Prova a piantarli nel terreno.
+Semi da cui nasceranno dei fiori adorabili. Prova a piantarli nel terreno.
+Semi da cui nasceranno dei fiori adorabili. Prova a piantarli nel terreno.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Un trenino giocattolo che si muove quando lo accendi. Guardalo sfrecciare sulle rotaie colorate!
+Una trombetta giocattolo ad aria. Premi la pompetta per farla suonare.
+Un grande dado imbottito di fibra naturale. Prova a farlo rotolare in giro.
 
 
 
@@ -2536,18 +2536,18 @@ A volte ostruiscono la strada. Rompili per ottenere delle pietre.
 Del metallo talmente rovinato che non se ne capisce la forma originale. Difficile da usare così com'è.
 Usare questi pezzi di legno così come sono non è facile perché si rompono e scorticano facilmente.
 
+Un appendiabiti con tanti vestiti eleganti in fila. Collocalo in un negozio di abbigliamento.
 
 
 
 
 
 
-
-
+Una piccola mensola da appendere al muro. Prova a metterci sopra tante cose diverse.
 Frammenti di pietra difficili da utilizzare perché di dimensioni molto ridotte.
-
-
-
+Parte inferiore di un set per l'illuminazione di studi fotografici, da combinare con un'asta e un faro.
+Parte centrale di un set per l'illuminazione di studi fotografici, da combinare con un faro e uno stativo.
+Parte superiore di un set per l'illuminazione di studi fotografici, da combinare con un'asta e uno stativo.
 
 Splendidi fiori che sbocciano nei terreni fertili. Basta guardarli per sentirsi rasserenati.
 Splendidi fiori che sbocciano nei terreni fertili. Basta guardarli per sentirsi rasserenati.
@@ -2576,7 +2576,7 @@ Cespuglio cresciuto rigoglioso sotto i raggi del sole. Basta guardarlo per senti
 Cespuglio cresciuto rigoglioso sotto i raggi del sole. Basta guardarlo per sentirsi rinvigoriti.
 Cespuglio cresciuto rigoglioso sotto i raggi del sole. Basta guardarlo per sentirsi rinvigoriti.
 Cespuglio cresciuto rigoglioso sotto i raggi del sole. Basta guardarlo per sentirsi rinvigoriti.
-
+Se ti ci fermi davanti, i Pokémon di grandi dimensioni che sono con te ci saliranno sopra, restando immobili.
 
 Piccola replica di una Poké Ball. Ne esistono vari modelli da collezionare ed esporre.
 
@@ -2593,6 +2593,11 @@ Piccola replica di una Poké Ball. Ne esistono vari modelli da collezionare ed e
 
 
 
+CD musicale nº 110. Se hai un lettore, potrai ascoltare un brano di una città indaffarata.
+CD musicale nº 111. Se hai un lettore, potrai ascoltare un brano che trasmette gioia.
+CD musicale nº 112. Se hai un lettore, potrai ascoltare un brano che evoca atmosfere sgargianti.
+CD musicale nº 113. Se hai un lettore, potrai ascoltare un brano cadenzato.
+CD musicale nº 114. Se hai un lettore, potrai ascoltare un brano dalle atmosfere eleganti.
 
 
 
@@ -2633,31 +2638,26 @@ Piccola replica di una Poké Ball. Ne esistono vari modelli da collezionare ed e
 
 
 
+Ha la forma di una grande torta piena di panna montata. Dormirci sopra fa fare sogni dolcissimi.
+Sembra un coloratissimo dolce di frutta e gelato. Siediti e scatta foto supertrendy.
+Ha la forma di un cono gelato a tre gusti con tante decorazioni graziose. Diffonde una luce adorabile.
+Sembra un delizioso macaron, ma in realtà è un pouf leggermente rigido.
+Sembra un delizioso macaron, ma in realtà è un tavolo molto robusto.
+Foto fissate con del nastro adesivo. Attaccane al muro quante ne vuoi.
 
+Un cofanetto per gioielli e altri accessori. I Pokémon potrebbero venire a indossare ciò che vi hai riposto.
+Palco ideale per scattare foto supertrendy. Qualche decorazione e via, pronti a posare insieme!
+Se riempi il bicchiere con Pistolacqua, Cramorant ti stupirà!
+Da questo oggetto a forma di Poliwag si spande tutto intorno un buon profumo d'incenso.
+Una pianta in un vaso a forma di Torterra. Goditi l'immensa bellezza della natura in miniatura!
+Contiene tutto il necessario per la scuola. Gli studenti più alla moda amano personalizzarla.
+Un giocattolo con una piuma che si muove qua e là se toccata, catturando così l'attenzione dei Pokémon.
+Una misteriosa scatola scintillante. Chissà cosa succede quando certi Pokémon la toccano...
+Dei palloncini da torcere e trasformare in tante forme diverse. Prova a scoprirle tutte!
+Un pesante televisore del passato. Potresti usarlo per mostrare a tutti le tue foto.
+Una tenda semplice di grande taglia da installare su finestre ampie.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Se lo accendi, spara del fumo. Puoi cambiare il colore del fumo con un tocco di pittura.
 Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
 Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
 Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
@@ -2740,17 +2740,17 @@ Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
 Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
 Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
 Carta da parati per alloggi grandi, applicabile su pareti, pavimenti e soffitti.
-
-
-
-
-
-
-
-
-
-
 
+Un variopinto ornamento da parete fatto di carta colorata, perfetto anche per i momenti di festa.
+Un pianoforte dal suono armonioso e nitido. Tocca i tasti per dare sfogo al tuo estro musicale!
+Un divisorio per delimitare vari ambienti, con un ripiano su cui mettere ciò che vuoi.
+Un divisorio per delimitare vari ambienti, che sta bene anche accanto alla versione con ripiano.
+Eleganti camicie colorate e ben impilate, da esporre sui ripiani di un negozio di abbigliamento.
+Se ti ci fermi davanti, i Pokémon di piccola taglia che sono con te ci saliranno sopra, restando immobili.
+Se collegato alla corrente, il grande cuore s'illumina diventando la scenografia perfetta per una foto.
+S'illuminano se appesi e collegati alla corrente. Usali come sfondo per foto supertrendy.
+Un futon soffice e piacevolissimo al tatto. Infilati sotto la coperta per un profondo sonno ristoratore.
+Un trenino giocattolo che si muove quando lo accendi. Guardalo sfrecciare sulle rotaie colorate!
 Un poster dal design pieno di personalità. Appendilo a una parete per aggiungere un tocco di originalità.
 Un poster dal design pieno di personalità. Appendilo a una parete per aggiungere un tocco di originalità.
 Un poster dal design pieno di personalità. Appendilo a una parete per aggiungere un tocco di originalità.
@@ -2792,13 +2792,13 @@ Abbina le quattro parti (base, centro, sopra e lati) per creare pareti come quel
 Abbina le quattro parti (base, centro, sopra e lati) per creare pareti come quelle di un Centro Pokémon.
 Abbina le quattro parti (base, centro, sopra e lati) per creare pareti come quelle di un Centro Pokémon.
 Usa questo strumento per andare a caccia di tesori assieme a un Pokémon specializzato nella ricerca.
-
-
-
-
-
-
-
+Una trombetta giocattolo ad aria. Premi la pompetta per farla suonare.
+Un grande dado imbottito di fibra naturale. Prova a farlo rotolare in giro.
+Foto fissate con del nastro adesivo. Attaccane al muro quante ne vuoi.
+Un cofanetto per gioielli e altri accessori. I Pokémon potrebbero venire a indossare ciò che vi hai riposto.
+Figure al neon rotonde, triangolari e quadrate che risplendono anche nel buio più nero.
+Contiene tutto il necessario per la scuola. Gli studenti più alla moda amano personalizzarla.
+Un giocattolo con una piuma che si muove qua e là se toccata, catturando così l'attenzione dei Pokémon.
 Palloncino pieno di colore che serve a pitturare oggetti ed edifici.
 Palloncino pieno di colore che serve a pitturare oggetti ed edifici.
 Palloncino pieno di colore che serve a pitturare oggetti ed edifici.
@@ -2905,11 +2905,11 @@ Una casupola adatta a qualunque specie. Costruiscila insieme ai Pokémon.
 Un luogo perfetto per starci in due. Costruiscila insieme ai Pokémon.
 Una casa di grandi dimensioni in cui vivere in compagnia. Costruiscila insieme ai Pokémon.
 Permette di ristrutturare un Centro Pokémon qualsiasi per renderlo simile al Centro Pokémon della Costa.
-
+Una misteriosa scatola scintillante. Chissà cosa succede quando certi Pokémon la toccano...
 Produce costantemente elettricità sfruttando la forza del vento. Costruiscilo insieme ai Pokémon.
 Produce elettricità senza sosta sfruttando la forza dell'acqua. Costruiscilo insieme ai Pokémon.
 Produce tanta elettricità sfruttando il calore del fuoco. Costruiscilo insieme ai Pokémon.
-
+Dei palloncini da torcere e trasformare in tante forme diverse. Prova a scoprirle tutte!
 Una fontana illuminata. Costruiscila insieme ai Pokémon.
 
 
@@ -2922,10 +2922,10 @@ Un'abitazione per Pokémon di piccole o medie dimensioni. Costruiscila insieme a
 Una casupola adatta a qualunque specie. Costruiscila insieme ai Pokémon.
 Un luogo perfetto per starci in due. Costruiscila insieme ai Pokémon.
 Una casa di grandi dimensioni in cui vivere in compagnia. Costruiscila insieme ai Pokémon.
-
+Un pesante televisore del passato. Potresti usarlo per mostrare a tutti le tue foto.
 Parco in cui spicca una siepe a forma di Chansey. Costruiscilo insieme ai Pokémon.
 Una casa molto carina dallo stile retrò. Costruiscila insieme ai Pokémon.
-
+Una tenda semplice di grande taglia da installare su finestre ampie.
 
 Un piano con una bella bottega e un'area giochi. Costruiscilo insieme ai Pokémon.
 Un piano con una tranquilla caffetteria. Costruiscilo insieme ai Pokémon.
@@ -2943,6 +2943,9 @@ Un negozio che lascia tutti a bocca aperta. Costruiscilo insieme ai Pokémon.
 Svelane il mistero mettendo i pezzi al posto giusto. Costruiscilo insieme ai Pokémon.
 Il posto perfetto per ricaricare le batterie. Costruiscilo insieme ai Pokémon.
 Un'elegante casupola in mattoni. Costruiscila insieme ai Pokémon.
+Se lo accendi, spara del fumo. Puoi cambiare il colore del fumo con un tocco di pittura.
+Un variopinto ornamento da parete fatto di carta colorata, perfetto anche per i momenti di festa.
+Un pianoforte dal suono armonioso e nitido. Tocca i tasti per dare sfogo al tuo estro musicale!
 
 
 
@@ -2989,14 +2992,11 @@ Un'elegante casupola in mattoni. Costruiscila insieme ai Pokémon.
 
 
 
+Un divisorio per delimitare vari ambienti, con un ripiano su cui mettere ciò che vuoi.
+Un divisorio per delimitare vari ambienti, che sta bene anche accanto alla versione con ripiano.
+Eleganti camicie colorate e ben impilate, da esporre sui ripiani di un negozio di abbigliamento.
 
-
-
-
-
-
-
-
+Un miele dal dolce aroma. Se lo usi in una casa il Pokémon che ci vive vi farà ritorno.
 
 
 Se impilati potrebbero ricordare un grosso albero, tuttavia si tratta di semplici cuscini pieni di foglie.
@@ -3229,7 +3229,7 @@ Tronco tozzo e rotondo. Allineandone vari, puoi formare un muro.
 Se la accendi, continua a bruciare lentamente rischiarando i dintorni.
 Grazie al chiarore emesso da questo fungo luminoso, l'oscurità non è più un problema.
 I Pokémon si divertono a farle girare, soprattutto quelli in grado di produrre raffiche di vento.
-
+Un'altalena che si muove su e giù quando ci salgono due Pokémon.
 
 Un cartello di legno. Forse sopra c'è scritto qualcosa di importante...
 Impilandone varie è possibile scalare anche i muri più alti.
@@ -3394,7 +3394,7 @@ Un letto spazioso che starebbe bene in qualsiasi stanza. Può ospitare anche i P
 Uno sgabello rotondo e senza pretese. Le gambe di metallo sono sorprendentemente robuste.
 Una semplice panchina fatta di legno e ferro, come quelle che troveresti in parchi o viali.
 Una scrivania di legno con delle splendide venature. Sembra essere adatta anche agli esterni.
-
+Scaffali su cui poter appoggiare molte cose. Possono essere decorati sopra, sotto e in mezzo.
 Sedia ergonomica molto confortevole. Ci si può sedere per ore senza alcun problema.
 Una comune scrivania da ufficio. I cassetti sono chiusi a chiave.
 È compatto, ma inaspettatamente spazioso. Ideale per metterci le tue cose.
@@ -3577,14 +3577,14 @@ Accendici un fuoco. Brucerà vivacemente rischiarando i dintorni.
 
 
 
-
-
-
-
-
-
-
-
+Un grazioso motivo a cuori in delicate tinte pastello.
+Un motivo con tante file di cuoricini che si abbina alla perfezione a mobili graziosi.
+Un motivo ricoperto con il logo di un certo team. A vederlo viene voglia di combinare qualche guaio.
+Senza doversi trasformare, Ditto riesce a passare inosservato anche dentro a dei quadrati!
+Se ti addormenti guardando le soffici nuvole e le stelle colorate, farai senz'altro dei sogni d'oro.
+Un motivo a triangoli e rombi come quelli sul corpo di Liepard.
+Uno motivo stiloso con bonbon di mille colori.
+Figure al neon rotonde, triangolari e quadrate che risplendono anche nel buio più nero.
 
 
 Se l'accendi brilla come una stella cadente, creando tutt'intorno un'atmosfera magica.
@@ -3794,7 +3794,7 @@ CD musicale nº 40. Se hai un lettore, potrai ascoltare un brano maestoso.
 
 
 
-
+Un adesivo da attaccare ai muri o ai pavimenti. Prova a decorarci i luoghi più disparati.
 
 CD musicale nº 41. Se hai un lettore, potrai ascoltare un brano che evoca atmosfere grandiose.
 CD musicale nº 42. Se hai un lettore, potrai ascoltare un brano che evoca un'atmosfera unica.
@@ -3953,11 +3953,11 @@ Lente trasparente che conserva la sua nitidezza. Mettila in una cornice per deco
 
 
 
-
-
-
-
-
+Un set che ti permetterà di realizzare con facilità delle tende grandi.
+Un set che ti permetterà di realizzare con facilità magnifiche luci da studio fotografico.
+Un set che ti permetterà di realizzare con facilità magnifici divisori a listelli.
+Un set che ti permetterà di realizzare con facilità dei segnaposizione di varie dimensioni.
+Mettine tante in fila e appendici delle tende grandi per realizzare delle tende enormi.
 La prova che hai superato un compito per niente facile. Emana un bagliore dai riflessi grigiastri.
 La prova che hai superato un compito per niente facile. Emana un bagliore dai riflessi bluastri.
 La prova che hai superato un compito difficilissimo. Emana un bagliore dai riflessi arancioni.
@@ -3966,12 +3966,12 @@ La prova che hai superato un compito difficilissimo. Emana un bagliore dai rifle
 La prova che hai superato un compito difficilissimo. Emana un bagliore dai riflessi dorati.
 La prova che hai superato un compito praticamente impossibile. Emana un bagliore dai riflessi rossastri.
 La prova che hai superato un compito praticamente impossibile. Emana un bagliore dai riflessi verdastri.
+Mettine tante in fila e appendici delle tende semplici per realizzare delle tende enormi.
+Aggiorna il menu "Collezioni" del Pokédex, permettendoti di cercare gli oggetti.
 
-
-
-
-
-
+Palco ideale per scattare foto supertrendy. Qualche decorazione e via, pronti a posare insieme!
+Mettine tante in fila e appendici delle tende grandi per realizzare delle tende enormi.
+Mettine tante in fila e appendici delle tende semplici per realizzare delle tende enormi.
 
 
 Misterioso liquido contenuto in una bottiglia. Se lo bevi, la quantità massima di PP aumenta di poco.
@@ -4598,3 +4598,1403 @@ Se lo aggiudica chi vince più rapidamente il torneo di nasconditto. Mostralo a 
 Se lo aggiudica chi vince più rapidamente il torneo di nasconditto. Mostralo a tutti per vantartene!
 Se lo aggiudica chi vince più rapidamente il torneo di nasconditto. Mostralo a tutti per vantartene!
 Se lo aggiudica chi vince più rapidamente il torneo di nasconditto. Mostralo a tutti per vantartene!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Un regalo che farà felice chiunque lo riceva, impacchettato con cura. Portalo a Delibird.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

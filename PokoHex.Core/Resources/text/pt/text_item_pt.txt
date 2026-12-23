@@ -47,7 +47,7 @@ pintura (retrato)
 pintura (natureza-morta)
 solo branco puro lamacento
 prancha de andaime de ferro
-
+óculos de olhos esbugalhados
 sementes de flores marinhas
 sementes de flores fofas
 sementes de palmeira
@@ -55,8 +55,8 @@ sementes de plantas quadradas
 
 sementes de tomate
 sementes de feijão
-
-
+óculos escuros
+fita
 sementes de trigo
 sementes de batata
 Fruta de Pecha
@@ -66,7 +66,7 @@ Fruta de Rawst
 Fruta de Aspear
 
 Fruta de Lum
-
+gravata-borboleta
 
 Sementes de Pecha
 
@@ -79,15 +79,15 @@ Refrigerante
 Café com Leite Moomoo
 Chá de Roserade
 Molho de Pimenta
+jabot
+coroa de flores laranja
+folha para a cabeça
+tiara do Pikachu
+fita de Sylveon
 
 
-
-
-
-
-
-
-
+chapéu da Equipe Rocket
+chapéu do Centro Pokémon
 lança-confetes
 Água fresca
 Pedaço de Estrela
@@ -95,7 +95,7 @@ diploma
 curry de festa
 kit de abrigo de folhas
 kit de cabana de folhas
-
+chapéu de turista
 
 Kit do Centro Pokémon do Ermo Ressequido
 Pena do arco-íris
@@ -125,8 +125,8 @@ Fragmento pokémetal
 Poeira Estelar
 fragmento Pokémetal raro
 papel
-
-
+bolsa de espírito familiar
+asas curativas
 cordas estranhas
 fragmento de armadura
 diário de alguém #3
@@ -149,10 +149,10 @@ Confissões do Hacker #6
 Diário do Professor #1
 pé de feijão maduro
 pé de tomate maduro
-
+asas pretas
 pé de batata maduro
 
-
+touca
 
 sementes de cerca viva elegante
 sementes de cerca viva elegante
@@ -397,7 +397,7 @@ sopa de algas marinhas
 Pão de Leppa
 hambúrguer de cogumelo
 
-
+gravata
 prato de festa
 divisória de casa (grande)
 pé de tomate seco
@@ -411,15 +411,15 @@ madeira serrada
 árvore seca de Rawst
 árvore seca de Aspear
 árvore seca de Lum
-
-
-
+coroa
+tiara
+cartola
 rocha áspera esculpida
 rocha marrom-clara esculpida
 rocha amarela esculpida
 rocha vermelha esculpida
 
-
+acessório de cabeça do professor
 enfeite de estrela para parede
 luminária de Jirachi
 tapete de estrela
@@ -488,11 +488,11 @@ sementes de flores do fundo do mar
 
 
 
+mossflower
+chapéu especial do chef
 
 
-
-
-
+aplique com mechas volumosas
 solo de cultivo
 broto de melancia
 pé de melancia florido
@@ -552,7 +552,7 @@ lanterna de abóbora
 torre de lanternas de abóbora
 poste de luz do Trevenant
 projetor de fumaça fantasmagórica
-
+capacete com lanterna
 balde de doces
 mesa enorme
 armário de Cofagrigus
@@ -568,30 +568,30 @@ telhado ondulado de quatro águas
 rincão de telhado ondulado
 enfeite luxuoso de telhado ondulado
 enfeite de telhado ondulado
+caixa de presente branca
+caixa de presente vermelha
+panela de festa com flocos de neve
+árvore decorada
+trenó
+toldo festivo
+meia de Natal
+presentes
+Stantler decorativo
+enfeite festivo de parede
+relógio de Delibird
+jukebox
+travessa especial
+lançador de fogos com contagem regressiva
+placa do Ditto
+toca-discos
+amostrador
+palco pequeno
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+refletor de teto
+lançador de bolhas
+lançador de fogo
+lançador de confetes
+balão do Ditto
 placa de supermercado
 placa de loja de presentes
 placa de restaurante
@@ -604,7 +604,7 @@ cápsula de portal
 rede
 placa suspensa
 poste transmissor de energia sem fio
-
+tiara de Vulpix
 
 poste com interruptor do transmissor de energia sem fio
 porta com tema oceânico
@@ -639,16 +639,16 @@ pôster de pôr do sol
 pôster de vida selvagem
 pôster de mar revolto
 pôster de chamas estrondosas
-
-
-
-
-
-
-
-
-
-
+balcão de parede
+banqueta de balcão
+vitrine de bolos
+vitrine de doces
+cardápio suspenso
+fonte de chocolate
+panquecas
+parfait de Buneary
+café latte
+máquina de café
 luminária de corrente
 planta de parede
 prateleira de loja
@@ -681,10 +681,10 @@ cerca de madeira
 Centro Pokémon da Bacia
 Torre do Relógio do Dewgong
 placa da loja de bicicletas
-
+bolo de festa
 placa com seta (direita)
-
-
+bolo de festa
+Coração Doce decorado
 azulejo brilhante e colorido
 parede em degradê (parte superior)
 parede em degradê (parte inferior)
@@ -701,8 +701,8 @@ bloco flutuante
 ladrilho retangular
 parede digital
 parede com detalhes de pedra
-
-
+tiara de Vulpix de Alola
+bolsa do Squirtle
 rocha azul
 rocha azul de caverna
 parede de duas cores
@@ -799,11 +799,11 @@ pé de tomate seco
 pé de trigo seco
 pé de feijão seco
 pé de batata seco
-
-
-
-
-
+bolsa do Trapinch
+tiara de Tauros
+chapéu vermelho
+chapéu de criança em idade pré-escolar
+toalha para a cabeça
 
 pé de tomate florido
 pé de tomate maduro
@@ -818,7 +818,7 @@ broto de batata
 pequena planta de trigo
 trigo maduro
 cogumelos brilhantes
-
+conjunto de casa de confeitaria
 vitamina de uva-do-mar
 vitamina de Leppa
 vitamina ardente
@@ -854,7 +854,7 @@ estampa dinâmica do Ditto
 
 
 
-
+kit de boutique de moda
 cerca de conchas
 mesa marinha
 cadeira marinha
@@ -863,12 +863,12 @@ baú marinho
 guarda-roupa marinho
 azulejo brilhante
 azulejo brilhante e colorido
-
-
-
-
-
-
+máscara misteriosa
+boné de três tranças
+máscara para os olhos do Ditto
+óculos de cientista
+óculos decorativos de férias
+babador de Pokébola
 Muda de árvore de Leppa
 
 Muda de árvore de Pecha
@@ -923,7 +923,7 @@ cerca-viva elegante, mas ressecada
 cerca-viva elegante, mas ressecada
 cerca-viva elegante, mas ressecada
 cerca-viva elegante, mas ressecada
-
+crachá de identificação
 azulejo colorido de escamas de peixe
 ladrilho retangular
 parede de metal
@@ -997,8 +997,8 @@ grama das alturas seca
 painel de vidro horizontal
 vidraça de janela (inclinada)
 painel de vidro (inclinado)
-
-
+óculos de festa
+carteira do Gimmighoul
 solo comum
 grama do campo
 
@@ -1010,13 +1010,13 @@ rocha branca
 rocha preta
 areia comum
 
-
+máscara de mergulho
 rochedo vermelho
-
-
-
+adereço de cabeça em forma de lua crescente
+bolsa de boneco substituto
+medalha
 água termal
-
+crachá com cordão
 cinzas vulcânicas
 
 solo comum infértil
@@ -1026,7 +1026,7 @@ rocha de lava
 rocha marrom clara
 rochedo vermelho
 rocha de penhasco preta
-
+óculos de fantasia
 parede elegante (parte inferior)
 parede elegante (parte do meio)
 parede elegante (parte superior)
@@ -1043,7 +1043,7 @@ rocha de penhasco preta com manchas
 parede de madeira
 parede enferrujada
 piso de pedra elegante
-
+bolsa da Equipe Rocket
 piso de madeira
 solo de cultivo
 solo de cultivo
@@ -1061,7 +1061,7 @@ piso de madeira
 ladrilho de escamas
 parede de paralelelepípedos
 tapete de tatami
-
+chapéu de espírito familiar nº 1
 ladrilhos de mosaico danificados
 piso de pedra danificado
 telha quadrada danificada
@@ -1181,7 +1181,7 @@ rocha de penhasco das Terras Celestes com manchas
 areia das Terras Celestes
 piso hexagonal
 cubo de sucata
-
+chapéu de espírito familiar nº 2
 pilar de árvore fofinha
 piso de grama
 tapete de feltro
@@ -1216,36 +1216,36 @@ flores da costa do mar
 flores fofas
 concha marinha
 fragmentos de vidro do mar
-
+fita xadrez
 caule de cenoura fresco
 madeira trazida pela água
 lentilha-d'água
 lentilha-d'água florida
 
+fita listrada
+gravata-borboleta de bolinhas
+babador xadrez
 
-
-
-
-
+coroa de flores azuis
 árvore pontuda
 pequena árvore pontiaguda
 toco de árvore pontuda
 árvore pontiaguda seca
-
-
+coroa de flores vermelhas
+coroa de flores roxas
 grande palmeira
 pequena palmeira
 toco de palmeira
 Árvore de Leppa
 
 Toco de árvore de Leppa
-
+coroa de flores
 árvore de Leppa seca
 brotos verde-amarelados
 brotos verdejantes
 brotos azul-esverdeados
-
-
+touca xadrez
+gravata listrada
 
 estrada marcada (vertical)
 madeira usada
@@ -1263,17 +1263,17 @@ bacia de água
 Fonte de Horsea
 Amuleto climático de Castform
 
-
+cartola listrada
 
 
 
 
 Boneco de Clefairy
 cataventos
-
-
+gangorra de tronco
+máscara do Wobbuffet
 blocos de brinquedos
-
+babador do Ditto
 luz de rua dupla
 
 tocha
@@ -1314,8 +1314,8 @@ brotos azul-esverdeados ressecados
 
 
 
-
-
+coroa dourada
+tiara dourada
 
 
 rocha da força
@@ -1649,7 +1649,7 @@ cama industrial
 cadeira industrial
 banco industrial
 mesa industrial
-
+prateleira industrial
 cama de arte pop
 cadeira de pop art
 sofá de arte pop
@@ -1791,7 +1791,7 @@ toalheiro
 exaustor grande
 cone de trânsito
 tubos de ferro
-
+Dica de Habitat #1
 monitor de parede
 banquinho elegante
 porta-lápis
@@ -1801,7 +1801,7 @@ porta rústica
 bica de fonte termal
 papel usado
 Leitor de CD
-
+Dica de Habitat #1
 tapete de vime
 tapete macio
 tapete de renda
@@ -1819,7 +1819,7 @@ andaime de ferro
 
 pizza
 batatas fritas
-
+Dica de Habitat #1
 Sementes de Leppa
 
 
@@ -1845,7 +1845,7 @@ impressora
 persiana
 leitor de cartões
 arroz com curry
-
+estampa de corações em tons pastel
 interruptor de transmissão de energia sem fio
 mini gerador
 canhão
@@ -1950,7 +1950,7 @@ ardósia misteriosa
 ardósia misteriosa
 ardósia misteriosa
 ardósia misteriosa
-
+estampa de coração
 tubo de ferro (horizontal)
 tubo de ferro (curva para baixo)
 tubo de ferro (cruz vertical)
@@ -1962,10 +1962,10 @@ tubo de ferro (T para baixo)
 tubo de ferro (curva horizontal)
 tubo de ferro (T horizontal)
 tubo de ferro (cruz horizontal)
-
-
-
-
+estampa da Equipe Rocket
+estampa quadrada do Ditto
+estampa de céu de conto de fadas
+estampa do Liepard
 ornamento de telhado de telhas
 telhado plano de telhas
 Enfeite de Magikarp
@@ -1982,7 +1982,7 @@ telhado plano de tenda
 telhado inclinado da tenda
 telhado de quatro águas de tenda
 calha de telhado de tenda
-
+estampa de doces
 banco de tronco
 borda de tijolos (linha)
 borda de tijolos (peça única)
@@ -1991,7 +1991,7 @@ pilha de livros
 Poeira Estelar
 
 
-
+torrada doce decorada
 
 jornal sujo
 livro sujo
@@ -2000,7 +2000,7 @@ carta suja
 papéis sujos
 tablet sujo
 celular sujo
-
+geleia especial do Smearguru
 telhado ondulado plano
 Tapete de Slowpoke
 Tapete de Charizard
@@ -2108,17 +2108,17 @@ Capacho de Poké Bola
 polia
 fio
 brinquedos de areia
-
-
+drone
+palco para fotos B
 fragmentos de metal
 rocha fundida resfriada
 barreira arqueada (padrão de folha)
 
 
 
-
-
-
+cama doce
+sofá doce
+luminária doce
 
 lava
 fruta machucada
@@ -2148,11 +2148,11 @@ pôster de vida selvagem
 pôster de mar revolto
 pôster de chamas estrondosas
 máquina de bolhas
-
-
-
-
-
+Presente de Fennekin
+Presente de Braixen
+Presente de Delphox
+assento doce
+mesa doce
 monte de areia
 assento de concha
 conjunto de receitas de parede em degradê
@@ -2195,7 +2195,7 @@ Notas de Pesquisa (Integrante A)
 Notas de Pesquisa nº 1 (Integrante B)
 Notas de Pesquisa nº 2 (Integrante B)
 Galáxia Mensal (Resultados da Pesquisa)
-
+monitor de parede enorme
 
 Presente de Jirachi
 presente de Shellder
@@ -2259,24 +2259,24 @@ presente de Bruxish
 presente de Wimpod
 presente de Golisopod
 presente de Pincurchin
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Presente de Swirlix
+Presente de Slurpuff
+Presente de Caterpie
+Presente de Metapod
+Presente de Butterfree
+Presente de Doduo
+Presente de Dodrio
+Presente de Snubbull
+Presente de Granbull
+Presente de Skitty
+Presente de Delcatty
+Presente de Turtwig
+Presente de Grotle
+Presente de Torterra
+Presente de Cresselia
+Presente de Petilil
+Presente de Lilligant
+Presente de Milcery
 ♪ O Mar
 ♪ Cidade de Violet
 ♪ Mergulho
@@ -2287,8 +2287,8 @@ presente de Pincurchin
 ♪ Stow-on-Side
 ♪ Cascarrafa
 ♪ Hotel Z
-
-
+monitor de parede alto
+provador
 estampa de Ditto transformado
 parede estilosa
 parede antiga
@@ -2337,17 +2337,17 @@ Bola de Mergulho decorativa
 Bola Tela decorativa
 Bola Isca decorativa
 rocha azul esculpida
-
+expositor de acessórios
 Fruta de Leppa
 
-
-
-
-
-
-
-
-
+monitor de parede enorme
+monitor de parede alto
+provador
+expositor de acessórios
+arara de roupas
+prateleira de parede
+refletor de estúdio (tripé)
+refletor de estúdio (haste)
 conjunto de receitas de pilar de madeira
 conjunto de receitas de parede de tijolo
 conjunto de receitas de pilares de pedra
@@ -2387,17 +2387,17 @@ conjunto de receitas de papel de parede resistente
 conjunto de receitas de papel de parede metálico
 conjunto de receitas de papel de parede moderno
 conjunto de receitas de estradas sinalizadas
-
-
-
-
-
-
-
-
-
-
-
+refletor de estúdio (lâmpada)
+painel de fotos com recortes
+adesivo do Gengar
+adesivo do Pikachu
+adesivo do Psyduck
+adesivo do Slowpoke
+adesivo do Meowth
+adesivo do Porygon
+adesivo de coração
+adesivo de estrela
+adesivo de brilho
 
 
 
@@ -2450,6 +2450,14 @@ rocha amarela esculpida
 rocha vermelha esculpida
 rocha branca esculpida
 divisória de casa (grande)
+adesivo de ponto de interrogação
+adesivo de ponto de exclamação
+adesivo de flor
+adesivo do Drifloon
+adesivo do Hyper Beam
+
+marcador de posição grande
+marcador de posição
 
 
 
@@ -2472,33 +2480,25 @@ divisória de casa (grande)
 
 
 
+coração luminoso
+balões superespetaculares
+futon
+flores adoráveis
+flores adoráveis
+flores adoráveis
+flores adoráveis
+flores adoráveis
+sementes de flores adoráveis
+sementes de flores adoráveis
+sementes de flores adoráveis
+sementes de flores adoráveis
+sementes de flores adoráveis
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+boneco de Butterfree
+conjunto de trem de brinquedo
+buzina de apertar
+dado macio
 Presente de Farfetch’d
 Presente de Cubone
 Presente de Marowak
@@ -2536,18 +2536,18 @@ detritos de pedra
 detritos de metal
 madeira quebrada
 
+arara de roupas
 
 
 
 
 
 
-
-
+prateleira de parede
 fragmentos de pedra
-
-
-
+refletor de estúdio (tripé)
+refletor de estúdio (haste)
+refletor de estúdio (lâmpada)
 
 flores silvestres
 flores silvestres
@@ -2576,7 +2576,7 @@ cerca viva saudável
 cerca viva saudável
 cerca viva saudável
 cerca viva saudável
-
+marcador de posição grande
 
 Poké Bola decorativa
 Grande Bola decorativa
@@ -2593,11 +2593,11 @@ estampa de corais agrupados
 estampa de corais coloridos
 estampa dinâmica do Ditto
 estampa do Ditto com os braços abertos
-
-
-
-
-
+♪ Cidade de Slateport
+♪ Cidade de Hearthome (dia)
+♪ Salão de Concursos
+♪ Filmagem em andamento nos Estúdios Pokéstar!
+♪ Presilhas de cabelo
 Centro Pokémon do Ermo Ressequido
 Centro Pokémon da Cordilheira
 Centro Pokémon da Praia
@@ -2638,26 +2638,26 @@ Fonte de Pikachu
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+cama doce
+sofá doce
+luminária doce
+assento doce
+mesa doce
+expositor de fotos de parede
+relíquia estilosa perdida de tamanho grande
+estojo de acessórios
+palco para fotos A
+dippy Cramorant
+incenso de Poliwag
+Torterra bonsai
+mochila escolar
+brinquedo Poké
+caixa mágica
+arte com balões
+televisão retrô
+cortina grande (lado direito)
+cortina grande (lado esquerdo)
+máquina de fumaça
 ladrilho de pedra
 parede de madeira
 piso de pedra elegante
@@ -2741,16 +2741,16 @@ estampa de flores
 estampa de estrelas
 estampa de curry
 estampa de Ditto transformado
-
-
-
-
-
-
-
-
-
-
+enfeite de parede de correntes de papel
+grand piano
+estante divisória
+divisória
+pilha de camisas
+marcador de posição
+coração luminoso
+balões superespetaculares
+futon
+conjunto de trem de brinquedo
 cartaz de balão
 cartaz do luar
 cartaz de bebidas
@@ -2792,13 +2792,13 @@ parede do Centro Pokémon (parte superior)
 parede do Centro Pokémon (parte central)
 parede do Centro Pokémon (parte inferior)
 Detector de Itens
-
-
-
-
-
-
-
+buzina de apertar
+dado macio
+expositor de fotos de parede
+estojo de acessórios
+estampa pop neon
+mochila escolar
+brinquedo Poké
 balão de tinta (branco)
 balão de tinta (vermelho)
 balão de tinta (amarelo)
@@ -2905,11 +2905,11 @@ kit de cabana de areia
 kit de chalé de areia
 kit de casa de areia
 Kit do Centro Pokémon da Praia
-
+caixa mágica
 kit de moinho de vento
 kit roda d'água
 kit de fornalha
-
+arte com balões
 Kit de fonte Pikachu
 
 
@@ -2922,11 +2922,11 @@ kit de abrigo urbano
 kit de cabana urbana
 kit de chalé urbano
 kit de casa urbana
-
+televisão retrô
 kit de parque relaxante
 kit de chalé rosa
-
-
+cortina grande (lado direito)
+cortina grande (lado esquerdo)
 kit de prédio das Terras Celestes (2 andares)
 kit de prédio das Terras Celestes (3 andares)
 kit de prédio das Terras Celestes (4 andares)
@@ -2943,6 +2943,9 @@ Kit do Poké Mart
 kit mural misterioso
 kit estação de carregamento
 kit de cabana laranja
+máquina de fumaça
+enfeite de parede de correntes de papel
+grand piano
 
 
 
@@ -2989,16 +2992,13 @@ kit de cabana laranja
 
 
 
+estante divisória
+divisória
+pilha de camisas
 
-
-
-
-
-
-
-
-
-
+mel
+estampa de corações em tons pastel
+estampa de coração
 pilar de árvore fofinha
 piso de grama
 parede de madeira clara
@@ -3011,7 +3011,7 @@ parede de ouro
 parede elegante de ouro
 parede de céu estrelado
 parede de cristal
-
+estampa da Equipe Rocket
 parede de ferro
 parede de ferro elegante
 parede de bronze
@@ -3229,7 +3229,7 @@ tronco em pé
 tocha
 poste de luz em forma de cogumelo
 cataventos
-
+gangorra de tronco
 
 placa
 escada de madeira
@@ -3394,7 +3394,7 @@ cama industrial
 cadeira industrial
 banco industrial
 mesa industrial
-
+prateleira industrial
 cadeira de escritório
 mesa de escritório
 gabinete de escritório
@@ -3572,21 +3572,21 @@ braseiro
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+estampa quadrada do Ditto
+estampa de céu de conto de fadas
+estampa do Liepard
+estampa de doces
+estampa pop neon
+estampa de corações em tons pastel
+estampa de coração
+estampa da Equipe Rocket
+estampa quadrada do Ditto
+estampa de céu de conto de fadas
+estampa do Liepard
+estampa de doces
+estampa pop neon
+adesivo de coração
+adesivo de estrela
 luminária de meteoros
 
 
@@ -3789,13 +3789,13 @@ Dica de Habitat #1
 ♪ Batalha! (Líder de Ginásio) 1
 ♪ Aldeia Jubilife
 ♪ Província do Sul
-
-
-
-
-
-
-
+adesivo de brilho
+adesivo de ponto de interrogação
+adesivo de ponto de exclamação
+adesivo de flor
+adesivo do Hyper Beam
+adesivo do Gengar
+adesivo do Pikachu
 ♪ A Academia
 ♪ Área Zero
 ♪ Batalha! (Líder de Ginásio) 2
@@ -3948,16 +3948,16 @@ Serviço de quarto
 Alvo Circular
 Amuleto Transparente
 Lente de zoom
-
-
-
-
-
-
-
-
-
-
+adesivo do Psyduck
+adesivo do Slowpoke
+adesivo do Meowth
+adesivo do Porygon
+adesivo do Drifloon
+conjunto de receitas para cortina grande
+conjunto de receitas para refletores de estúdio
+conjunto de receitas para divisória
+conjunto de receitas para marcador de posição
+varão da cortina grande
 Insígnia Rochosa
 Emblema de Cascata
 Emblema trovejante
@@ -3966,12 +3966,12 @@ Insígnia da Alma
 Insígnia Pantanosa
 Insígnia Vulcânica
 Emblema "Terra"
+varão da cortina simples
+melhoria para busca de itens
 
-
-
-
-
-
+palco para fotos A
+varão da cortina grande
+varão da cortina simples
 
 
 Aumento de PP
@@ -4124,7 +4124,7 @@ Presente de Misdreavus
 Presente de Steelix
 Presente de Scizor
 Presente de Heracross
-
+Presente de Delibird
 Presente de Porygon2
 Presente de Tyrogue
 Presente de Hitmontop
@@ -4598,3 +4598,1403 @@ troféu de esconde-esconde
 troféu de esconde-esconde
 troféu de esconde-esconde
 troféu de esconde-esconde
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Revista mensal de treinamento super na TV nº 10
+Passeio por Lumiose (Vol. 35)
+Estúdio de Estilo de Vida (Vol. 14)
+Fofocas do Beco (edição de julho)
+PokéWeek (Edição 237)
+Estilo de Kanto (Edição de abril)
+Estilo de Paldea (Vol. 20)
+Voltagem Mensal (Edição de maio)
+Revista Mensal dos Líderes de Ginásio (Edição especial)
+
+Seus métodos para aliviar o estresse
+Drifloon e eu
+Procuram-se integrantes para a banda
+PokéQuiz! Pergunta 53
+Notícias de Hearthome
+Diário da Tara
+Anotações sobre Pokémon
+Diário de uma pessoa recém-contratada
+Teste de personalidade superpreciso!
+Programação de TV: 1º de outubro
+Dupla popular (matéria especial)
+Ideias para a letra de uma nova canção
+Passe adiante!
+Diário de alguém distante A
+Diário de alguém distante B
+Diário de alguém distante C
+Diário de alguém distante D
+Diário de alguém distante E
+palco para fotos B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+caixa de presente branca
+caixa de presente vermelha
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+estampa de corações em tons pastel
+estampa de coração
+estampa da Equipe Rocket
+estampa quadrada do Ditto
+estampa de céu de conto de fadas
+estampa do Liepard
+estampa de doces
+estampa pop neon
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

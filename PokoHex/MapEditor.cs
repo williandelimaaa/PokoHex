@@ -158,7 +158,7 @@ public partial class MapEditor : UserControl
         }
         else
         {
-            var choices = MapPartInfo.All.ToArray().Where(z => z.CanEdit || z.Value == part.Variation)
+            var choices = MapPartInfo.All.ToArray().Where(z => (z.CanEdit && (DazzlingItems.Enabled || !DazzlingItems.IsNew(z.ItemId))) || z.Value == part.Variation)
                 .Select(z => new ItemInfo(z.Value, GetItemName(z.ItemId))).OrderBy(z => z.Text).ThenBy(z => z.Value).ToArray();
             CB_Item.DataSource = choices;
             CB_Item.DisplayMember = nameof(ItemInfo.Display);

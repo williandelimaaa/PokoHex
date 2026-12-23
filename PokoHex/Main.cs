@@ -48,6 +48,7 @@ public partial class Main : Form
         };
         Splash.Report(85);
         Editor_Storage.BagChanged += (_, _) => LoadInventory();
+        Editor_Villagers.Status += text => L_Status.Text = text;
         Editor_Storage.BagTransferRequested += toBag => BagStorageTransfer(toBag);
         Editor_Storage.SendToBagRequested = BagReceiveItems;
         Editor_Favorites.FreeSlots = FavoritesFreeSlots;
@@ -418,6 +419,9 @@ public partial class Main : Form
     private void BindItems()
     {
         Loading = true;
+        // The items that came with 3.0.0 are only offered while a 3.0.0 save is open.
+        DazzlingItems.Enabled = SAV?.Common.Layout.HasDazzling == true;
+        Items = GameInfo.Strings.ItemDataSource;
         var list = Items.ToList();
         if (list.Count == 0)
             list.Add(new ItemInfo(0, "(Empty)"));
@@ -1389,8 +1393,8 @@ public partial class Main : Form
             + "\r\ngithub.com/berichan/PokoHex  (GPL-3.0)"
             + "\r\n\r\n" + Loc.T("Portuguese (Brazil) item and text names: fan translation by LucianoNeo:")
             + "\r\ngithub.com/LucianoNeo/pokemon-pokopia-pt-br"
-            + "\r\n\r\n" + Loc.T("Favorites of the Pokémon: data from PokopiaDex (pokopiadex.com).")
-            + "\r\n\r\n" + Loc.T("Flag names, quests, Human Records and Ancient Artifacts data: Pokopia-Editor by cycalo (GPL-3.0):")
+            + "\r\n\r\n" + Loc.T("Favorites of the Pokémon, item and habitat pictures: PokopiaDex (pokopiadex.com). Some menu pictures: Bulbagarden Archives.")
+            + "\r\n\r\n" + Loc.T("Flag names, quests, Human Records, Ancient Artifacts, the 3.0.0 save layout and the resident accessories: Pokopia-Editor by cycalo (GPL-3.0):")
             + "\r\ngithub.com/cycalo/Pokopia-Editor"
             + "\r\n" + Loc.T("Quest names: MrGrangerplays. Early save research: cippy-9.")
             + "\r\n\r\n" + Loc.T("Pokopia is a game by Nintendo / Game Freak / Koei Tecmo / The Pokémon Company. This is an unofficial tool.");
@@ -1613,9 +1617,9 @@ public partial class Main : Form
     private void ShowUnsupportedVersion(UnsupportedSaveVersionException ex)
     {
         var text = ex.IsNewer
-            ? Loc.T("This save looks like it was made by a newer version of the game (such as 3.0.0), which PokoHex does not support yet.")
+            ? Loc.T("This save looks like it was made by a newer version of the game, which PokoHex does not support yet.")
             : Loc.T("This save was made by a game version that PokoHex does not recognize.");
-        text += "\r\n\r\n" + Loc.T("The save was not opened and nothing was changed. PokoHex can edit saves from game version 2.0.1 (and 1.0.4).");
+        text += "\r\n\r\n" + Loc.T("The save was not opened and nothing was changed. PokoHex can edit saves from game versions 3.0.0 and 2.0.1 (and 1.0.4).");
         text += "\r\n\r\n" + Loc.F("Save version number found in the file: 0x{0:X8}", ex.Version);
         text += "\r\n\r\n" + Loc.T("Do not edit this save with this PokoHex: a wrong layout could corrupt it. Keep your own backup and wait for an update.");
         MessageBox.Show(this, text, Loc.T("Save version not supported"), MessageBoxButtons.OK, MessageBoxIcon.Warning);

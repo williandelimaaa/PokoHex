@@ -10,17 +10,27 @@ public static class CatalogueInfo
     private static readonly ushort[] Cooking = ResourceUtil.GetBinaryResourceAsUshort("catalogue_cooking.bin");
     private static readonly ushort[] Residents = ResourceUtil.GetBinaryResourceAsUshort("catalogue_residents.bin");
 
+    /// <summary>Pokédex slots added by the 3.0.0 update; they are hidden while a save from an older version is open.</summary>
+    /// <summary>The first habitat number added by the 3.0.0 update (they are hidden while a save from an older version is open).</summary>
+    public const int FirstNewHabitat = 318;
+
+    private static readonly System.Collections.Generic.HashSet<int> NewRecipes = [.. ResourceUtil.GetDataLines("dazzling_recipes").Select(z => int.TryParse(z.Trim(), out var n) ? n : 0).Where(z => z > 0)];
+
+    private static bool IsNewDexSlot(int index) => index == 129 || index is 413 or 414 || index is >= 420 and <= 439;
+
     public static bool IsPublic(CatalogueType type, int index)
     {
         if (index <= 0)
+            return false;
+        if (type == CatalogueType.Pokedex && IsNewDexSlot(index) && !DazzlingItems.Enabled)
             return false;
         var strings = GameInfo.GetStrings(GameLanguage.DefaultLanguage);
         return type switch
         {
             CatalogueType.Pokedex => index < DexRows.Length && DexRows[index] != ushort.MaxValue && strings.dexlist[index].Length != 0,
-            CatalogueType.Habitats => index < strings.habitatlist.Length && strings.habitatlist[index].Length != 0,
-            CatalogueType.Crafting => index < Recipes.Length && Recipes[index] != 0 && Recipes[index] < strings.itemlist.Length && strings.itemlist[Recipes[index]].Length != 0,
-            CatalogueType.Cooking => Cooking.Contains((ushort)index) && index < strings.itemlist.Length && strings.itemlist[index].Length != 0,
+            CatalogueType.Habitats => index < strings.habitatlist.Length && strings.habitatlist[index].Length != 0 && (index < FirstNewHabitat || DazzlingItems.Enabled),
+            CatalogueType.Crafting => index < Recipes.Length && Recipes[index] != 0 && Recipes[index] < strings.itemlist.Length && strings.itemlist[Recipes[index]].Length != 0 && (DazzlingItems.Enabled || !NewRecipes.Contains(index)),
+            CatalogueType.Cooking => Cooking.Contains((ushort)index) && index < strings.itemlist.Length && strings.itemlist[index].Length != 0 && (DazzlingItems.Enabled || !DazzlingItems.IsNew(index)),
             _ => false,
         };
     }

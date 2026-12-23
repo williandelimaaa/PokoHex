@@ -17,7 +17,7 @@ public static class CatalogueSprite
     private static Image? GetHabitat(int index)
     {
         if (HabitatPictures.TryGetValue(index, out var cached))
-            return cached ?? Habitat;
+            return cached ?? FallbackHabitat(index);
         Image? picture = null;
         try
         {
@@ -33,8 +33,11 @@ public static class CatalogueSprite
             picture = null;
         }
         HabitatPictures[index] = picture;
-        return picture ?? Habitat;
+        return picture ?? FallbackHabitat(index);
     }
+
+    /// <summary>Habitats from the 3.0.0 update that have no picture show the Dazzling Decorations logo.</summary>
+    private static Image? FallbackHabitat(int index) => index >= CatalogueInfo.FirstNewHabitat ? ItemSprite.DazzlingLogo ?? Habitat : Habitat;
 
     public static Image? GetSprite(CatalogueType type, int index) => type switch
     {

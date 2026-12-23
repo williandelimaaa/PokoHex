@@ -13,7 +13,7 @@ public static class PhotoSprite
 
     public static Image? GetCamera() => GetSprite("photo_camera");
     public static Image? GetPlaceholder(bool unavailable = false) => GetSprite(unavailable ? "photo_unavailable" : "photo_empty");
-    public static Image? GetStyle(int index, bool filters = false) => PhotoStyleInfo.IsPublic(index, filters) ? GetSprite($"photo_{(filters ? "filter" : "frame")}_{index:D2}") : null;
+    public static Image? GetStyle(int index, bool filters = false) => PhotoStyleInfo.IsPublic(index, filters) ? GetSprite($"photo_{(filters ? "filter" : "frame")}_{index:D2}") ?? (!filters && DazzlingItems.IsNewPhotoFrame(index) ? ItemSprite.DazzlingLogo : null) : null;
 
     public static Image? GetFramePreview(int index)
     {

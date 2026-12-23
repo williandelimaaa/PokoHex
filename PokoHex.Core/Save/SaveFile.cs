@@ -25,6 +25,8 @@ public sealed class SaveFile
     public Wardrobe? Wardrobe { get; }
     public ExtraCollections? Collections { get; }
     public QuestLog? Quests { get; }
+    /// <summary>What the residents wear (3.0.0 saves only).</summary>
+    public ResidentAccessories? Accessories { get; }
     public bool IsEdited => !Data.AsSpan().SequenceEqual(OriginalData);
 
     private SaveFile(byte[] original, byte[] data, SaveLayout layout)
@@ -35,11 +37,13 @@ public sealed class SaveFile
         Layout = layout;
         Inventory = Enumerable.Range(0, layout.InventoryCount)
             .Select(i => new Item(Data.AsMemory(layout.InventoryOffset + (i * Item.SIZE), Item.SIZE),
-                layout.Version == SaveLayout.Version381.Version,
-                layout.ObtainedItemsOffset != 0 ? Data.AsMemory(layout.ObtainedItemsOffset, SaveLayout.ObtainedItemsCount) : default)).ToArray();
+                layout.PaintEditable,
+                layout.ObtainedItemsOffset != 0 ? Data.AsMemory(layout.ObtainedItemsOffset, layout.ObtainedItemsCount) : default)).ToArray();
         Villagers = Enumerable.Range(0, layout.VillagerCount)
             .Select(i => new Villager(i, Data.AsMemory(i * Villager.SIZE, Villager.SIZE),
                 Data.AsMemory(layout.VillagerHomeOffset + (i * VillagerHome.SIZE), VillagerHome.SIZE))).ToArray();
+        if (layout.AccessoriesOffset != 0 && layout.VillagerCount != 0)
+            Accessories = new ResidentAccessories(Data.AsMemory(layout.AccessoriesOffset, layout.VillagerCount * ResidentAccessories.Size), layout.VillagerCount);
         if (layout.FunctionFlagsOffset != 0)
             Flags = new FunctionFlags(Data.AsMemory(layout.FunctionFlagsOffset, FunctionFlags.SIZE));
         if (layout.PhotoHistoryOffset != 0)
@@ -53,23 +57,25 @@ public sealed class SaveFile
                 Data.AsMemory(layout.CookingOffset, Catalogue.CookingCount));
         if (layout.ObtainedItemsOffset != 0)
         {
-            var obtained = Data.AsMemory(layout.ObtainedItemsOffset, SaveLayout.ObtainedItemsCount);
+            var obtained = Data.AsMemory(layout.ObtainedItemsOffset, layout.ObtainedItemsCount);
+            // The outfit and hairstyle numbers stayed the same in 3.0.0 (2400-2429 and 2460-2476); the numbers around them
+            // became ordinary items (stickers, position markers...), which is why only the numbers of WardrobeInfo count.
             Wardrobe = new Wardrobe(obtained);
             Collections = new ExtraCollections(obtained, Data.AsMemory(layout.RecordsOffset, ExtraCollections.RecordCount),
                 Data.AsMemory(layout.ArtifactsOffset, ExtraCollections.ArtifactRows));
         }
         if (layout.PlayerAbilitiesOffset != 0)
-            Abilities = new PlayerAbilities(Data.AsMemory(layout.PlayerAbilitiesOffset, PlayerAbilities.SIZE),
-                Data.AsMemory(layout.FunctionFlagsOffset, FunctionFlags.SIZE));
+            Abilities = new PlayerAbilities(Data.AsMemory(layout.PlayerAbilitiesOffset, PlayerAbilities.GetSize(layout.ReactionCount)),
+                Data.AsMemory(layout.FunctionFlagsOffset, FunctionFlags.SIZE), layout.ReactionCount);
         if (layout.QuestsOffset != 0)
-            Quests = new QuestLog(Data.AsMemory(layout.QuestsOffset, layout.QuestsBubblyOffset - layout.QuestsOffset + (2 * 201)),
-                layout.QuestsOffset, layout.QuestsBubblyOffset, Flags, Abilities, Data.AsMemory(layout.RecipeOffset, Catalogue.RecipeCount * Catalogue.RecipeSize));
+            Quests = new QuestLog(Data.AsMemory(layout.QuestsOffset, (layout.QuestsDazzlingOffset != 0 ? layout.QuestsDazzlingOffset : layout.QuestsBubblyOffset) - layout.QuestsOffset + (2 * 201)),
+                layout.QuestsOffset, layout.QuestsBubblyOffset, layout.QuestsDazzlingOffset, layout.QuestCount, Flags, Abilities, Data.AsMemory(layout.RecipeOffset, Catalogue.RecipeCount * Catalogue.RecipeSize));
     }
 
     /// <summary>Marks an item as obtained in the Collection, like the game does for the first copy of an item.</summary>
     public void MarkObtained(ushort itemId)
     {
-        if (Layout.ObtainedItemsOffset == 0 || itemId == 0 || itemId >= SaveLayout.ObtainedItemsCount)
+        if (Layout.ObtainedItemsOffset == 0 || itemId == 0 || itemId >= Layout.ObtainedItemsCount)
             return;
         if (Data[Layout.ObtainedItemsOffset + itemId] == 0)
             Data[Layout.ObtainedItemsOffset + itemId] = 0x43;

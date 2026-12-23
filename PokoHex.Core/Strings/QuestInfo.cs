@@ -82,7 +82,7 @@ public static class QuestInfo
     }
 
     /// <summary>The quest numbers that exist in a 2.0.x save (1 to 1000) and are in the game's quest table.</summary>
-    public static IEnumerable<int> GetIds() => Rows.Keys.Where(z => z is >= 1 and < SaveLayout.QuestCount).Order();
+    public static IEnumerable<int> GetIds() => Rows.Keys.Where(z => z is >= 1 and < SaveLayout.MaxQuestCount).Order();
 
     public static string GetName(int id) => Rows.TryGetValue(id, out var row) && !string.IsNullOrEmpty(row.Title) ? row.Title
         : MappedNames.TryGetValue(id, out var name) ? name : string.Empty;

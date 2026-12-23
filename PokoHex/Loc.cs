@@ -928,9 +928,9 @@ public static class Loc
         ["Every one of the {0} is already marked."] = "Todos os itens de “{0}” já estão marcados.",
         ["Marked {0} {1} as seen."] = "Marcados {0} de “{1}” como vistos.",
         // Aviso de save de versão não suportada
-        ["This save looks like it was made by a newer version of the game (such as 3.0.0), which PokoHex does not support yet."] = "Este save parece ter sido feito por uma versão mais nova do jogo (como a 3.0.0), que o PokoHex ainda não suporta.",
+        ["This save looks like it was made by a newer version of the game, which PokoHex does not support yet."] = "Este save parece ter sido feito por uma versão mais nova do jogo, que o PokoHex ainda não suporta.",
         ["This save was made by a game version that PokoHex does not recognize."] = "Este save foi feito por uma versão do jogo que o PokoHex não reconhece.",
-        ["The save was not opened and nothing was changed. PokoHex can edit saves from game version 2.0.1 (and 1.0.4)."] = "O save não foi aberto e nada foi alterado. O PokoHex edita saves da versão 2.0.1 do jogo (e da 1.0.4).",
+        ["The save was not opened and nothing was changed. PokoHex can edit saves from game versions 3.0.0 and 2.0.1 (and 1.0.4)."] = "O save não foi aberto e nada foi alterado. O PokoHex edita saves das versões 3.0.0 e 2.0.1 do jogo (e da 1.0.4).",
         ["Save version number found in the file: 0x{0:X8}"] = "Número de versão encontrado no arquivo do save: 0x{0:X8}",
         ["Do not edit this save with this PokoHex: a wrong layout could corrupt it. Keep your own backup and wait for an update."] = "Não edite este save com este PokoHex: um formato errado pode corromper o save. Guarde seu backup e espere uma atualização.",
         ["Save version not supported"] = "Versão do save não suportada",
@@ -957,5 +957,36 @@ public static class Loc
         ["Shift + drag draws a square to select several slots; Ctrl + click picks them one by one"] = "Shift + arrastar desenha um quadrado para selecionar vários slots; Ctrl + clicar escolhe um por um",
         ["With two or more slots selected, the side panel offers color, amount, copy, cut, duplicate, clear and sending to the other tab"] = "Com dois ou mais slots selecionados, o painel da direita oferece cor, quantidade, copiar, recortar, duplicar, limpar e mandar para a outra aba",
         ["Ctrl+B copies the bag slot into the storage slot; Ctrl+Shift+B does the opposite"] = "Ctrl+B copia o slot da bolsa para o slot do armazenamento; Ctrl+Shift+B faz o contrário",
+        // Favoritos: origem dos Pokémon do Dazzling Decorations
+        ["Dazzling"] = "Dazzling",
+        // Resident accessories (3.0.0)
+        ["Accessories..."] = "Acessórios...",
+        ["Cancel"] = "Cancelar",
+        ["Take all off"] = "Tirar tudo",
+        ["(Nothing)"] = "(Nada)",
+        ["{0}: accessories"] = "{0}: acessórios",
+        ["Experimental: where this is kept in the save was found by another project and has not been tested in the game yet. Make a backup first."] = "Experimental: o lugar onde isso fica no save foi descoberto por outro projeto e ainda não foi testado no jogo. Faça um backup antes.",
+        ["Pokémon Center"] = "Centro Pokémon",
+        // credits (3.0.0)
+        ["Favorites of the Pokémon, item and habitat pictures: PokopiaDex (pokopiadex.com). Some menu pictures: Bulbagarden Archives."] = "Favoritos dos Pokémon, imagens de itens e de habitats: PokopiaDex (pokopiadex.com). Algumas imagens de menu: Bulbagarden Archives.",
+        ["Flag names, quests, Human Records, Ancient Artifacts, the 3.0.0 save layout and the resident accessories: Pokopia-Editor by cycalo (GPL-3.0):"] = "Nomes das flags, missões, Registros Humanos, Artefatos Antigos, o formato do save 3.0.0 e os acessórios dos moradores: Pokopia-Editor, de cycalo (GPL-3.0):",
+        // OK button
+        ["OK"] = "OK",
+        // Origin filter
+        ["All origins"] = "Todas as origens",
+        ["Base game"] = "Jogo base",
+        ["Bubbly Basin"] = "Bubbly Basin",
+        ["Dazzling Decorations"] = "Dazzling Decorations",
+        // Accessories: copy, paste, remove
+        ["Remove"] = "Remover",
+        ["{0} wears nothing, so an empty set was copied."] = "{0} não usa nada, então foi copiado um conjunto vazio.",
+        ["Copied the accessories of {0} ({1})."] = "Acessórios de {0} copiados ({1}).",
+        ["Copy the accessories of a resident first."] = "Copie antes os acessórios de um morador.",
+        ["Nothing changed: the accessories were already like that."] = "Nada mudou: os acessórios já estavam assim.",
+        ["Accessories pasted: {0} place(s) changed in {1} resident(s)."] = "Acessórios colados: {0} lugar(es) alterado(s) em {1} morador(es).",
+        ["Nothing changed: the chosen residents wear nothing."] = "Nada mudou: os moradores escolhidos não usam nada.",
+        ["Accessories removed: {0} place(s) changed in {1} resident(s)."] = "Acessórios removidos: {0} lugar(es) alterado(s) em {1} morador(es).",
+        // Moradores: aviso dos acessórios
+        ["Experimental: some accessories may not fit every Pokémon, and this was not fully tested in the game. Back up your save first."] = "Experimental: alguns acessórios podem não se encaixar em todos os Pokémon, e isso não foi totalmente testado no jogo. Faça backup do save antes.",
     };
 }

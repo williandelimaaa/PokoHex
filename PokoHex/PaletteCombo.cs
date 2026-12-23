@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Linq;
 using System.Windows.Forms;
 using PokoHex.Core;
 
@@ -44,7 +45,8 @@ internal static class PaletteIcons
         }
         else if (value is > 0 and <= ItemPaintInfo.ColorCount)
         {
-            g.FillRectangle(Brushes.Gainsboro, room);
+            // Only the paint itself on white: no gray square around it (the grid of the palette already draws the lines).
+            g.FillRectangle(Brushes.White, room);
             var image = PaintSprite.GetColor(value);
             if (image != null)
             {
@@ -59,7 +61,8 @@ internal static class PaletteIcons
             using var pen = new Pen(Color.Gray);
             g.DrawLine(pen, room.Left + 4, room.Bottom - 5, room.Right - 5, room.Top + 4);
         }
-        g.DrawRectangle(Pens.Gray, room.X, room.Y, room.Width - 1, room.Height - 1);
+        if (all)
+            g.DrawRectangle(Pens.Gray, room.X, room.Y, room.Width - 1, room.Height - 1);
         if (!enabled)
         {
             using var veil = new SolidBrush(Color.FromArgb(150, SystemColors.Control));
@@ -158,11 +161,27 @@ public sealed class PaletteCombo : ComboBox
         var cell = S(46);
         var margin = S(2);
         var icon = S(38);
-        var columns = Items.Count > 24 ? 7 : 6;
-        var rows = (Items.Count + columns - 1) / columns;
+        // The choices that are not a paint ("Original", "No change") go in wide strips at the top, with a word beside the picture.
+        // The paints (1-18) fill a grid with no empty place: the number of columns is one that divides their count evenly.
+        var specials = new System.Collections.Generic.List<int>();
+        var paints = new System.Collections.Generic.List<int>();
+        for (var i = 0; i < Items.Count; i++)
+            (Items[i] is ItemInfo { Value: > 0 and <= ItemPaintInfo.ColorCount } ? paints : specials).Add(i);
+        var columns = 6;
+        foreach (var candidate in new[] { 6, 5, 7, 8, 9, 4, 3 })
+        {
+            if (paints.Count % candidate == 0)
+            {
+                columns = candidate;
+                break;
+            }
+        }
+        var rows = (paints.Count + columns - 1) / columns;
+        var stripHeight = S(36);
         var inner = S(4);
         var width = (columns * (cell + (2 * margin))) + (2 * inner);
-        var height = (rows * (cell + (2 * margin))) + (2 * inner);
+        var height = (rows * (cell + (2 * margin))) + (specials.Count * (stripHeight + (2 * margin))) + (2 * inner);
+        var stripWidth = (columns * (cell + (2 * margin))) - (2 * margin);
 
         var form = new Form
         {
@@ -186,30 +205,27 @@ public sealed class PaletteCombo : ComboBox
         var tip = new ToolTip { InitialDelay = 120, ReshowDelay = 40, AutoPopDelay = 6000, ShowAlways = true };
         var images = new System.Collections.Generic.List<Bitmap>();
         Button? selected = null;
-        for (var i = 0; i < Items.Count; i++)
+        foreach (var i in specials.Concat(paints))
         {
             var index = i;
             var value = Items[i] is ItemInfo choice ? choice.Value : (ushort)0;
             var name = GetItemText(Items[i]);
-            var bitmap = new Bitmap(icon, icon);
+            var wide = specials.Contains(i);
+            var side = wide ? stripHeight - S(10) : icon;
+            var bitmap = new Bitmap(side, side);
             using (var g = Graphics.FromImage(bitmap))
-                PaletteIcons.Draw(g, new Rectangle(0, 0, icon, icon), value, all: false, enabled: true);
+                PaletteIcons.Draw(g, new Rectangle(0, 0, side, side), value, all: false, enabled: true);
             images.Add(bitmap);
             var current = i == SelectedIndex;
-            var button = new Button
+            var button = new PaletteTile
             {
-                Size = new Size(cell, cell),
+                Size = wide ? new Size(stripWidth, stripHeight) : new Size(cell, cell),
                 Margin = new Padding(margin),
-                FlatStyle = FlatStyle.Flat,
-                Image = bitmap,
-                ImageAlign = ContentAlignment.MiddleCenter,
-                UseVisualStyleBackColor = false,
-                BackColor = current ? SystemColors.Highlight : SystemColors.Window,
+                Picture = bitmap,
+                Caption = wide ? name : null,
+                Chosen = current,
                 AccessibleName = name,
             };
-            button.FlatAppearance.BorderSize = 1;
-            button.FlatAppearance.BorderColor = current ? SystemColors.Highlight : SystemColors.ControlLight;
-            button.FlatAppearance.MouseOverBackColor = SystemColors.ControlLight;
             tip.SetToolTip(button, name);
             button.Click += (_, _) =>
             {
@@ -252,5 +268,117 @@ public sealed class PaletteCombo : ComboBox
         form.Location = new Point(x, Math.Max(area.Top, y));
         Popup = form;
         form.Show(FindForm());
+    }
+}
+
+/// <summary>
+/// One choice of the palette, drawn like a tile of the item grid: a rounded card with a light border, a soft blue when the mouse is over it
+/// and a stronger blue with a thicker border for the color that is chosen. The paint is shown over it, on white.
+/// </summary>
+internal sealed class PaletteTile : Button
+{
+    private bool Over;
+
+    public Image? Picture { get; set; }
+    public bool Chosen { get; set; }
+
+    /// <summary>When set, the tile is a wide strip: the picture on the left and this text beside it (the letters shrink so none is cut).</summary>
+    public string? Caption { get; set; }
+
+    public PaletteTile()
+    {
+        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+        TabStop = true;
+    }
+
+    protected override void OnMouseEnter(EventArgs e)
+    {
+        Over = true;
+        Invalidate();
+        base.OnMouseEnter(e);
+    }
+
+    protected override void OnMouseLeave(EventArgs e)
+    {
+        Over = false;
+        Invalidate();
+        base.OnMouseLeave(e);
+    }
+
+    protected override void OnGotFocus(EventArgs e)
+    {
+        Invalidate();
+        base.OnGotFocus(e);
+    }
+
+    protected override void OnLostFocus(EventArgs e)
+    {
+        Invalidate();
+        base.OnLostFocus(e);
+    }
+
+    private static Color Mix(Color a, Color b, float amount) => Color.FromArgb(
+        (int)(a.R + ((b.R - a.R) * amount)), (int)(a.G + ((b.G - a.G) * amount)), (int)(a.B + ((b.B - a.B) * amount)));
+
+    private static GraphicsPath Rounded(Rectangle r, int radius)
+    {
+        var path = new GraphicsPath();
+        var d = radius * 2;
+        path.AddArc(r.X, r.Y, d, d, 180, 90);
+        path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+        path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+        path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+        path.CloseFigure();
+        return path;
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        g.Clear(SystemColors.Window);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        var fill = Chosen ? Mix(SystemColors.Window, SystemColors.Highlight, 0.34f)
+            : Over ? Mix(SystemColors.Window, SystemColors.Highlight, 0.16f)
+            : Mix(SystemColors.Window, SystemColors.ControlDark, 0.12f);
+        var line = Mix(SystemColors.Window, SystemColors.ControlDark, 0.45f);
+        var rect = new Rectangle(1, 1, Width - 3, Height - 3);
+        var radius = Math.Max(4, (int)Math.Round(7 * DeviceDpi / 96f));
+        using (var path = Rounded(rect, radius))
+        {
+            using (var brush = new SolidBrush(fill))
+                g.FillPath(brush, path);
+            using var pen = new Pen(Chosen || Focused ? SystemColors.Highlight : line, Chosen ? 2f : 1f);
+            g.DrawPath(pen, path);
+        }
+        if (Picture != null && Caption != null)
+        {
+            // A wide strip: a small white card with the picture, then the words.
+            var pad = Math.Max(4, (int)Math.Round(6 * DeviceDpi / 96f));
+            var card = new Rectangle(rect.X + pad, rect.Y + ((rect.Height - Picture.Height) / 2), Picture.Width, Picture.Height);
+            using (var path = Rounded(card, Math.Max(3, radius - 3)))
+                g.FillPath(Brushes.White, path);
+            g.DrawImage(Picture, card);
+            var area = new Rectangle(card.Right + pad, rect.Y + 2, rect.Right - card.Right - (2 * pad), rect.Height - 4);
+            const TextFormatFlags flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding;
+            for (var size = 9f; size >= 5.5f; size -= 0.5f)
+            {
+                using var font = new Font(Font.FontFamily, size);
+                var measured = TextRenderer.MeasureText(g, Caption, font, new Size(area.Width, int.MaxValue), flags);
+                if ((measured.Height <= area.Height && measured.Width <= area.Width) || size <= 5.5f)
+                {
+                    TextRenderer.DrawText(g, Caption, font, area, SystemColors.ControlText, flags);
+                    break;
+                }
+            }
+        }
+        else if (Picture != null)
+        {
+            var room = Rectangle.Inflate(rect, -Math.Max(3, rect.Width / 10), -Math.Max(3, rect.Height / 10));
+            // The paint sits on a white card so that its colors are not changed by the tile color.
+            using var path = Rounded(room, Math.Max(3, radius - 2));
+            g.FillPath(Brushes.White, path);
+            g.DrawImage(Picture, new Rectangle(room.X + ((room.Width - Picture.Width) / 2), room.Y + ((room.Height - Picture.Height) / 2), Picture.Width, Picture.Height));
+        }
     }
 }

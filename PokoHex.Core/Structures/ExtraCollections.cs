@@ -30,8 +30,9 @@ public sealed class ExtraCollections(Memory<byte> obtained, Memory<byte> records
         [1] = "Lost relic (large)", [2] = "Lost relic (small)", [3] = "Fossil", [8] = "Treasure map",
     };
 
-    private static bool IsNamed(int item) => item > 0 && item < GameInfo.Strings.itemlist.Length && GameInfo.Strings.itemlist[item].Length != 0;
-    private static readonly HashSet<int> WardrobeIds = [.. WardrobeInfo.All.Select(z => (int)z.Id)];
+    private static bool IsNamed(int item) => item > 0 && item < GameInfo.Strings.itemlist.Length && GameInfo.Strings.itemlist[item].Length != 0 &&
+        (DazzlingItems.Enabled || !DazzlingItems.IsNew(item));
+    private static readonly HashSet<int> WardrobeIds = [.. WardrobeInfo.Every.Select(z => (int)z.Id)];
     private static bool IsWardrobe(int item) => WardrobeIds.Contains(item);
 
     private static ushort ItemOf(ExtraCollection kind, int index) => kind switch
@@ -43,9 +44,9 @@ public sealed class ExtraCollections(Memory<byte> obtained, Memory<byte> records
 
     public static bool IsPublic(ExtraCollection kind, int index) => kind switch
     {
-        ExtraCollection.Items => index > 0 && index < SaveLayout.ObtainedItemsCount && IsNamed(index) && !IsWardrobe(index),
+        ExtraCollection.Items => index > 0 && index < SaveLayout.MaxObtainedItemsCount && IsNamed(index) && !IsWardrobe(index),
         ExtraCollection.Records => index is > 0 and < RecordCount && IsNamed(ItemOf(kind, index)),
-        _ => index is > 0 and < ArtifactRows && ItemOf(kind, index) != 0,
+        _ => index is > 0 and < ArtifactRows && ItemOf(kind, index) != 0 && (DazzlingItems.Enabled || !DazzlingItems.IsNew(ItemOf(kind, index))),
     };
 
     public static string GetName(ExtraCollection kind, int index)
@@ -60,13 +61,13 @@ public sealed class ExtraCollections(Memory<byte> obtained, Memory<byte> records
 
     public static ItemInfo[] GetEntries(ExtraCollection kind)
     {
-        var count = kind switch { ExtraCollection.Items => SaveLayout.ObtainedItemsCount, ExtraCollection.Records => RecordCount, _ => ArtifactRows };
+        var count = kind switch { ExtraCollection.Items => SaveLayout.MaxObtainedItemsCount, ExtraCollection.Records => RecordCount, _ => ArtifactRows };
         return [.. Enumerable.Range(1, count - 1).Where(i => IsPublic(kind, i)).Select(i => new ItemInfo((ushort)i, GetName(kind, i)))];
     }
 
     public bool IsFound(ExtraCollection kind, int index) => kind switch
     {
-        ExtraCollection.Items => obtained.Span[index] != 0,
+        ExtraCollection.Items => index < obtained.Length && obtained.Span[index] != 0,
         ExtraCollection.Records => (records.Span[index] & 1) != 0,
         _ => (artifacts.Span[index] & 1) != 0,
     };
@@ -76,7 +77,7 @@ public sealed class ExtraCollections(Memory<byte> obtained, Memory<byte> records
     /// <summary>Marks one entry as found or not found.</summary>
     public void SetFound(ExtraCollection kind, int index, bool found)
     {
-        if (!IsPublic(kind, index))
+        if (!IsPublic(kind, index) || (kind == ExtraCollection.Items && index >= obtained.Length))
             throw new ArgumentException("Select a collection entry.");
         if (found)
         {
@@ -100,7 +101,7 @@ public sealed class ExtraCollections(Memory<byte> obtained, Memory<byte> records
     /// <summary>Marks entries as found (all of them by default). Entries already found stay as they are. Returns how many changed.</summary>
     public int Unlock(ExtraCollection kind, IEnumerable<int>? indexes = null)
     {
-        var ids = (indexes ?? GetEntries(kind).Select(z => (int)z.Value)).Where(i => IsPublic(kind, i) && !IsFound(kind, i)).ToArray();
+        var ids = (indexes ?? GetEntries(kind).Select(z => (int)z.Value)).Where(i => IsPublic(kind, i) && (kind != ExtraCollection.Items || i < obtained.Length) && !IsFound(kind, i)).ToArray();
         foreach (var id in ids)
         {
             switch (kind)

@@ -219,7 +219,7 @@ Poliwrath
 Politoed
 Tinkmaster
 Chef Dente
-
+Delibird
 Hitmonlee
 Koffing
 Pinsir
@@ -586,8 +586,8 @@ Frillish
 Frillish
 Jellicent
 Jellicent
-
-
+Swirlix
+Slurpuff
 Wiglett
 Wugtrio
 Alomomola
@@ -612,36 +612,36 @@ Pincurchin
 
 
 
+Caterpie
+Metapod
+Butterfree
+Doduo
+Dodrio
+Snubbull
+Granbull
+Skitty
+Delcatty
+Turtwig
+Grotle
+Torterra
+Cresselia
+Petilil
+Lilligant
+Fennekin
+Braixen
+Delphox
+Milcery
+Galcremie
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Doduo A
+Doduo B
+Dodrio A
+Dodrio B
+Dodrio C
+Alcremie
 
 
 

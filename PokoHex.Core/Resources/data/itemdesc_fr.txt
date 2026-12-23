@@ -568,30 +568,30 @@ Un élément indispensable pour créer un angle bien défini sur les toitures.
 Un élément idéal pour créer un angle sur les toitures et les sublimer.
 
 Une décoration idéale pour embellir un toit, qu'on choisisse d'en placer une seule ou plusieurs.
+Une boîte contenant un cadeau qui ferait le bonheur de n'importe quel Pokémon. Apportez-la à Cadoizo !
 
+Une marmite particulièrement grande, idéale pour les fêtes. Placez-y des boîtes cadeaux rouges.
+Un arbre couvert de peluches Pokémon. Alimentez-le en électricité pour qu'il s'illumine.
+Un traîneau chargé de cadeaux qui irait bien avec un Cerfrousse décoratif.
+Un auvent très mignon et bien décoré. Alimentez-le en électricité pour qu'il s'illumine.
+Une chaussette dans laquelle quelqu'un glissera peut-être des cadeaux pendant les fêtes.
+Une pile de cadeaux de toutes les tailles. Elle aurait bien sa place sous un arbre pointu.
+Un Cerfrousse décoratif qui trotte dans la neige. Alimentez-le en électricité pour qu'il s'illumine.
+Cette guirlande touffue ornée de rubans et de décorations apporte une touche de couleur aux murs.
+Une grande horloge ornée de deux cloches. C'est Cadoizo qui vous donnera l'heure !
 
+Du riz en forme de sapin et du pain de viande à base de fèves. Placez ce festin spécial sur une table !
+Une machine qui tire des feux d'artifice, idéale pour célébrer la journée la plus festive de l'année.
+Les néons s'illuminent quand on allume le panneau. Ils représentent Métamorph en train de danser.
 
+Un appareil qui permet d'enregistrer et de modifier des sons. Alimentez-le en électricité et faites du bruit !
+Une scène légèrement exiguë. Un Pokémon de petite taille viendra peut-être danser dessus.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Un projecteur suspendu au plafond qui permet d'éclairer une scène d'en haut.
+Une machine qui produit énormément de bulles. L'idéal pour égayer une scène !
+Une machine qui crache de grandes colonnes de feu. L'idéal pour égayer une scène !
+Une machine qui projette des confettis. L'idéal pour égayer une scène !
+Une décoration gonflable à l'effigie de Métamorph, sans fil pour l'attacher. Laissez-la flotter dans les airs !
 Ce panneau ferait une enseigne idéale pour un supermarché. Il irait bien sur un toit !
 Ce panneau ferait une enseigne idéale pour une boutique de cadeaux. Il irait bien sur un toit !
 Ce panneau ferait une enseigne idéale pour un restaurant. Il irait bien sur un toit !
@@ -639,16 +639,16 @@ Une roche composée de sable qui a durci pendant un nombre incalculable d'année
 
 
 
+Un comptoir qui se fixe au mur. Il s'insère parfaitement dans les coins d'une pièce.
+Un tabouret souvent placé devant un comptoir. Hissez-vous dessus pour vous asseoir !
+Une vitrine remplie de gâteaux colorés qui ont l'air délicieux. Certains ressemblent à des Pokémon.
+Un présentoir garni de viennoiseries et de biscuits. On dirait qu'on peut l'accrocher au mur.
 
-
-
-
-
-
-
-
-
-
+Tout le nécessaire pour déguster des fruits ou des biscuits trempés dans du chocolat fondu.
+Des pancakes moelleux parfaitement cuits, à déguster avec du sirop pour encore plus de gourmandise.
+Une adorable coupe glacée à l'effigie d'un Laporeille qui observe les environs, enfoui sous la crème.
+Ce café latte est orné d'un joli motif. Placez-en plusieurs pour admirer tous les motifs disponibles !
+Appuyez sur le bouton et la machine vous préparera un café corsé riche en arômes.
 Une lampe à suspendre au plafond. On peut ajuster sa longueur en l'attachant à une chaîne.
 Une plante que l'on peut accrocher à un mur. Ses feuilles ressemblent à des fleurs.
 Ce présentoir serait parfait dans une boutique. Il est rempli d'objets utiles pour partir à l'aventure.
@@ -683,8 +683,8 @@ On peut poser une section seule, ou bien en aligner plusieurs.
 Ce panneau ferait une enseigne idéale pour un magasin de vélos. Il irait bien sur un toit !
 
 
-
-
+Ce gâteau a été préparé dans une marmite de fête hivernale. Mangez-en une part pour récupérer des PP.
+Un chocolat extrêmement sucré. Apportez-le à Sucroquin.
 Ce revêtement satiné aux teintes douces apporte une touche de couleur à une cuisine ou une salle de bain.
 Un mur orné d'un dégradé de couleur vertical qui se marie bien avec un sol simple.
 Un mur orné d'un dégradé de couleur vertical qui se marie bien avec un sol simple.
@@ -818,7 +818,7 @@ Une pousse issue d'une graine de pomme de terre. Il faut patienter avant de voir
 Ce jeune blé commence tout juste à donner des épis. Cueillez-les lorsqu'ils seront bien dorés.
 Ce blé doré est prêt à être cueilli. Tirez dessus avec force !
 Vous avez obtenu ceci de façon spéciale. Vous pouvez en disposer comme bon vous semble.
-
+Une maison rose populaire grâce à son ambiance gourmande. Construisez-la avec l'aide des Pokémon !
 Un smoothie au goût âcre et à la texture juteuse. Il améliore la capacité Surf.
 Un smoothie sucré dont l'ingrédient principal est la Baie Mepo. Il améliore la capacité Surf.
 Un smoothie tellement épicé qu'il brûle la langue. Il améliore la capacité Surf.
@@ -854,7 +854,7 @@ Joie, surprise, tristesse... Ce motif vous permet d'admirer toutes les émotions
 
 
 
-
+Une boutique remplie de vêtements à la mode. Construisez-la avec l'aide des Pokémon !
 
 Une jolie table en verre de mer, ornée de corail et d'un coquillage. Elle va parfaitement avec la mer.
 Un magnifique siège qui ressemble à du corail. Bien qu'un peu dur, il est confortable.
@@ -923,7 +923,7 @@ Ce petit arbuste est complètement desséché. Il devrait retrouver la santé av
 Ce petit arbuste est complètement desséché. Il devrait retrouver la santé avec un peu d'eau !
 Ce petit arbuste est complètement desséché. Il devrait retrouver la santé avec un peu d'eau !
 Ce petit arbuste est complètement desséché. Il devrait retrouver la santé avec un peu d'eau !
-
+Un accessoire à placer sur le buste. Montrez-le à un Pokémon pour qu'il le porte.
 Un revêtement composé de jolis carreaux lisses en forme d'écailles multicolores.
 Un revêtement simple, qui donne une impression de propreté. Il est lisse et imperméable.
 Un mur robuste composé d'un lourd métal, idéal pour un sous-marin.
@@ -1270,7 +1270,7 @@ Une poupée Morphéo que l'on peut retourner. Elle influencerait la météo lors
 
 
 Les Pokémon aiment les faire tourner. Ceux qui produisent du vent les apprécieront particulièrement.
-
+Cette balançoire bascule dans un sens puis dans l'autre lorsqu'on monte dessus à deux.
 
 Un jeu où il faut empiler des blocs. Essayez de créer des formes différentes !
 
@@ -1649,7 +1649,7 @@ Ce grand lit convient à tous les types de chambres. Même les grands Pokémon p
 Un petit tabouret rond et compact. Ses pieds en fer le rendent très robuste.
 Un banc tout simple, fabriqué en bois et en fer, tel qu'on peut en voir dans les parcs et sur les chemins.
 Un bureau avec une magnifique finition en bois, qui s'installe aussi bien à l'intérieur qu'à l'extérieur.
-
+Une étagère pratique qui peut accueillir beaucoup de choses et qu'on peut décorer de haut en bas !
 Un lit qui donne l'impression d'être dans une capsule. Son matelas douillet assure un bon sommeil.
 Une chaise au design délicat et arrondi. Il est possible de personnaliser la couleur du dossier et du coussin.
 Un canapé à l'air très confortable. Les courbes de son design lui donnent un côté charmant.
@@ -1791,7 +1791,7 @@ Un porte-serviette simple à fixer au mur. Il trouverait parfaitement sa place �
 Un gros ventilateur à placer à plat, idéalement sur le toit d'un immeuble ou d'une maison.
 Une fois placés côte à côte, certains sont reliés par une barre verticale. Idéal pour une zone de travaux.
 Une pile de tuyaux en fer comme on en trouve souvent sur les chantiers.
-
+Des informations relatives à un habitat.
 Un écran qui brille d'une lueur bleue si on l'alimente en électricité. On peut y afficher ses photos.
 Un petit tabouret rond. Son coussin tricolore est très chic.
 Un pot rempli de nombreux crayons qui serait parfait posé sur un bureau d'école.
@@ -1801,7 +1801,7 @@ Une porte renforcée par deux planches formant une croix. Parfaite pour un batea
 Placez cet objet près d'une source d'eau bien chaude pour recréer l'atmosphère de bains thermaux.
 Vous avez obtenu ceci de façon spéciale. Vous pouvez en disposer comme bon vous semble.
 Cet appareil permet d'écouter de la musique. Insérez-y les CD que vous trouvez.
-
+Des informations relatives à un habitat.
 Un tapis tissé avec des lianes. C'est l'endroit idéal pour y installer une peluche, par exemple.
 Un tapis si doux qu'il envie de se rouler dessus. Il reste élégant, même avec des objets posés dessus.
 Un tapis en dentelle délicatement tissé. Il reste élégant, même avec des objets posés dessus.
@@ -1819,7 +1819,7 @@ Un échafaudage solide avec une surface antidérapante. On l'utilise sur les cha
 
 Un plat populaire auprès d'un des Pokémon proches d'Évoli. Préparez une table et une chaise !
 Un plat populaire auprès d'un des Pokémon proches d'Évoli. Préparez une table et une chaise !
-
+Des informations relatives à un habitat.
 Cette graine donne un arbre à Baies Mepo. Plantez-la dans de la terre !
 
 
@@ -1845,7 +1845,7 @@ Une imposante imprimante qui irait parfaitement bien dans des bureaux d'entrepri
 Ce rideau de fer arborant un dessin de Poké Ball rappelle l'entrée d'une base secrète.
 Un appareil à fixer au mur qui permet de lire les cartes ou un Pokédex.
 Un plat nécessaire à toute fête réussie. Dégustez-le avec les Pokémon !
-
+Un motif très mignon composé de cœurs aux tons pastel.
 Une fois relié à un générateur, ce type de transmetteur peut être activé ou désactivé facilement.
 Posez cet objet où vous voulez, et il génèrera automatiquement de l'électricité. Ingénieux, non ?
 Mettez-y une boule de feu d'artifice ou un Pokémon spécialisé dans l'explosion et allumez la mèche !
@@ -1950,7 +1950,7 @@ Une mystérieuse tablette avec des dessins gravés sur une face, et des sortes d
 Une mystérieuse tablette avec des dessins gravés sur une face, et des sortes de caractères sur l'autre.
 Une mystérieuse tablette avec des dessins gravés sur une face, et des sortes de caractères sur l'autre.
 Une mystérieuse tablette avec des dessins gravés sur une face, et des sortes de caractères sur l'autre.
-
+Un motif composé d'une multitude de cœurs qui irait à merveille avec des meubles mignons.
 Assemblez des tuyaux en fer de différentes formes pour créer une très longue canalisation.
 Assemblez des tuyaux en fer de différentes formes pour créer une très longue canalisation.
 Assemblez des tuyaux en fer de différentes formes pour créer une très longue canalisation.
@@ -1962,10 +1962,10 @@ Assemblez des tuyaux en fer de différentes formes pour créer une très longue 
 Assemblez des tuyaux en fer de différentes formes pour créer une très longue canalisation.
 Assemblez des tuyaux en fer de différentes formes pour créer une très longue canalisation.
 Assemblez des tuyaux en fer de différentes formes pour créer une très longue canalisation.
-
-
-
-
+Ce motif reprend le logo d'une certaine organisation. Il donne envie de jouer de mauvais tours à quelqu'un.
+Métamorph épouse parfaitement la forme des carreaux, sans même avoir besoin de se transformer.
+Il suffit d'observer ces doux nuages et ces étoiles colorées avant de dormir pour faire de beaux rêves.
+Ce motif est un assemblage de triangles et de losanges qui évoque le pelage de Léopardus.
 Une décoration idéale pour embellir un toit, qu'on choisisse d'en placer une seule ou plusieurs.
 Un toit plat qui ajoute une touche d'élégance à n'importe quel bâtiment.
 Un élément décoratif à placer sur un toit qui apporte une touche unique au bâtiment.
@@ -1982,7 +1982,7 @@ Un toit plat qui ajoute une touche d'élégance à n'importe quel bâtiment.
 On peut les placer horizontalement ou verticalement pour construire des toits.
 Un élément indispensable pour créer un angle bien défini sur les toitures.
 Un élément idéal pour créer un angle sur les toitures et les sublimer.
-
+Ce motif stylé est composé d'objets en sucre de toutes les couleurs.
 Un tabouret sur lequel on peut se reposer. Les Pokémon pourraient vouloir l'utiliser.
 Parfaite pour délimiter avec élégance les parterres de fleurs, les champs, et même les points d'eau.
 Parfaite pour délimiter avec élégance les parterres de fleurs, les champs, et même les points d'eau.
@@ -1991,7 +1991,7 @@ Des livres en désordre avec des pages arrachées qui semblent être tombés d'u
 Du sable que l'on peut trouver sur les Îles Rêve et qui peut être transformé en Morceaux d'Étoile.
 
 
-
+Un joli pain garni de crème fouettée. Il améliore la capacité Coupe.
 
 Un journal sale dont le papier est incrusté de taches. On pourrait presque en sentir l'odeur de renfermé.
 Un classique à la couverture salie qui contient certainement beaucoup de mots compliqués.
@@ -2000,7 +2000,7 @@ Une lettre cachetée et jaunie. Le timbre collé dessus est en forme de Poké Ba
 Des feuilles jaunies couvertes de mots tracés en petits caractères. Il y a même des figures colorées.
 Un appareil électronique pratique à transporter. L'écran est brisé malgré son étui solide.
 Un téléphone portable à l'écran brisé. Bien qu'on puisse l'allumer, il est impossible de passer un appel.
-
+Cette confiture à base de Baie Mepo possède un goût particulier. Utilisez-la pour attirer Maître Queulorior.
 
 Un tapis à l'effigie d'un Ramoloss endormi. L'expression sur son visage fait chaud au cœur.
 Un tapis à l'effigie d'un Dracaufeu crachant des flammes. Sa carrure imposante fait impression.
@@ -2108,7 +2108,7 @@ Un tapis avec un motif de Poké Ball qui décorerait parfaitement l'entrée d'un
 Une poulie que l'on peut fixer à un plafond pour y accrocher une corde ou un objet de décoration.
 Ce câble est très résistant, ce qui le rend idéal pour suspendre des choses au plafond.
 Un seau, une pelle et un râteau, pour jouer dans un bac à sable ou à la plage.
-
+Ce drone vous permet de faire voler votre appareil photo et de prendre des clichés depuis le ciel.
 
 Des fragments de métal trouvés par terre. Il semble difficile de pouvoir en faire grand-chose.
 Ce rocher ardent a été refroidi par de l'eau. Il redevient incandescent à proximité de la lave.
@@ -2116,9 +2116,9 @@ Une borne arquée au style original qui rappelle légèrement Mystherbe.
 
 
 
-
-
-
+Un lit qui ressemble à un grand gâteau garni de crème, dans lequel on fait des rêves délicieux !
+Un adorable canapé qui ressemble à un dessert glacé coloré, parfait pour prendre des photos alléchantes !
+Une lampe qui ressemble à un cornet garni de trois boules de glace. Elle émet une lumière agréable.
 
 Attention à ne pas toucher la lave ! Versez de l'eau dessus pour la refroidir et la durcir.
 Une Baie un peu abîmée offerte par Rongragoût. Elle redonne quelques PP.
@@ -2151,8 +2151,8 @@ Lorsqu'on l'allume, cette machine produit des bulles. Placez-la près de la boue
 
 
 
-
-
+Cet objet ressemble à un gros macaron appétissant, mais il s'agit en fait d'un tabouret plutôt dur.
+Cet objet ressemble à un gros macaron appétissant, mais il s'agit en fait d'une table très robuste.
 Un tas de sable avec un grand trou au milieu. Un Pokémon pourrait s'y cacher.
 Ouvrez ce coquillage inspiré de Coquiperl et asseyez-vous sur son coussin bien moelleux.
 Un lot qui permet de fabriquer facilement de jolis murs.
@@ -2195,7 +2195,7 @@ Un lot qui permet de fabriquer facilement de jolis murs.
 
 
 
-
+Un immense écran mural, idéal pour afficher des photos.
 
 
 
@@ -2287,8 +2287,8 @@ CD nº 106. Vous pouvez écouter cette musique inquiétante avec un lecteur CD.
 CD nº 107. Vous pouvez écouter cette musique qui évoque le passé avec un lecteur CD.
 CD nº 108. Vous pouvez écouter la musique de cette ville dynamique avec un lecteur CD.
 CD nº 109. Vous pouvez écouter cette musique calme avec un lecteur CD.
-
-
+Un écran mural vertical, idéal pour afficher des photos.
+Le genre de cabine qu'on trouve dans les magasins de vêtements. Des Pokémon iront peut-être jouer dedans.
 
 
 
@@ -2337,17 +2337,17 @@ Une Poké Ball factice. Trouvez-les et exposez-les toutes !
 
 
 
-
+Servez-vous de ce présentoir pour mettre en valeur vos accessoires préférés.
 Une Baie au goût quelconque. Elle redonne des PP.
 
-
-
-
-
-
-
-
-
+Un immense écran mural, idéal pour afficher des photos.
+Un écran mural vertical, idéal pour afficher des photos.
+Le genre de cabine qu'on trouve dans les magasins de vêtements. Des Pokémon iront peut-être jouer dedans.
+Servez-vous de ce présentoir pour mettre en valeur vos accessoires préférés.
+Un portant sur lequel des vêtements sont accrochés. Il aurait toute sa place dans une élégante boutique.
+Une petite étagère à accrocher au mur. Elle peut accueillir divers objets.
+Un trépied à combiner avec une barre et une tête de projecteur afin de recréer l'éclairage d'un studio.
+Une barre à combiner avec un trépied et une tête de projecteur afin de recréer l'éclairage d'un studio.
 Un lot qui permet de fabriquer facilement de superbes piliers.
 Un lot qui permet de fabriquer facilement de jolis murs.
 Un lot qui permet de fabriquer facilement de superbes piliers.
@@ -2387,9 +2387,9 @@ Un lot qui permet de changer facilement la décoration d'une pièce.
 Un lot qui permet de changer facilement la décoration d'une pièce.
 Un lot qui permet de changer facilement la décoration d'une pièce.
 Un lot qui permet de fabriquer facilement des chemins à ligne blanche.
-
-
-
+Une tête à combiner avec un trépied et une barre de projecteur afin de recréer l'éclairage d'un studio.
+Devenez un Noadkoko d'Alola en passant votre tête dans l'un des trous prévus à cet effet !
+Décorez les murs ou les sols avec cet autocollant !
 
 
 
@@ -2456,6 +2456,8 @@ Une cloison rectangulaire toute simple. Parfait pour créer facilement des pièc
 
 
 
+Si vous vous arrêtez devant ces empreintes alors qu'un grand Pokémon vous suit, celui-ci se placera dessus.
+Si vous vous arrêtez devant ces empreintes alors qu'un petit Pokémon vous suit, celui-ci se placera dessus.
 
 
 
@@ -2478,27 +2480,25 @@ Une cloison rectangulaire toute simple. Parfait pour créer facilement des pièc
 
 
 
+Un joli arrière-plan pour vos photos. Alimentez-le en électricité pour qu'il s'illumine !
+Accrochez ces ballons au mur et alimentez-les en électricité pour créer un beau décor pour vos photos !
+Un futon extrêmement douillet. Glissez-vous sous la couette pour dormir d'un sommeil paisible.
+Des fleurs aux couleurs vives qui rendraient merveilleusement bien sur vos photos.
+Des fleurs aux couleurs vives qui rendraient merveilleusement bien sur vos photos.
+Des fleurs aux couleurs vives qui rendraient merveilleusement bien sur vos photos.
+Des fleurs aux couleurs vives qui rendraient merveilleusement bien sur vos photos.
+Des fleurs aux couleurs vives qui rendraient merveilleusement bien sur vos photos.
+Ces graines donnent des fleurs adorables. Plantez-les dans de la terre !
+Ces graines donnent des fleurs adorables. Plantez-les dans de la terre !
+Ces graines donnent des fleurs adorables. Plantez-les dans de la terre !
+Ces graines donnent des fleurs adorables. Plantez-les dans de la terre !
+Ces graines donnent des fleurs adorables. Plantez-les dans de la terre !
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Lorsqu'on l'allume, le petit train se met à foncer à toute allure sur les rails colorés.
+Un jouet rempli d'air qui fait « pouet ». Amusez-vous à presser la poire !
+Un dé géant rembourré avec du coton. Essayez de le lancer !
 
 
 
@@ -2536,18 +2536,18 @@ Ces rochers bloquent parfois le passage. Les détruire permet d'obtenir des pier
 Il est difficile de savoir ce que c'était à l'origine. Cela semble impossible de les utiliser en l'état.
 Du bois endommagé et à l'écorce arrachée... Cette ressource semble difficile à utiliser en l'état.
 
+Un portant sur lequel des vêtements sont accrochés. Il aurait toute sa place dans une élégante boutique.
 
 
 
 
 
 
-
-
+Une petite étagère à accrocher au mur. Elle peut accueillir divers objets.
 Ces pierres ont été brisées en si petits morceaux qu'on ne peut pas en faire grand-chose.
-
-
-
+Un trépied à combiner avec une barre et une tête de projecteur afin de recréer l'éclairage d'un studio.
+Une barre à combiner avec un trépied et une tête de projecteur afin de recréer l'éclairage d'un studio.
+Une tête à combiner avec un trépied et une barre de projecteur afin de recréer l'éclairage d'un studio.
 
 De jolies fleurs qui poussent dans la terre fraîche. Les contempler procure un sentiment d'apaisement.
 De jolies fleurs qui poussent dans la terre fraîche. Les contempler procure un sentiment d'apaisement.
@@ -2576,7 +2576,7 @@ Un buisson qui a crû rapidement grâce aux rayons du soleil. On se sent bien ri
 Un buisson qui a crû rapidement grâce aux rayons du soleil. On se sent bien rien qu'en l'observant.
 Un buisson qui a crû rapidement grâce aux rayons du soleil. On se sent bien rien qu'en l'observant.
 Un buisson qui a crû rapidement grâce aux rayons du soleil. On se sent bien rien qu'en l'observant.
-
+Si vous vous arrêtez devant ces empreintes alors qu'un grand Pokémon vous suit, celui-ci se placera dessus.
 
 Une Poké Ball factice. Trouvez-les et exposez-les toutes !
 
@@ -2593,6 +2593,11 @@ Une Poké Ball factice. Trouvez-les et exposez-les toutes !
 
 
 
+CD nº 110. Vous pouvez écouter la musique de cette ville pleine d'entrain avec un lecteur CD.
+CD nº 111. Vous pouvez écouter cette musique au rythme dansant avec un lecteur CD.
+CD nº 112. Vous pouvez écouter cette musique guillerette avec un lecteur CD.
+CD nº 113. Vous pouvez écouter cette musique au rythme accrocheur avec un lecteur CD.
+CD nº 114. Vous pouvez écouter cette musique distinguée avec un lecteur CD.
 
 
 
@@ -2633,31 +2638,26 @@ Une Poké Ball factice. Trouvez-les et exposez-les toutes !
 
 
 
+Un lit qui ressemble à un grand gâteau garni de crème, dans lequel on fait des rêves délicieux !
+Un adorable canapé qui ressemble à un dessert glacé coloré, parfait pour prendre des photos alléchantes !
+Une lampe qui ressemble à un cornet garni de trois boules de glace. Elle émet une lumière agréable.
+Cet objet ressemble à un gros macaron appétissant, mais il s'agit en fait d'un tabouret plutôt dur.
+Cet objet ressemble à un gros macaron appétissant, mais il s'agit en fait d'une table très robuste.
+Rien de mieux que du ruban adhésif pour accrocher vos clichés favoris au mur !
 
+Une boîte qui sert à ranger des accessoires. Les Pokémon voudront peut-être les porter.
+Décorez cette scène, rassemblez vos amis Pokémon, et c'est parti pour une super séance photo !
+Observez ce qui se passe quand vous remplissez le verre avec Pistolet à O !
+Un brûleur d'encens en forme de Ptitard qui dégage un parfum agréable tout autour de lui.
+Une plante dans un pot en forme de Torterra. Toute la beauté de la nature en version miniature !
+Cet objet contient tout le nécessaire pour étudier. Il paraît que décorer son sac est à la mode.
+La plume de ce jouet remue quand on la touche, captivant ainsi les Pokémon.
+Cette boîte brillante révèle ses secrets lorsque certains Pokémon la touchent...
+Un ballon qu'on peut sculpter en le tordant. Laissez votre créativité s'exprimer !
+Une lourde télévision d'un autre temps. Utilisez-la pour afficher vos photos.
+Un rideau simple de grande taille, idéal pour une grande fenêtre.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Allumez-le pour qu'il crache de la fumée. La couleur de la fumée peut être modifiée avec de la peinture.
 Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur les murs, le sol ou le plafond.
 Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur les murs, le sol ou le plafond.
 Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur les murs, le sol ou le plafond.
@@ -2740,17 +2740,17 @@ Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur le
 Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur les murs, le sol ou le plafond.
 Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur les murs, le sol ou le plafond.
 Du papier peint à utiliser dans les grandes maisons. Il peut être posé sur les murs, le sol ou le plafond.
-
-
-
-
-
-
-
-
-
-
 
+Une guirlande composée de morceaux de papier colorés, idéale pour créer une ambiance festive.
+Un magnifique piano au son clair et limpide. Appuyez sur les touches pour jouer un morceau.
+Une cloison qui permet de diviser l'espace. On peut poser divers objets sur l'étagère.
+Une cloison qui permet de diviser l'espace. On peut la placer à côté d'une cloison avec étagère.
+Des chemises colorées parfaitement empilées, prêtes à être exposées en boutique sur un meuble.
+Si vous vous arrêtez devant ces empreintes alors qu'un petit Pokémon vous suit, celui-ci se placera dessus.
+Un joli arrière-plan pour vos photos. Alimentez-le en électricité pour qu'il s'illumine !
+Accrochez ces ballons au mur et alimentez-les en électricité pour créer un beau décor pour vos photos !
+Un futon extrêmement douillet. Glissez-vous sous la couette pour dormir d'un sommeil paisible.
+Lorsqu'on l'allume, le petit train se met à foncer à toute allure sur les rails colorés.
 Un poster original à accrocher au mur qui permet d'afficher fièrement son sens du style.
 Un poster original à accrocher au mur qui permet d'afficher fièrement son sens du style.
 Un poster original à accrocher au mur qui permet d'afficher fièrement son sens du style.
@@ -2792,13 +2792,13 @@ Si l'on aligne les parties du haut, du milieu, du bas et les bordures, on obtien
 Si l'on aligne les parties du haut, du milieu, du bas et les bordures, on obtient un mur de Centre Pokémon.
 Si l'on aligne les parties du haut, du milieu, du bas et les bordures, on obtient un mur de Centre Pokémon.
 Utilisez cet objet pour trouver des trésors cachés avec l'aide d'un Pokémon spécialiste en recherche.
-
-
-
-
-
-
-
+Un jouet rempli d'air qui fait « pouet ». Amusez-vous à presser la poire !
+Un dé géant rembourré avec du coton. Essayez de le lancer !
+Rien de mieux que du ruban adhésif pour accrocher vos clichés favoris au mur !
+Une boîte qui sert à ranger des accessoires. Les Pokémon voudront peut-être les porter.
+Des formes géométriques aux couleurs fluorescentes brillent sur un fond noir comme la nuit.
+Cet objet contient tout le nécessaire pour étudier. Il paraît que décorer son sac est à la mode.
+La plume de ce jouet remue quand on la touche, captivant ainsi les Pokémon.
 Un ballon rempli de peinture. Utilisez-le pour colorer des objets ou des bâtiments.
 Un ballon rempli de peinture. Utilisez-le pour colorer des objets ou des bâtiments.
 Un ballon rempli de peinture. Utilisez-le pour colorer des objets ou des bâtiments.
@@ -2905,11 +2905,11 @@ Une cabane qui convient à n'importe quel Pokémon. Construisez-la avec l'aide d
 Un nid douillet pour deux Pokémon. Construisez-le avec l'aide d'autres Pokémon !
 Une grande maison qui peut accueillir plusieurs Pokémon. Construisez-la avec l'aide d'autres Pokémon !
 Grâce à ce kit, rénovez un Centre Pokémon pour qu'il ressemble à un Centre Pokémon du rivage !
-
+Cette boîte brillante révèle ses secrets lorsque certains Pokémon la touchent...
 Cette machine crée de l'électricité grâce à l'énergie éolienne. Construisez-la avec l'aide des Pokémon !
 Cette machine crée de l'électricité grâce à l'énergie hydraulique. Construisez-la avec l'aide des Pokémon !
 Cette machine crée de l'électricité grâce à l'énergie du feu. Construisez-la avec l'aide des Pokémon !
-
+Un ballon qu'on peut sculpter en le tordant. Laissez votre créativité s'exprimer !
 Une fontaine qui s'illumine. Construisez-la avec l'aide des Pokémon !
 
 
@@ -2922,10 +2922,10 @@ Un abri pour un Pokémon de petite ou moyenne taille. Construisez-le avec l'aide
 Une cabane qui convient à n'importe quel Pokémon. Construisez-la avec l'aide d'autres Pokémon !
 Un nid douillet pour deux Pokémon. Construisez-le avec l'aide d'autres Pokémon !
 Une grande maison qui peut accueillir plusieurs Pokémon. Construisez-la avec l'aide d'autres Pokémon !
-
+Une lourde télévision d'un autre temps. Utilisez-la pour afficher vos photos.
 Un parc reconnaissable à son arbuste Leveinard. Construisez-le avec l'aide des Pokémon !
 Une maison mignonne au charme rétro. Construisez-la avec l'aide des Pokémon !
-
+Un rideau simple de grande taille, idéal pour une grande fenêtre.
 
 Cet étage possède un bel atelier et un espace de jeu. Construisez-le avec l'aide des Pokémon !
 Cet étage possède une paisible cafétéria. Construisez-le avec l'aide des Pokémon !
@@ -2943,6 +2943,9 @@ Une boutique des plus enthousiasmantes. Construisez-la avec l'aide des Pokémon 
 Vous pourriez y insérer les pièces manquantes... Construisez-la avec l'aide d'autres Pokémon !
 Cet endroit est idéal pour recharger ses batteries. Construisez-le avec l'aide des Pokémon !
 Une cabane chic en brique. Construisez-la avec l'aide des Pokémon !
+Allumez-le pour qu'il crache de la fumée. La couleur de la fumée peut être modifiée avec de la peinture.
+Une guirlande composée de morceaux de papier colorés, idéale pour créer une ambiance festive.
+Un magnifique piano au son clair et limpide. Appuyez sur les touches pour jouer un morceau.
 
 
 
@@ -2989,14 +2992,11 @@ Une cabane chic en brique. Construisez-la avec l'aide des Pokémon !
 
 
 
+Une cloison qui permet de diviser l'espace. On peut poser divers objets sur l'étagère.
+Une cloison qui permet de diviser l'espace. On peut la placer à côté d'une cloison avec étagère.
+Des chemises colorées parfaitement empilées, prêtes à être exposées en boutique sur un meuble.
 
-
-
-
-
-
-
-
+Si on utilise ce Miel à l'odeur sucrée dans le lieu de vie d'un Pokémon, ce dernier retourne chez lui.
 
 
 On peut empiler plusieurs de ces coussins remplis de feuilles pour recréer l'apparence d'un grand arbre.
@@ -3229,7 +3229,7 @@ Une bûche ronde et résistante. Il suffit d'en aligner plusieurs pour fabriquer
 Une fois allumée, cette torche brûle doucement et éclaire les alentours.
 Dites adieu à la pénombre grâce à la douce lumière de ce champignon.
 Les Pokémon aiment les faire tourner. Ceux qui produisent du vent les apprécieront particulièrement.
-
+Cette balançoire bascule dans un sens puis dans l'autre lorsqu'on monte dessus à deux.
 
 Des informations importantes sont peut-être inscrites sur ce panneau en bois...
 Superposer plusieurs échelles permet de surmonter facilement même les plus hauts obstacles.
@@ -3394,7 +3394,7 @@ Ce grand lit convient à tous les types de chambres. Même les grands Pokémon p
 Un petit tabouret rond et compact. Ses pieds en fer le rendent très robuste.
 Un banc tout simple, fabriqué en bois et en fer, tel qu'on peut en voir dans les parcs et sur les chemins.
 Un bureau avec une magnifique finition en bois, qui s'installe aussi bien à l'intérieur qu'à l'extérieur.
-
+Une étagère pratique qui peut accueillir beaucoup de choses et qu'on peut décorer de haut en bas !
 Une chaise dont les courbes s'adaptent au corps. On peut s'y asseoir des heures sans se fatiguer.
 Un bureau comme on en trouve souvent dans des entreprises. Ses tiroirs sont fermés à clé.
 Ce petit meuble est plus spacieux qu'il n'en a l'air. Ouvrez-le pour y ranger ce que vous voulez.
@@ -3577,14 +3577,14 @@ Il s'embrase immédiatement à l'allumage et éclaire doucement les environs.
 
 
 
-
-
-
-
-
-
-
-
+Un motif très mignon composé de cœurs aux tons pastel.
+Un motif composé d'une multitude de cœurs qui irait à merveille avec des meubles mignons.
+Ce motif reprend le logo d'une certaine organisation. Il donne envie de jouer de mauvais tours à quelqu'un.
+Métamorph épouse parfaitement la forme des carreaux, sans même avoir besoin de se transformer.
+Il suffit d'observer ces doux nuages et ces étoiles colorées avant de dormir pour faire de beaux rêves.
+Ce motif est un assemblage de triangles et de losanges qui évoque le pelage de Léopardus.
+Ce motif stylé est composé d'objets en sucre de toutes les couleurs.
+Des formes géométriques aux couleurs fluorescentes brillent sur un fond noir comme la nuit.
 
 
 Une fois branchée, cette lampe brille comme un météore et crée une ambiance mystérieuse.
@@ -3794,7 +3794,7 @@ CD nº 40. Vous pouvez écouter cette musique grandiose avec un lecteur CD.
 
 
 
-
+Décorez les murs ou les sols avec cet autocollant !
 
 CD nº 41. Vous pouvez écouter cette musique formidable avec un lecteur CD.
 CD nº 42. Vous pouvez écouter cette musique à l'ambiance unique avec un lecteur CD.
@@ -3953,11 +3953,11 @@ Une loupe transparente, toujours parfaitement nette. Si vous l'exposez, elle fer
 
 
 
-
-
-
-
-
+Un lot qui permet de fabriquer facilement de grands rideaux.
+Un lot qui permet de fabriquer facilement de superbes projecteurs.
+Un lot qui permet de fabriquer facilement de superbes cloisons.
+Un lot qui permet de fabriquer facilement des repères pour des Pokémon de toutes tailles.
+Alignez plusieurs tringles et accrochez-y de grands rideaux pour obtenir un rideau plus large.
 Ce Badge est la preuve que vous avez accompli un exploit. Il brille d'un éclat gris.
 Ce Badge est la preuve que vous avez accompli un exploit. Il brille d'un éclat bleu.
 Ce Badge est la preuve que vous avez accompli une tâche difficile. Il brille d'un éclat orange.
@@ -3966,12 +3966,12 @@ Ce Badge est la preuve que vous avez accompli une tâche difficile. Il brille d'
 Ce Badge est la preuve que vous avez accompli un exploit. Il brille d'un éclat doré.
 Ce Badge est la preuve que vous avez accompli un exploit. Il brille d'un éclat cramoisi.
 Ce Badge est la preuve que vous avez accompli un exploit. Il brille d'un éclat vert.
+Alignez plusieurs tringles et accrochez-y des rideaux ordinaires pour obtenir un rideau plus large.
+Cette mise à jour destinée au menu « Collections » du Pokédex permet de localiser des objets.
 
-
-
-
-
-
+Décorez cette scène, rassemblez vos amis Pokémon, et c'est parti pour une super séance photo !
+Alignez plusieurs tringles et accrochez-y de grands rideaux pour obtenir un rideau plus large.
+Alignez plusieurs tringles et accrochez-y des rideaux ordinaires pour obtenir un rideau plus large.
 
 
 Un flacon contenant un étrange liquide. L'utiliser augmente légèrement la quantité maximale de PP.
@@ -4598,3 +4598,1403 @@ Il est remis aux Pokémon ayant été les plus rapides lors du défi de camoufil
 Il est remis aux Pokémon ayant été les plus rapides lors du défi de camoufilage. Bravo !
 Il est remis aux Pokémon ayant été les plus rapides lors du défi de camoufilage. Bravo !
 Il est remis aux Pokémon ayant été les plus rapides lors du défi de camoufilage. Bravo !
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Une boîte contenant un cadeau qui ferait le bonheur de n'importe quel Pokémon. Apportez-la à Cadoizo !
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

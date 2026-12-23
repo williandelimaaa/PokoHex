@@ -19,7 +19,7 @@ public static class WardrobeIcons
     {
         var name = (entry.IsHairstyle ? "hair_" : "outfit_") + Regex.Replace(entry.Name.ToLowerInvariant(), "[^a-z0-9]+", "_").Trim('_');
         if (Cache.TryGetValue(name, out var cached))
-            return cached;
+            return cached ?? (entry.Dazzling ? ItemSprite.DazzlingLogo : null);
         Image? picture = null;
         try
         {
@@ -35,6 +35,6 @@ public static class WardrobeIcons
             picture = null;
         }
         Cache[name] = picture;
-        return picture;
+        return picture ?? (entry.Dazzling ? ItemSprite.DazzlingLogo : null);
     }
 }

@@ -99,8 +99,19 @@ public sealed class StorageEditor : UserControl
         split.Panel2.AutoScroll = true;
 
         var boxPanel = new Panel { Dock = DockStyle.Top, Height = 74 };
-        var boxLabel = new Label { Text = "Box number:", AutoSize = true, Location = new Point(8, 12) };
-        NUD_Box.Location = new Point(110, 8);
+        // The label and the box number sit in a row that grows with the text, so a long translation never hides the number box.
+        var boxRow = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = false,
+            FlowDirection = FlowDirection.LeftToRight,
+            Location = new Point(8, 6),
+            Margin = Padding.Empty,
+            Padding = Padding.Empty,
+        };
+        var boxLabel = new Label { Text = "Box number:", AutoSize = true, Margin = new Padding(0, 6, 8, 0) };
+        NUD_Box.Margin = new Padding(0, 2, 0, 0);
         NUD_Box.Size = new Size(80, 23);
         NUD_Box.Minimum = 1;
         NUD_Box.Maximum = StageSave.BigBoxCapacity;
@@ -108,7 +119,8 @@ public sealed class StorageEditor : UserControl
         NUD_Box.Enabled = false;
         NUD_Box.ValueChanged += NUD_Box_ValueChanged;
         var itemView = new ViewSwitch { Location = new Point(8, 40) };
-        boxPanel.Controls.AddRange([boxLabel, NUD_Box, itemView]);
+        boxRow.Controls.AddRange([boxLabel, NUD_Box]);
+        boxPanel.Controls.AddRange([boxRow, itemView]);
 
         DGV_Slots.Dock = DockStyle.Fill;
         DGV_Slots.AllowUserToAddRows = false;

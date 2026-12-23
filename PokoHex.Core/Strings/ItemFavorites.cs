@@ -56,7 +56,8 @@ public static class ItemFavorites
     public static bool HasGroups(ushort id) => ByItem.ContainsKey(id);
 
     /// <summary>The items of a favorite group.</summary>
-    public static IReadOnlyList<ushort> ItemsOf(int group) => ByGroup.TryGetValue(group, out var list) ? list : [];
+    public static IReadOnlyList<ushort> ItemsOf(int group) =>
+        ByGroup.TryGetValue(group, out var list) ? DazzlingItems.Enabled ? list : list.Where(z => !DazzlingItems.IsNew(z)).ToList() : [];
 
     private static string[] Names(string language)
     {

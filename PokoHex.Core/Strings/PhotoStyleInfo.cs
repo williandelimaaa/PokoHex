@@ -6,7 +6,7 @@ public static class PhotoStyleInfo
     {
         var strings = GameInfo.GetStrings(GameLanguage.DefaultLanguage);
         var names = filters ? strings.photofilterlist : strings.photoframelist;
-        return (uint)index < names.Length && (index == 0 || names[index].Length != 0);
+        return (uint)index < names.Length && (index == 0 || names[index].Length != 0) && (filters || DazzlingItems.Enabled || !DazzlingItems.IsNewPhotoFrame(index));
     }
 
     public static string GetName(int index, bool filters = false)

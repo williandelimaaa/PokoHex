@@ -17,11 +17,20 @@ public enum QuestState : byte
 /// that the game uses to mark that the quest is ready to move on.
 /// EXPERIMENTAL: the places and meaning were found by the Pokopia-Editor project but not yet edited in the game.
 /// </summary>
-public sealed class QuestLog(Memory<byte> data, int mainOffset, int bubblyOffset, FunctionFlags? flags, PlayerAbilities? abilities, Memory<byte> recipes)
+public sealed class QuestLog(Memory<byte> data, int mainOffset, int bubblyOffset, int dazzlingOffset, int questCount, FunctionFlags? flags, PlayerAbilities? abilities, Memory<byte> recipes)
 {
-    private int Offset(int quest) => quest is >= 801 and <= 1000 ? bubblyOffset + (2 * (quest - 800)) - mainOffset : 2 * quest;
+    private int Offset(int quest) => quest switch
+    {
+        >= 801 and <= 1000 => bubblyOffset + (2 * (quest - 800)) - mainOffset,
+        >= 1001 and <= 1200 => dazzlingOffset + (2 * (quest - 1000)) - mainOffset,
+        _ => 2 * quest,
+    };
 
-    public static bool IsValid(int quest) => quest is >= 1 and < SaveLayout.QuestCount;
+    /// <summary>True for a quest number that exists in some save version. <see cref="Has"/> tells if this save has it.</summary>
+    public static bool IsValid(int quest) => quest is >= 1 and < SaveLayout.MaxQuestCount;
+
+    /// <summary>True when this save has the quest (the Dazzling Decorations quests only exist in 3.0.0 saves).</summary>
+    public bool Has(int quest) => quest is >= 1 && quest < questCount;
 
     public QuestState GetState(int quest)
     {
@@ -29,7 +38,7 @@ public sealed class QuestLog(Memory<byte> data, int mainOffset, int bubblyOffset
         return (QuestState)data.Span[Offset(quest)];
     }
 
-    public bool IsKnownState(int quest) => data.Span[Offset(quest)] is >= 1 and <= 4;
+    public bool IsKnownState(int quest) => Has(quest) && data.Span[Offset(quest)] is >= 1 and <= 4;
 
     /// <summary>Only changes the number. Nothing the quest does is applied (see <see cref="Complete"/>).</summary>
     public void SetState(int quest, QuestState state)
@@ -86,9 +95,9 @@ public sealed class QuestLog(Memory<byte> data, int mainOffset, int bubblyOffset
 
     public int Count(QuestState state) => QuestInfo.GetIds().Count(z => IsKnownState(z) && GetState(z) == state);
 
-    private static void Validate(int quest)
+    private void Validate(int quest)
     {
-        if (!IsValid(quest))
+        if (!Has(quest))
             throw new ArgumentOutOfRangeException(nameof(quest));
     }
 }

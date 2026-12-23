@@ -28,29 +28,10 @@ Descrições dos itens e "Favorito dos Pokémon"
   mostram a descrição em português.
 - Aba "Favoritos": os 6 favoritos de cada Pokémon (normais, de Evento e do
   Bubbly) vêm das páginas de favoritos do PokopiaDex
-  (https://pokopiadex.com/pokedex/favorites/...). Os do Dazzling ficaram de
-  fora, porque o jogo ainda não está nessa atualização.
+  (https://pokopiadex.com/pokedex/favorites/...). Os do Dazzling (3.0.0) vêm
+  de https://pokopiadex.com/pokedex/dazzling.
 - Alguns itens do jogo que o PokopiaDex lista (festas, adesivos etc.) ainda
   não estão na tabela de nomes do PokoHex, por isso não aparecem no programa.
-
-Dados do Pokopia-Editor (cycalo) e nomes de missões
-===================================================
-- Flags de função (nomes, grupos e o quanto se tem certeza de cada uma),
-  missões (lista, tipos, o que cada uma liga no save), Registros Humanos e
-  Artefatos Antigos (tabelas) e a lista de roupas/cabelos vêm do projeto
-  Pokopia-Editor, de cycalo (https://github.com/cycalo/Pokopia-Editor,
-  GPL-3.0, a mesma licença do PokoHex).
-- Os nomes das missões vêm de MrGrangerplays, e a pesquisa inicial sobre o
-  formato do save, de cippy-9, ambos citados pelo projeto de cycalo.
-- As imagens de roupas e cabelos do guarda-roupa são os ícones do próprio jogo,
-  extraídos pela ferramenta do Pokopia-Editor (cycalo, GPL-3.0).
-- As missões ainda são EXPERIMENTAIS: o projeto de cycalo avisa que não foram
-  editadas no jogo. O PokoHex mostra esse aviso na própria tela.
-
-Imagens dos habitats
-====================
-- As imagens dos habitats do Catálogo (reduzidas) foram obtidas do site
-  PokopiaDex (https://pokopiadex.com/habitats). São imagens do próprio jogo.
 
 Créditos do programa
 ====================
@@ -59,3 +40,23 @@ Esta é uma versão modificada (fork) do PokoHex, de berichan
 Modificações feitas por Willian de Lima, com ajuda de inteligência
 artificial (Claude, da Anthropic). Os créditos também aparecem no menu
 "Créditos..." do programa.
+
+
+Conteúdo do 3.0.0 (Dazzling Decorations)
+========================================
+- Itens, habitats, moradores, receitas, acessórios e demais nomes novos vêm
+  do dump do jogo 3.0.0 do próprio usuário (cópia comprada) e da tradução
+  de LucianoNeo. As posições dos dados no save 3.0.0 e a pesquisa dos
+  acessórios dos moradores vêm do Pokopia-Editor de cycalo (GPL-3.0,
+  https://github.com/cycalo/Pokopia-Editor).
+- Como a tradução usada não traz o texto em inglês do 3.0.0, os nomes em
+  inglês criados por este fork (e que devem ser trocados quando houver o
+  texto oficial) são: emotes 97-106, poses de foto 74-80, molduras 28 e
+  32-38, nomes das partes do corpo dos acessórios e habitats 319 e 320.
+- Imagens: PokopiaDex (itens e habitats), Bulbagarden Archives (alguns
+  ícones de menu). Onde o jogo novo ainda não tem imagem, o programa mostra
+  o logo do Dazzling.
+- Os acessórios dos moradores são EXPERIMENTAIS: o lugar onde ficam no save
+  ainda não foi testado dentro do jogo. Faça backup antes de usar.
+
+Folhinha verde das sementes (Resources/Brand/seed-leaf.png): imagem feita e cedida por Willian de Lima para este projeto.

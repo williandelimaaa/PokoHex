@@ -16,11 +16,18 @@ public sealed class GameStrings
     public readonly string[] dexlist;
     public readonly string[] habitatlist;
     //public readonly string[] uselist;
-    public readonly ItemInfo[] ItemDataSource;
+    private readonly ItemInfo[] AllItems;
+    private readonly ItemInfo[] BaseItems;
+    /// <summary>The items to offer. The ones of game version 3.0.0 only count while a 3.0.0 save is open.</summary>
+    public ItemInfo[] ItemDataSource => DazzlingItems.Enabled ? AllItems : BaseItems;
     public readonly AbilityInfo[] SkillDataSource;
-    public readonly AbilityInfo[] ReactionDataSource;
-    public readonly ItemInfo[] PhotoOpDataSource;
-    public readonly ItemInfo[] PhotoFrameDataSource;
+    private readonly AbilityInfo[] AllReactions;
+    private readonly ItemInfo[] AllPhotoOps;
+    private readonly ItemInfo[] AllPhotoFrames;
+    /// <summary>The emotes, Photo Ops and photo frames to offer. The ones of game version 3.0.0 only count while a 3.0.0 save is open.</summary>
+    public AbilityInfo[] ReactionDataSource => DazzlingItems.Enabled ? AllReactions : [.. AllReactions.Where(z => !DazzlingItems.IsNewReaction(z.Value))];
+    public ItemInfo[] PhotoOpDataSource => DazzlingItems.Enabled ? AllPhotoOps : [.. AllPhotoOps.Where(z => !DazzlingItems.IsNewPhotoOp(z.Value))];
+    public ItemInfo[] PhotoFrameDataSource => DazzlingItems.Enabled ? AllPhotoFrames : [.. AllPhotoFrames.Where(z => !DazzlingItems.IsNewPhotoFrame(z.Value))];
     public readonly ItemInfo[] PhotoFilterDataSource;
 
     public GameStrings(string language)
@@ -39,7 +46,7 @@ public sealed class GameStrings
         habitatlist = GameLanguage.GetStrings("habitat", language);
         if (GameInfo.CapitalizeItemNames)
             habitatlist = habitatlist.Select(ItemNameStyle.CapitalizeFirst).ToArray();
-        PhotoFrameDataSource = GetPhotoStyles(photoframelist);
+        AllPhotoFrames = GetPhotoStyles(photoframelist);
         PhotoFilterDataSource = GetPhotoStyles(photofilterlist);
         var photos = new List<ItemInfo>();
         for (int i = 1; i < photooplist.Length; i++)
@@ -47,7 +54,7 @@ public sealed class GameStrings
             if (photooplist[i].Length != 0)
                 photos.Add(new ItemInfo((ushort)i, photooplist[i]));
         }
-        PhotoOpDataSource = photos.ToArray();
+        AllPhotoOps = photos.ToArray();
         var skills = new List<AbilityInfo>();
         var reactions = new List<AbilityInfo>();
         for (int i = 0; i < skilllist.Length; i++)
@@ -57,18 +64,19 @@ public sealed class GameStrings
         }
         for (int i = 0; i < reactionlist.Length; i++)
         {
-            if (Reaction.IsPublic(i) && reactionlist[i].Length != 0)
+            if (Reaction.IsKnown(i) && reactionlist[i].Length != 0)
                 reactions.Add(new AbilityInfo((byte)i, reactionlist[i]));
         }
         SkillDataSource = skills.ToArray();
-        ReactionDataSource = reactions.ToArray();
+        AllReactions = reactions.ToArray();
         var items = new List<ItemInfo>();
         for (int i = 0; i < itemlist.Length; i++)
         {
             if (itemlist[i].Length != 0)
                 items.Add(new ItemInfo(checked((ushort)i), itemlist[i]));
         }
-        ItemDataSource = items.ToArray();
+        AllItems = items.ToArray();
+        BaseItems = items.Where(z => !DazzlingItems.IsNew(z.Value)).ToArray();
     }
 
     private static ItemInfo[] GetPhotoStyles(string[] names)

@@ -568,30 +568,30 @@ Kann beim Dachbau verwendet werden. Sitzt sauber und ordentlich an jeder Kante.
 Kann an die Ecke eines Daches gesetzt werden, um bei der Formgebung eine gute Wirkung zu erzielen.
 
 Dekoration für Dächer. Einfach immer schick, egal, ob im Dutzend oder spärlich eingesetzt.
+Eine Geschenkschachtel, über die sich jeder freuen würde! Botogel kann damit etwas anfangen.
 
+Mit diesem riesigen Topf kann man jede Party richtig bekochen. Man kann Rote Geschenkboxen hineinlegen.
+Ein Baum voller Pokémon-Plüschis. Wenn man ihn mit Strom versorgt, leuchtet er.
+Ein Schlitten voller Geschenke. Er passt perfekt zu einem Damhirplex-Ornament.
+Eine niedliche Markise mit Dekorationen. Wenn man sie mit Strom versorgt, leuchtet sie.
+Ein Strumpf, den man mit allerlei Dingen füllen kann. Vielleicht legt jemand an Festtagen Geschenke hinein.
+Jede Menge Geschenke in verschiedenen Größen. Machen sich gut unter einem Spitzbaum.
+Dieses Ornament zeigt Damhirplex, das durch den Schnee läuft. Mit Strom leuchtet es.
+Üppige Blätter mit Schleifen und Dekorationen. Lässt jede Wand festlich aussehen.
+Eine große Standuhr mit Glocken. Die Zeit wird laut von Botogel verkündet.
 
+Ein Hackbraten aus Bohnen mit baumförmigem Reis. Damit verleiht man jeder Festtafel das gewisse Etwas.
+Eine Maschine, die Feuerwerk in die Luft schießt und so an einem jährlichen Festtag für Stimmung sorgt.
+Mit Strom leuchten die Neonlichter und bilden ein fröhliches Ditto.
 
+Ein Gerät zum Aufnehmen und Bearbeiten von Tönen. Mit Strom versorgt kann es ein Geräusch machen.
+Ein kompaktes Bühnenpodest. Kleine Pokémon könnten darauf tanzen.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Ein Scheinwerfer, der von der Decke hängt. Taucht jede Bühne von oben herab in helles Licht.
+Ein Gerät, das unzählige Blubberblasen erzeugt. Perfekt, um auf einer Bühne für Stimmung zu sorgen!
+Ein Gerät, das Feuersäulen in die Höhe schießt. Perfekt, um auf einer Bühne für Stimmung zu sorgen!
+Ein Gerät, das Konfetti durch die Gegend schießt. Perfekt, um auf einer Bühne für Stimmung zu sorgen!
+Ein Ditto-Ballon ohne Schnur zum Festhalten. Man kann ihn in der Luft schweben lassen.
 Ein Schild, das einen Supermarkt kennzeichnet. Man kann es beispielsweise auf einem Dach anbringen.
 Ein Schild, das einen Souvenirladen kennzeichnet. Man kann es beispielsweise auf einem Dach anbringen.
 Ein Schild, das ein Restaurant kennzeichnet. Man kann es beispielsweise auf einem Dach anbringen.
@@ -639,16 +639,16 @@ Angehäufter Sand, der über sehr lange Zeit hinweg langsam zu Stein erhärtet i
 
 
 
+Eine Theke, die man an der Wand befestigt. Passt auch in jede Zimmerecke.
+Ein Stuhl, der oft mit einem Tresen kombiniert wird. Einfach draufhüpfen und hinsetzen!
+Lecker aussehende Kuchen in verschiedenen Farben. Manche sehen sogar wie Pokémon aus.
+Ein Regal voller Kekse und süßem Gebäck. Kann auch an der Wand angebracht werden.
 
-
-
-
-
-
-
-
-
-
+Ein Gerät, bei dem man Obst und Kekse in geschmolzene Schokolade tunken und essen kann.
+Fluffige Pfannkuchen, die perfekt zubereitet wurden. Süßer Sirup passt hervorragend dazu.
+Ein putziges Parfait, bei dem das Gesicht eines Haspiror aus der Sahne herauslugt.
+Milchkaffee, der mit verschiedenen Kunstwerken aus Milchschaum aufwartet. Platziere am besten mehrere!
+Diese Maschine brüht aromatischen Kaffee mit vollem Geschmack. Auf Knopfdruck wird die Tasse befüllt.
 Eine Lampe, die von der Decke hängt. Die Länge lässt sich durch das Verbinden von Ketten anpassen.
 Pflanze, die an der Wand angebracht werden kann. Sieht aus wie Blumen, besteht aber nur aus Blättern.
 Ein Warenregal, wie man es in Läden findet. Es ist voller nützlicher Items für ein Abenteuer.
@@ -683,8 +683,8 @@ Sieht immer schön aus, egal, ob einzeln stehend oder aneinandergereiht.
 Ein Schild, das einen Fahrradladen kennzeichnet. Man kann es beispielsweise auf einem Dach anbringen.
 
 
-
-
+Ein Kuchen, der in einem Winter-Partytopf zubereitet wurde. Füllt bei Verzehr einige AP wieder auf.
+Eine äußerst süße Schokolade. Flauschling kann damit etwas anfangen.
 Glänzende, mehrfarbige Fliesen. Das Farbschema eignet sich gut für Küchen und Bäder.
 Eine Wand, deren Farbe von oben nach unten blasser wird. Eine stilsichere Ergänzung zu Schlichtem Boden.
 Eine Wand, deren Farbe von unten nach oben blasser wird. Eine stilsichere Ergänzung zu Schlichtem Boden.
@@ -818,7 +818,7 @@ Ein Setzling, der aus einem Kartoffelsamen gewachsen ist. Es wird noch etwas dau
 Weizenbüschel, deren Ähren gerade zu reifen beginnen. Sobald sie sich golden färben, wird geerntet!
 Diese goldene Weizenpflanze ist reif zum Verzehr. Man zieht daran, um sie zu ernten.
 Dieser Gegenstand wurde auf besonderem Wege erhalten und kann platziert werden, so wie er ist.
-
+Ein pinkes Haus, das zuckersüße Momente verspricht. Kann mit anderen Pokémon gebaut werden.
 Herber Smoothie mit Stückchen, die im Mund zerplatzen. Verstärkt bei Verzehr die Attacke Surfer.
 Süßer Smoothie mit Jonagobeeren. Verstärkt bei Verzehr die Attacke Surfer.
 Scharfer Smoothie, der auf der Zunge brennt. Verstärkt bei Verzehr die Attacke Surfer.
@@ -854,7 +854,7 @@ Ein Muster mit verschiedenen Gesichtsausdrücken von Ditto, wie etwa fröhlich, 
 
 
 
-
+Ein erstklassiger Laden voll stylisher Kleidung. Kann mit anderen Pokémon gebaut werden.
 
 Ein auffälliger Tisch mit Korallen, Muscheln und Meerglas, der perfekt zum Meer passt.
 Ein schöner Hocker, der wie eine Koralle aussieht. Etwas hart, aber nicht unbequem.
@@ -923,7 +923,7 @@ Eine kleine, ausgetrocknete Pflanze. Gibt man ihr etwas Wasser, erholt sie sich 
 Eine kleine, ausgetrocknete Pflanze. Gibt man ihr etwas Wasser, erholt sie sich wieder vollständig.
 Eine kleine, ausgetrocknete Pflanze. Gibt man ihr etwas Wasser, erholt sie sich wieder vollständig.
 Eine kleine, ausgetrocknete Pflanze. Gibt man ihr etwas Wasser, erholt sie sich wieder vollständig.
-
+Ein Accessoire für den Halsbereich. Pokémon können es anlegen, wenn man es ihnen zeigt.
 Glatte Fliesen mit einem hübschen, farbenfrohen Schuppenmuster.
 Schlichte Fliesen, die ein Gefühl von Reinlichkeit vermitteln. Die glatte Oberfläche ist wasserabweisend.
 Eine robuste Wand aus schwerem Metall. Eignet sich hervorragend als Wand eines Tauchboots.
@@ -1270,7 +1270,7 @@ Eine wendbare Formeo-Puppe. Wenn sich ihre Form ändert, soll es auch das Wetter
 
 
 Sie sich drehen zu lassen, bereitet große Freude – vor allem den Pokémon, die selbst Wind erzeugen können.
-
+Eine Wippe, wie sie im Buche steht: Sitzt man zu zweit darauf, wippt sie auf und ab.
 
 Spielzeug, das gestapelt werden kann. Es ist stets eine Herausforderung, etwas Neues damit zu basteln!
 
@@ -1649,7 +1649,7 @@ Ein geräumiges Bett, das in jedes Zimmer passt. Auch große Pokémon können da
 Ein unaufdringlicher, runder Hocker. Seine metallenen Beine machen ihn unerwartet robust.
 Eine schlichte Bank aus Holz und Metall, wie man sie in Parks und auf Spazierwegen erwarten würde.
 Ein Schreibtisch mit schöner Holzmaserung. Macht sich auch draußen gut.
-
+Ein praktisches Regal, in das viel reinpasst. Es kann oben, unten und in der Mitte befüllt werden.
 In diesem Bett fühlt man sich wie in einer Kapsel. So weich, dass tiefer Schlaf fast vorprogrammiert ist.
 Ein weiches Design mit runden Ecken. Die Farbe der Lehne und Polsterung kann geändert werden.
 Ein Sofa, dem man seine weiche Polsterung geradezu ansieht. Das süße, rundliche Design ist ein Hingucker!
@@ -1791,7 +1791,7 @@ Ein Handtuch, das an einem schlichten Griff hängt. Würde sich neben einem Wasc
 Ein gewaltiger Abluftventilator in Flachbauweise. Für gewöhnlich am Dach eines Gebäudes angebracht.
 Platziert man mehrere direkt nebeneinander, bilden manche eine Barriere. Ideal für Baustellen.
 Dicht aufgestapelte Eisenrohre, wie man sie auf Baustellen finden würde.
-
+Enthält einen Hinweis zu einem Habitat.
 Mit Strom leuchtet dieser Monitor bläulich. Kann Fotos anzeigen.
 Ein kreisrunder kleiner Hocker. Sein Polster besticht durch eine modische Gestaltung in drei Farben.
 Ein Stiftehalter, in dem zahlreiche Bleistifte stecken. Passt gut auf einen Schreibtisch.
@@ -1801,7 +1801,7 @@ Diese Tür wird von einem großen Kreuz verstärkt. Würde gut in ein Schiff ode
 Stellt man ihn in der Nähe von heißem Wasser auf, fehlt nicht mehr viel zum traditionellen Bad!
 Dieser Gegenstand wurde auf besonderem Wege erhalten und kann platziert werden, so wie er ist.
 Ein Gerät, das Musik abspielen kann. Wenn du eine CD findest, solltest du sie einlegen!
-
+Enthält einen Hinweis zu einem Habitat.
 Ein aus Pflanzenranken hergestellter Teppich. Eignet sich gut als Unterlage für Plüschis.
 Lädt dazu ein, ungeniert ein Nickerchen zu machen. Auch Einrichtung würde darauf fabelhaft aussehen.
 Eine Matte, die aus feiner Spitze besteht. Auch Einrichtung würde darauf fabelhaft aussehen.
@@ -1819,7 +1819,7 @@ Ein solides Gerüst, wie es beim Häuserbau verwendet wird. Seine Platten sind g
 
 Das Leibgericht von einem von Evolis Freunden. Jetzt fehlen nur noch ein Tisch und Stuhl!
 Das Leibgericht von einem von Evolis Freunden. Jetzt fehlen nur noch ein Tisch und Stuhl!
-
+Enthält einen Hinweis zu einem Habitat.
 Aus diesem Samen wächst ein Jonagobaum. Er kann im Boden eingepflanzt werden.
 
 
@@ -1845,7 +1845,7 @@ Ein großer Drucker für geschäftliche Zwecke. Passt besonders gut in Büros.
 Der mittig aufgemalte Pokéball sticht gleich ins Auge. Wirkt wie der Eingang zu einem Geheimversteck.
 Ein Gerät, mit dem Karten und der Pokédex verifiziert werden können. Kann an Wänden angebracht werden.
 Speise, die auf keiner Party fehlen sollte. Mundet in Gesellschaft anderer Pokémon am besten!
-
+Ein putziges Muster mit Herzchen in blassen Pastelltönen.
 Kann mit einem Generator verbunden werden. Damit können Dinge leicht ein- und ausgeschaltet werden.
 Ein erstaunliches Gerät, das überall platziert werden kann, um automatisch Strom zu generieren.
 Kann mit Feuerwerkskugeln oder Pokémon mit dem Talent Sprengen geladen und angezündet werden.
@@ -1950,7 +1950,7 @@ Eine rätselhafte Steinplatte, auf der vorne ein Bild, auf der Rückseite dagege
 Eine rätselhafte Steinplatte, auf der vorne ein Bild, auf der Rückseite dagegen eine Art Schrift eingraviert ist.
 Eine rätselhafte Steinplatte, auf der vorne ein Bild, auf der Rückseite dagegen eine Art Schrift eingraviert ist.
 Eine rätselhafte Steinplatte, auf der vorne ein Bild, auf der Rückseite dagegen eine Art Schrift eingraviert ist.
-
+Ein Muster mit lauter Herzchen. Macht sich bestimmt hervorragend in Verbindung mit putzigen Möbeln.
 Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge verbunden werden.
 Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge verbunden werden.
 Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge verbunden werden.
@@ -1962,10 +1962,10 @@ Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge ve
 Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge verbunden werden.
 Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge verbunden werden.
 Unterschiedliche Metallrohrstücke können zu einem Metallrohr in Überlänge verbunden werden.
-
-
-
-
+Übersät mit dem Logo einer gewissen Organisation. Erweckt einen Drang nach Missetaten.
+Selbst ohne sich zu verwandeln, passt Ditto perfekt in die Quadrate.
+Die watteweichen Wolken und bunten Sterne bescheren jedem süße Träume.
+Ein Muster mit Dreiecken und Rauten, das Kleopardas Fell gleicht.
 Dekoration für Dächer. Einfach immer schick, egal, ob im Dutzend oder spärlich eingesetzt.
 Ein flacher gestaltetes Hausdach kann zu einem wahren Blickfang werden!
 Mitten auf ein Hausdach gestellt lässt sich hiermit ein adretter Akzent setzen.
@@ -1982,7 +1982,7 @@ Ein flacher gestaltetes Hausdach kann zu einem wahren Blickfang werden!
 Können vertikal oder horizontal aneinandergereiht werden, um ein Hausdach zu bauen.
 Kann beim Dachbau verwendet werden. Sitzt sauber und ordentlich an jeder Kante.
 Kann an die Ecke eines Daches gesetzt werden, um bei der Formgebung eine gute Wirkung zu erzielen.
-
+Ein schickes und angesagtes Muster mit farbenfrohen Süßigkeiten.
 Auf diesen Baumstamm kann man sich setzen, um sich auszuruhen. Lockt vielleicht auch müde Pokémon an.
 Hiermit lassen sich Blumenbeete, Felder und sogar kleine Teiche hübsch umranden.
 Hiermit lassen sich Blumenbeete, Felder und sogar kleine Teiche hübsch umranden.
@@ -1991,7 +1991,7 @@ Zerfledderte, auf dem Boden liegende Bücher. Scheinen aus einem Bücherregal ge
 Ist auf Wunderinseln zu finden und lässt sich zu Sternenstücken weiterverarbeiten.
 
 
-
+Zuckersüßes Brot mit Bergen von Sahne. Verstärkt bei Verzehr die Attacke Zerschneider.
 
 Zeitung, die auffällig befleckt und verdreckt ist. Riecht bestimmt wie altes Papier.
 Ein Klassiker, dessen Einband vor Dreck starrt. Sein Inhalt fordert bestimmt die grauen Zellen.
@@ -2000,7 +2000,7 @@ Ein noch versiegelter, vergilbter Brief. Er ist mit einer Pokéball-Briefmarke f
 Vergilbtes Papier, das von feiner Schrift übersät ist. Auch farbige Diagramme lassen sich darauf finden.
 Ein kompaktes Tablet. Steckt zwar in einem robusten Gehäuse, doch sein Bildschirm ist zerbrochen.
 Der Bildschirm dieses Geräts ist völlig zerbrochen. Auch eingeschaltet kann es keine Anrufe tätigen.
-
+Komisch schmeckende Marmelade aus Jonagobeeren. Benutzt man sie, kommt Meister Farbeagle vorbei.
 
 Stellt ein Flegmon dar, das alle Viere von sich streckt. Sein schläfriger Gesichtsausdruck ist herzallerliebst.
 Teppich, den das Muster eines feuerspeienden Glurak ziert. Seine Erhabenheit hinterlässt großen Eindruck.
@@ -2108,7 +2108,7 @@ Abtreter mit Pokéball-Muster. Genau das Richtige für einen Hausflur.
 Kann an der Decke angebracht werden. Perfekt, um Deko oder Seile daran aufzuhängen.
 Draht, der jedes Gewicht aushält. Besonders geeignet, um Einrichtung von der Decke zu hängen.
 Ein Sandspielset mit Eimer, Schaufel und Rechen. Eignet sich perfekt für Sandkästen und Strände.
-
+Hiermit kann man beim Fotografieren auch Aufnahmen aus der Luft machen.
 
 Stücke Metall, die auf dem Boden gefunden wurden und sich wohl nur schwer weiterverarbeiten lassen.
 Glühender Fels, der mit Wasser abgekühlt wurde. Stellt man ihn neben Magma, wird er wieder heiß.
@@ -2116,9 +2116,9 @@ Absperrbogen in einer ungewöhnlichen Form. Sein Muster sieht Myrapla nicht ganz
 
 
 
-
-
-
+Ein Bett in der Form einer übergroßen Sahnetorte. Hier sind süße Träume garantiert!
+Ein putziges Sofa mit farbenfrohen Eiskugeln. Wer hier für Trendfotos posiert, stiehlt allen die Show!
+Eine Leuchte in der Form einer süß dekorierten Eistüte mit drei Kugeln. Sie sorgt für liebliches Licht.
 
 Ist viel zu heiß, um sie anzufassen. Härtet aus, wenn man sie mit Wasser abkühlt.
 Eine etwas lädierte Beere von Chefkoch Schlaraffel. Stellt bei Verzehr einige AP wieder her.
@@ -2151,8 +2151,8 @@ Mit Strom erzeugt sie Blubberblasen. Besonders praktisch neben Schlamm oder Pfla
 
 
 
-
-
+Was auf den ersten Blick aussieht wie ein leckeres Macaron, ist in Wirklichkeit ein recht harter Hocker.
+Was auf den ersten Blick aussieht wie ein leckeres Macaron, ist in Wirklichkeit ein sehr robuster Tisch.
 Ein Sandhaufen mit einer großen Vertiefung. Sieht wie ein gutes Versteck für Pokémon aus.
 Die Muschel im Perlu-Design lässt sich öffnen, damit man auf ihrem weichen Kissen sitzen kann.
 Hiermit lässt sich kinderleicht eine reizende Wand bauen.
@@ -2195,7 +2195,7 @@ Hiermit lässt sich kinderleicht eine reizende Wand bauen.
 
 
 
-
+Ein sehr großer Wandmonitor. Kann Fotos anzeigen.
 
 
 
@@ -2287,8 +2287,8 @@ Musik-CD Nr. 106. Mit einem CD-Player kann man damit einem unheimlichen Lied lau
 Musik-CD Nr. 107. Mit einem CD-Player kann man damit einem altmodischen Lied lauschen.
 Musik-CD Nr. 108. Mit einem CD-Player kann man damit einem Lied aus einer lebendigen Stadt lauschen.
 Musik-CD Nr. 109. Mit einem CD-Player kann man damit einem friedlichen Lied lauschen.
-
-
+Ein Wandmonitor im Hochformat. Kann Fotos anzeigen.
+Eine Umkleidekabine, wie man sie in Modegeschäften findet. Pokémon können darin spielen.
 
 
 
@@ -2337,17 +2337,17 @@ Eine Nachbildung eines Pokéballs. Man kann verschiedene Arten sammeln und ausst
 
 
 
-
+Eine Ablage, mit der man verschiedenste Accessoires wunderbar präsentieren kann.
 Eine Beere mit relativ neutralem Geschmack. Füllt bei Verzehr einige AP wieder auf.
 
-
-
-
-
-
-
-
-
+Ein sehr großer Wandmonitor. Kann Fotos anzeigen.
+Ein Wandmonitor im Hochformat. Kann Fotos anzeigen.
+Eine Umkleidekabine, wie man sie in Modegeschäften findet. Pokémon können darin spielen.
+Eine Ablage, mit der man verschiedenste Accessoires wunderbar präsentieren kann.
+Ein Kleiderständer, an dem schicke Kleidungsstücke hängen. Macht sich gut in einem angesagten Laden.
+Dieses Wandregal eignet sich perfekt, um allerlei Dinge daraufzustellen.
+Der untere Teil einer großen Leuchte. Dieses Stativ kann mit Stange und Lampe kombiniert werden.
+Der mittlere Teil einer großen Leuchte. Diese Stange kann mit Stativ und Lampe kombiniert werden.
 Hiermit lässt sich kinderleicht eine vortreffliche Säule bauen.
 Hiermit lässt sich kinderleicht eine reizende Wand bauen.
 Hiermit lässt sich kinderleicht eine vortreffliche Säule bauen.
@@ -2387,9 +2387,9 @@ Hiermit lassen sich kinderleicht Tapeten herstellen.
 Hiermit lassen sich kinderleicht Tapeten herstellen.
 Hiermit lassen sich kinderleicht Tapeten herstellen.
 Hiermit lassen sich kinderleicht Wege bauen, auf denen sich weiße Streifen befinden.
-
-
-
+Der obere Teil einer großen Leuchte. Diese Lampe kann mit Stativ und Stange kombiniert werden.
+Steckt man sein Gesicht durch ein Loch dieses Aufstellers, sieht man aus wie Alola-Kokowei.
+Ein Aufkleber, der auf Böden und an Wände geklebt werden kann. Perfekt, um allerlei Orte zu schmücken.
 
 
 
@@ -2456,6 +2456,8 @@ Eine schlichte, längliche Wand, mit der sich in einem Haus leicht Zimmer abtren
 
 
 
+Positioniert man sich vor der Markierung, so stellt sich ein begleitendes großes Pokémon darauf.
+Positioniert man sich vor der Markierung, so stellt sich ein begleitendes kleines Pokémon darauf.
 
 
 
@@ -2478,27 +2480,25 @@ Eine schlichte, längliche Wand, mit der sich in einem Haus leicht Zimmer abtren
 
 
 
+Mit Strom leuchtet dieses große Herz und bietet damit einen unschlagbaren Hintergrund für Fotos.
+An der Wand befestigt und mit Strom leuchten diese Ballons als unschlagbarer Hintergrund für Trendfotos.
+Ein wunderbar weicher, extrem gemütlicher Futon. Schnell unter die Decke und ab ins Land der Träume!
+Farbenprächtige, reizende Blumen. Machen sich gut in Trendfotos.
+Farbenprächtige, reizende Blumen. Machen sich gut in Trendfotos.
+Farbenprächtige, reizende Blumen. Machen sich gut in Trendfotos.
+Farbenprächtige, reizende Blumen. Machen sich gut in Trendfotos.
+Farbenprächtige, reizende Blumen. Machen sich gut in Trendfotos.
+Aus diesen Samen erblühen Lieblichblumen. Sie können im Boden eingepflanzt werden.
+Aus diesen Samen erblühen Lieblichblumen. Sie können im Boden eingepflanzt werden.
+Aus diesen Samen erblühen Lieblichblumen. Sie können im Boden eingepflanzt werden.
+Aus diesen Samen erblühen Lieblichblumen. Sie können im Boden eingepflanzt werden.
+Aus diesen Samen erblühen Lieblichblumen. Sie können im Boden eingepflanzt werden.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Spielzeugzug, der auf Knopfdruck losfährt. Mit Volldampf voraus auf den bunten Schienen!
+Eine mit Luft gefüllte Spielzeughupe. Sie macht lustige Geräusche, wenn man sie drückt.
+Ein großer, mit Watte vollgestopfter Würfel, der sich problemlos umherrollen lässt.
 
 
 
@@ -2536,18 +2536,18 @@ Versperrt hin und wieder den Weg. Kann zerstört werden, um Steine zu erhalten.
 So verschlissen, dass unklar ist, was es einmal war. Kann in diesem Zustand nicht verarbeitet werden.
 Dieses brüchige Holz mit abblätternder Rinde ist nur schwer weiterzuverarbeiten.
 
+Ein Kleiderständer, an dem schicke Kleidungsstücke hängen. Macht sich gut in einem angesagten Laden.
 
 
 
 
 
 
-
-
+Dieses Wandregal eignet sich perfekt, um allerlei Dinge daraufzustellen.
 Sind in viele Teile zerbrochen und können daher wohl nicht mehr weiterverarbeitet werden.
-
-
-
+Der untere Teil einer großen Leuchte. Dieses Stativ kann mit Stange und Lampe kombiniert werden.
+Der mittlere Teil einer großen Leuchte. Diese Stange kann mit Stativ und Lampe kombiniert werden.
+Der obere Teil einer großen Leuchte. Diese Lampe kann mit Stativ und Stange kombiniert werden.
 
 Schöne Blumen, die auf frischer Erde blühen. Ihr Anblick erfreut das Herz.
 Schöne Blumen, die auf frischer Erde blühen. Ihr Anblick erfreut das Herz.
@@ -2576,7 +2576,7 @@ Ein in der Sonne kräftig gewachsener Busch. Sein Anblick verleiht Energie.
 Ein in der Sonne kräftig gewachsener Busch. Sein Anblick verleiht Energie.
 Ein in der Sonne kräftig gewachsener Busch. Sein Anblick verleiht Energie.
 Ein in der Sonne kräftig gewachsener Busch. Sein Anblick verleiht Energie.
-
+Positioniert man sich vor der Markierung, so stellt sich ein begleitendes großes Pokémon darauf.
 
 Eine Nachbildung eines Pokéballs. Man kann verschiedene Arten sammeln und ausstellen.
 
@@ -2593,6 +2593,11 @@ Eine Nachbildung eines Pokéballs. Man kann verschiedene Arten sammeln und ausst
 
 
 
+Musik-CD Nr. 110. Mit einem CD-Player kann man damit einem Lied aus einer geschäftigen Stadt lauschen.
+Musik-CD Nr. 111. Mit einem CD-Player kann man damit einem herzlichen Lied lauschen.
+Musik-CD Nr. 112. Mit einem CD-Player kann man damit einem glamourösen Lied lauschen.
+Musik-CD Nr. 113. Mit einem CD-Player kann man damit einem rhythmischen Lied lauschen.
+Musik-CD Nr. 113. Mit einem CD-Player kann man damit einem eleganten Lied lauschen.
 
 
 
@@ -2633,31 +2638,26 @@ Eine Nachbildung eines Pokéballs. Man kann verschiedene Arten sammeln und ausst
 
 
 
+Ein Bett in der Form einer übergroßen Sahnetorte. Hier sind süße Träume garantiert!
+Ein putziges Sofa mit farbenfrohen Eiskugeln. Wer hier für Trendfotos posiert, stiehlt allen die Show!
+Eine Leuchte in der Form einer süß dekorierten Eistüte mit drei Kugeln. Sie sorgt für liebliches Licht.
+Was auf den ersten Blick aussieht wie ein leckeres Macaron, ist in Wirklichkeit ein recht harter Hocker.
+Was auf den ersten Blick aussieht wie ein leckeres Macaron, ist in Wirklichkeit ein sehr robuster Tisch.
+Verschiedene Fotos, die mit Klebeband an einer Wand befestigt werden.
 
+Eine Schatulle, um Accessoires zu verwahren. Es ist möglich, dass Pokémon die Dinge darin anlegen.
+Eine Bühne, um Trendfotos zu schießen! Fertig dekoriert? Alle bereit? Eins, zwei und... Spaghettiiii!
+Wenn das Glas mit Aquaknarre gefüllt wird, geht es gleich lustig zu!
+Eine Räucherspirale in der Form eines Quapsel, die in der Umgebung einen angenehmen Duft verbreitet.
+Der Bonsai, der in diesem Chelterrar-Topf wächst, demonstriert die wahre Schönheit der Natur.
+Diese Tasche enthält allerlei Dinge für die Schule. Die Dekoration zeugt von Modebewusstsein.
+Die Feder wackelt, wenn man dieses Spielzeug berührt. Pokémon sind ganz verrückt danach!
+Eine wundersame funkelnde Kiste. Wird sie von bestimmten Pokémon berührt, geschieht etwas!
+Ballons, die durch kunstvolles Knoten verschiedene Formen annehmen können. Was wohl alles möglich ist?
+Ein klobiger Fernseher von anno dazumal. Kann Fotos anzeigen.
+Ein schlichter, etwas größerer Vorhang. Macht sich gut an großen Fenstern.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Auf Knopfdruck stößt diese Maschine Rauch aus. Die Rauchfarbe kann durch Anmalen geändert werden.
 Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebracht werden kann.
 Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebracht werden kann.
 Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebracht werden kann.
@@ -2740,17 +2740,17 @@ Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebrach
 Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebracht werden kann.
 Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebracht werden kann.
 Tapete, die an Wänden, Böden oder Decken von größeren Wohnhäusern angebracht werden kann.
-
-
-
-
-
-
-
-
-
-
 
+Bunter Wandschmuck aus farbigem Papier. Macht sich wunderbar als Partydekoration.
+Ein Instrument mit einer wunderbar klaren Klangfarbe. Den Tasten kann man Musik entlocken.
+Hiermit lassen sich Räume elegant unterteilen. Auf dem Regalbrett ist Platz für allerlei Dinge.
+Hiermit lassen sich Räume elegant unterteilen. Kann gut mit der Regalversion kombiniert werden.
+Sauber gefaltete bunte Hemden. Auf einer Ablage präsentiert erinnern sie an einen angesagten Laden.
+Positioniert man sich vor der Markierung, so stellt sich ein begleitendes kleines Pokémon darauf.
+Mit Strom leuchtet dieses große Herz und bietet damit einen unschlagbaren Hintergrund für Fotos.
+An der Wand befestigt und mit Strom leuchten diese Ballons als unschlagbarer Hintergrund für Trendfotos.
+Ein wunderbar weicher, extrem gemütlicher Futon. Schnell unter die Decke und ab ins Land der Träume!
+Spielzeugzug, der auf Knopfdruck losfährt. Mit Volldampf voraus auf den bunten Schienen!
 Ein Poster mit äußerst originellem Design. Als Wanddekoration zeugt es von gutem Geschmack.
 Ein Poster mit äußerst originellem Design. Als Wanddekoration zeugt es von gutem Geschmack.
 Ein Poster mit äußerst originellem Design. Als Wanddekoration zeugt es von gutem Geschmack.
@@ -2792,13 +2792,13 @@ Stapelt man Oberteil, Mittelteil, Unterteil und Leiste, entsteht eine Pokémon-C
 Stapelt man Oberteil, Mittelteil, Unterteil und Leiste, entsteht eine Pokémon-Center-Wand.
 Stapelt man Oberteil, Mittelteil, Unterteil und Leiste, entsteht eine Pokémon-Center-Wand.
 An der Seite eines Pokémon mit Talent fürs Aufspüren kann man hiermit prima auf Schatzsuche gehen!
-
-
-
-
-
-
-
+Eine mit Luft gefüllte Spielzeughupe. Sie macht lustige Geräusche, wenn man sie drückt.
+Ein großer, mit Watte vollgestopfter Würfel, der sich problemlos umherrollen lässt.
+Verschiedene Fotos, die mit Klebeband an einer Wand befestigt werden.
+Eine Schatulle, um Accessoires zu verwahren. Es ist möglich, dass Pokémon die Dinge darin anlegen.
+Auf pechschwarzem Hintergrund leuchten Kreise, Dreiecke und Vierecke in Neonfarben.
+Diese Tasche enthält allerlei Dinge für die Schule. Die Dekoration zeugt von Modebewusstsein.
+Die Feder wackelt, wenn man dieses Spielzeug berührt. Pokémon sind ganz verrückt danach!
 Ein mit Farbstoff gefüllter Ballon. Kann zum Anmalen von Gegenständen und Gebäuden verwendet werden.
 Ein mit Farbstoff gefüllter Ballon. Kann zum Anmalen von Gegenständen und Gebäuden verwendet werden.
 Ein mit Farbstoff gefüllter Ballon. Kann zum Anmalen von Gegenständen und Gebäuden verwendet werden.
@@ -2905,11 +2905,11 @@ Eine Hütte, in der jedes Pokémon bequem leben kann. Kann mit anderen Pokémon 
 Ein Ort der Entspannung für zwei Pokémon. Kann mit anderen Pokémon gebaut werden.
 Großes Haus, in dem alle gemeinsam wohnen können. Kann mit anderen Pokémon gebaut werden.
 Damit kann man ein Pokémon-Center nach Vorbild des Trübküstia-Pokémon-Centers umbauen.
-
+Eine wundersame funkelnde Kiste. Wird sie von bestimmten Pokémon berührt, geschieht etwas!
 Nutzt Windkraft, um jederzeit Strom zu generieren. Kann mit anderen Pokémon gebaut werden.
 Nutzt Wasserkraft, um jederzeit Strom zu generieren. Kann mit anderen Pokémon gebaut werden.
 Nutzt Wärmeenergie, um jederzeit Strom zu generieren. Kann mit anderen Pokémon gebaut werden.
-
+Ballons, die durch kunstvolles Knoten verschiedene Formen annehmen können. Was wohl alles möglich ist?
 Ein Zierbrunnen, zu dem Beleuchtung gut passen würde. Kann mit anderen Pokémon gebaut werden.
 
 
@@ -2922,10 +2922,10 @@ Ein Bau für kleine bis mittelgroße Pokémon. Kann mit anderen Pokémon gebaut 
 Eine Hütte, in der jedes Pokémon bequem leben kann. Kann mit anderen Pokémon gebaut werden.
 Ein Ort der Entspannung für zwei Pokémon. Kann mit anderen Pokémon gebaut werden.
 Großes Haus, in dem alle gemeinsam wohnen können. Kann mit anderen Pokémon gebaut werden.
-
+Ein klobiger Fernseher von anno dazumal. Kann Fotos anzeigen.
 Eine Chaneira-Hecke steht im Zentrum dieses Parks. Kann mit anderen Pokémon gebaut werden.
 Ein knuffiges Haus mit Retro-Charme. Kann mit anderen Pokémon gebaut werden.
-
+Ein schlichter, etwas größerer Vorhang. Macht sich gut an großen Fenstern.
 
 Ein Stockwerk mit Werkstatt und Spielbereich. Kann mit anderen Pokémon gebaut werden.
 Ein Stockwerk mit entspannter Cafeteria. Kann mit anderen Pokémon gebaut werden.
@@ -2943,6 +2943,9 @@ Ein Laden, dessen Anblick ganz aufgeregt macht. Kann mit anderen Pokémon gebaut
 Was wohl geschieht, wenn man alle Teile sammelt und einfügt...? Kann mit anderen Pokémon gebaut werden.
 Der perfekte Ort zum Aufladen. Kann mit anderen Pokémon gebaut werden.
 Eine moderne Hütte aus Ziegeln. Kann mit anderen Pokémon gebaut werden.
+Auf Knopfdruck stößt diese Maschine Rauch aus. Die Rauchfarbe kann durch Anmalen geändert werden.
+Bunter Wandschmuck aus farbigem Papier. Macht sich wunderbar als Partydekoration.
+Ein Instrument mit einer wunderbar klaren Klangfarbe. Den Tasten kann man Musik entlocken.
 
 
 
@@ -2989,14 +2992,11 @@ Eine moderne Hütte aus Ziegeln. Kann mit anderen Pokémon gebaut werden.
 
 
 
+Hiermit lassen sich Räume elegant unterteilen. Auf dem Regalbrett ist Platz für allerlei Dinge.
+Hiermit lassen sich Räume elegant unterteilen. Kann gut mit der Regalversion kombiniert werden.
+Sauber gefaltete bunte Hemden. Auf einer Ablage präsentiert erinnern sie an einen angesagten Laden.
 
-
-
-
-
-
-
-
+Süß duftender Honig. Benutzt man ihn bei einer Bleibe, kommt das dort wohnende Pokémon zurück.
 
 
 Aufeinandergestapelt könnte man dieses mit Blättern gefüllte Kissen glatt für einen großen Baum halten.
@@ -3229,7 +3229,7 @@ Ragt kurz und stämmig empor. Aneinandergereiht wird daraus eine Wand aus Baumst
 Zündet man sie an, brennt sie ruhig vor sich hin und erleuchtet so die Umgebung.
 Das sanft leuchtende Licht des Pilzes vertreibt die Dunkelheit.
 Sie sich drehen zu lassen, bereitet große Freude – vor allem den Pokémon, die selbst Wind erzeugen können.
-
+Eine Wippe, wie sie im Buche steht: Sitzt man zu zweit darauf, wippt sie auf und ab.
 
 Ein hölzernes Schild, auf dem vermutlich eine wichtige Mitteilung geschrieben steht.
 Verbindet man mehrere davon, stellt das Erklimmen hoher Wände keine Herausforderung mehr dar.
@@ -3394,7 +3394,7 @@ Ein geräumiges Bett, das in jedes Zimmer passt. Auch große Pokémon können da
 Ein unaufdringlicher, runder Hocker. Seine metallenen Beine machen ihn unerwartet robust.
 Eine schlichte Bank aus Holz und Metall, wie man sie in Parks und auf Spazierwegen erwarten würde.
 Ein Schreibtisch mit schöner Holzmaserung. Macht sich auch draußen gut.
-
+Ein praktisches Regal, in das viel reinpasst. Es kann oben, unten und in der Mitte befüllt werden.
 Sein geschwungenes Design passt sich der Körperform so an, dass auch längeres Sitzen kaum anstrengt.
 Ein Tisch, wie man ihn häufig in Büros findet. Seine Schubladen sind abgeschlossen.
 Eher kompakt, bietet aber hinter seinen Schiebetüren reichlich Stauraum für diverse Gegenstände.
@@ -3577,14 +3577,14 @@ Kann zu einer starken Flamme entfacht werden, die die Umgebung in ihr helles Lic
 
 
 
-
-
-
-
-
-
-
-
+Ein putziges Muster mit Herzchen in blassen Pastelltönen.
+Ein Muster mit lauter Herzchen. Macht sich bestimmt hervorragend in Verbindung mit putzigen Möbeln.
+Übersät mit dem Logo einer gewissen Organisation. Erweckt einen Drang nach Missetaten.
+Selbst ohne sich zu verwandeln, passt Ditto perfekt in die Quadrate.
+Die watteweichen Wolken und bunten Sterne bescheren jedem süße Träume.
+Ein Muster mit Dreiecken und Rauten, das Kleopardas Fell gleicht.
+Ein schickes und angesagtes Muster mit farbenfrohen Süßigkeiten.
+Auf pechschwarzem Hintergrund leuchten Kreise, Dreiecke und Vierecke in Neonfarben.
 
 
 Mit Strom leuchtet sie wie eine Sternschnuppe und sorgt für eine geheimnisvolle Atmosphäre.
@@ -3794,7 +3794,7 @@ Musik-CD Nr. 40. Mit einem CD-Player kann man damit einem grandiosen Lied lausch
 
 
 
-
+Ein Aufkleber, der auf Böden und an Wände geklebt werden kann. Perfekt, um allerlei Orte zu schmücken.
 
 Musik-CD Nr. 41. Mit einem CD-Player kann man damit einem prächtigen Lied lauschen.
 Musik-CD Nr. 42. Mit einem CD-Player kann man damit einem einzigartigen Lied lauschen.
@@ -3953,11 +3953,11 @@ Eine durchsichtige Linse, die niemals trüb wird. Kann eingerahmt als Dekoration
 
 
 
-
-
-
-
-
+Hiermit lassen sich kinderleicht Große Vorhänge herstellen.
+Hiermit lassen sich kinderleicht vortreffliche Studioleuchten herstellen.
+Hiermit lassen sich kinderleicht vortreffliche Raumteiler herstellen.
+Hiermit lassen sich kinderleicht kleine und große Positionsmarkierungen herstellen.
+Aneinandergereiht und mit Großen Vorhängen behangen entsteht ein extralanger Vorhang.
 Beweist, dass eine schwierige Herausforderung bestanden wurde. Funkelt grau.
 Beweist, dass eine schwierige Herausforderung bestanden wurde. Funkelt blau.
 Beweist, dass eine sehr schwierige Herausforderung bestanden wurde. Funkelt orange.
@@ -3966,12 +3966,12 @@ Beweist, dass eine sehr schwierige Herausforderung bestanden wurde. Funkelt rosa
 Beweist, dass eine extrem schwierige Herausforderung bestanden wurde. Funkelt golden.
 Beweist, dass eine extrem schwierige Herausforderung bestanden wurde. Funkelt rot.
 Beweist, dass eine extrem schwierige Herausforderung bestanden wurde. Funkelt grün.
+Aneinandergereiht und mit Schlichten Vorhängen behangen entsteht ein extralanger Vorhang.
+Ein Update für die Sammlung des Pokédex, das die Suche nach Items ermöglicht.
 
-
-
-
-
-
+Eine Bühne, um Trendfotos zu schießen! Fertig dekoriert? Alle bereit? Eins, zwei und... Spaghettiiii!
+Aneinandergereiht und mit Großen Vorhängen behangen entsteht ein extralanger Vorhang.
+Aneinandergereiht und mit Schlichten Vorhängen behangen entsteht ein extralanger Vorhang.
 
 
 Sonderbare Flüssigkeit in einem Fläschchen. Erhöht die maximalen AP etwas.
@@ -4598,3 +4598,1403 @@ Eine Trophäe, die für besonders schnelles Gewinnen im Schnappspiel verliehen w
 Eine Trophäe, die für besonders schnelles Gewinnen im Schnappspiel verliehen wird. Reife Leistung!
 Eine Trophäe, die für besonders schnelles Gewinnen im Schnappspiel verliehen wird. Reife Leistung!
 Eine Trophäe, die für besonders schnelles Gewinnen im Schnappspiel verliehen wird. Reife Leistung!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Eine Geschenkschachtel, über die sich jeder freuen würde! Botogel kann damit etwas anfangen.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

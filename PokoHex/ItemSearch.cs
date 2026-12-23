@@ -283,7 +283,7 @@ public static class ItemSearch
     /// <paramref name="categoryTexts"/> gives, for each category index, the words a person may type for it (already folded).
     /// </summary>
     public static ItemInfo[] Filter(IEnumerable<ItemInfo> items, string query, int category, int paint, IReadOnlyList<string> categoryTexts,
-        Dictionary<ushort, (string Language, string Name)>? notes = null, int favorite = -1)
+        Dictionary<ushort, (string Language, string Name)>? notes = null, int favorite = -1, int origin = -1)
     {
         var folded = Fold(query ?? string.Empty);
         var tokens = Fold(query ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -299,6 +299,8 @@ public static class ItemSearch
                 continue;
             }
             if (favorite >= 0 && !ItemFavorites.GroupsOf(item.Value).Contains(favorite))
+                continue;
+            if (origin >= 0 && (int)ItemOrigin.Of(item.Value) != origin)
                 continue;
             var itemCategory = ItemCategories.Of(item.Value);
             if (category >= 0 && itemCategory != category && !(category == other && itemCategory < 0 && ItemInfo.GetMenuIcon(item.Value) != 0))

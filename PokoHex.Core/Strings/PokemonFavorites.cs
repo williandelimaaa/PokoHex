@@ -6,7 +6,7 @@ namespace PokoHex.Core;
 
 /// <summary>One Pokémon of the "Favorites" list: which of the six favorite groups it likes.</summary>
 /// <param name="Name">English name, with the form in brackets when there is one, like "Snorlax (Mossy)".</param>
-/// <param name="Kind">0 normal, 1 Event, 2 Bubbly.</param>
+/// <param name="Kind">0 normal, 1 Event, 2 Bubbly, 3 Dazzling Decorations.</param>
 /// <param name="Groups">The favorite groups it likes (the numbers of <see cref="ItemFavorites"/>).</param>
 /// <param name="DexNumber">Number in the Pokédex of the site (0 when it has none).</param>
 /// <param name="DexIndex">Entry in the Pokédex of the game (0 when the game does not have it), used for the picture and the name in each language.</param>
@@ -28,6 +28,7 @@ public static class PokemonFavorites
     public const int KindNormal = 0;
     public const int KindEvent = 1;
     public const int KindBubbly = 2;
+    public const int KindDazzling = 3;
 
     public static IReadOnlyList<PokemonFavorite> All { get; } = Load();
 
@@ -55,7 +56,7 @@ public static class PokemonFavorites
                 continue;
             if (line.StartsWith('['))
             {
-                kind = line switch { "[event]" => KindEvent, "[bubbly]" => KindBubbly, _ => KindNormal };
+                kind = line switch { "[event]" => KindEvent, "[bubbly]" => KindBubbly, "[dazzling]" => KindDazzling, _ => KindNormal };
                 continue;
             }
             var parts = line.Split('|');

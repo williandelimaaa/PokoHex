@@ -245,7 +245,7 @@ public sealed class FavoritesEditor : UserControl
         var dest = Math.Max(0, CB_Dest.SelectedIndex);
         Loading = true;
         CB_Kind.Items.Clear();
-        CB_Kind.Items.AddRange([Loc.T("All Pokémon"), Loc.T("Normal"), Loc.T("Event"), Loc.T("Bubbly")]);
+        CB_Kind.Items.AddRange([Loc.T("All Pokémon"), Loc.T("Normal"), Loc.T("Event"), Loc.T("Bubbly"), Loc.T("Dazzling")]);
         CB_Kind.SelectedIndex = kind;
         // The Pokédex number is the order the list starts with.
         var pokeSort = CB_PokeSort.SelectedIndex < 0 ? 2 : CB_PokeSort.SelectedIndex;
@@ -272,7 +272,7 @@ public sealed class FavoritesEditor : UserControl
         Loading = false;
     }
 
-    private string KindName(int kind) => kind switch { PokemonFavorites.KindEvent => Loc.T("Event"), PokemonFavorites.KindBubbly => Loc.T("Bubbly"), _ => Loc.T("Normal") };
+    private string KindName(int kind) => kind switch { PokemonFavorites.KindEvent => Loc.T("Event"), PokemonFavorites.KindBubbly => Loc.T("Bubbly"), PokemonFavorites.KindDazzling => Loc.T("Dazzling"), _ => Loc.T("Normal") };
 
     private string PokemonName(PokemonFavorite pokemon) => PokemonFavorites.DisplayName(pokemon, GameInfo.Strings);
 

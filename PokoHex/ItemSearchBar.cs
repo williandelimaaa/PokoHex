@@ -22,6 +22,7 @@ public sealed class ItemSearchBar : UserControl
     private readonly ComboBox CB_Category = new();
     private readonly ComboBox CB_Favorite = new();
     private readonly ComboBox CB_Paint = new();
+    private readonly ComboBox CB_Origin = new();
     private readonly InfoCard Card = new();
     /// <summary>The favorite group each entry of CB_Favorite stands for (entry 0 is "all").</summary>
     private int[] FavoriteGroups = [];
@@ -31,6 +32,9 @@ public sealed class ItemSearchBar : UserControl
     private ItemInfo? Held;
     /// <summary>True while the box shows the name of the chosen item. It is false as soon as the person types something to search.</summary>
     private bool ShowingChosen = true;
+
+    /// <summary>The entries of the Origin filter, in the order of <see cref="ItemOriginKind"/> (after "All origins").</summary>
+    private static readonly string[] OriginNames = ["Base game", "Event", "Bubbly Basin", "Dazzling Decorations"];
 
     private static readonly string[] PaintNames = ["Any color", "Can be painted", "Can have a pattern", "Cannot be painted"];
 
@@ -50,7 +54,7 @@ public sealed class ItemSearchBar : UserControl
     /// <summary>The person typed something and has not picked a result yet.</summary>
     public bool HasPendingText => Query.Trim().Length != 0;
 
-    public bool Active => Query.Trim().Length != 0 || CB_Category.SelectedIndex > 0 || CB_Paint.SelectedIndex > 0 || CB_Favorite.SelectedIndex > 0;
+    public bool Active => Query.Trim().Length != 0 || CB_Category.SelectedIndex > 0 || CB_Paint.SelectedIndex > 0 || CB_Favorite.SelectedIndex > 0 || CB_Origin.SelectedIndex > 0;
 
     private int SelectedFavorite => CB_Favorite.SelectedIndex > 0 && CB_Favorite.SelectedIndex <= FavoriteGroups.Length ? FavoriteGroups[CB_Favorite.SelectedIndex - 1] : -1;
 
@@ -113,6 +117,8 @@ public sealed class ItemSearchBar : UserControl
         };
         CB_Paint.DropDownStyle = ComboBoxStyle.DropDownList;
         CB_Paint.SelectedIndexChanged += (_, _) => Raise();
+        CB_Origin.DropDownStyle = ComboBoxStyle.DropDownList;
+        CB_Origin.SelectedIndexChanged += (_, _) => Raise();
         Card.ChipClicked += group =>
         {
             // Clicking a group of the item filters the list by it; clicking it again takes the filter off.
@@ -131,7 +137,7 @@ public sealed class ItemSearchBar : UserControl
         };
         B_Languages.Click += B_Languages_Click;
         B_Languages.UseVisualStyleBackColor = true;
-        Controls.AddRange([Pic, TB_Search, B_Arrow, CB_Category, CB_Favorite, CB_Paint, B_Languages, Card]);
+        Controls.AddRange([Pic, TB_Search, B_Arrow, CB_Category, CB_Favorite, CB_Paint, B_Languages, CB_Origin, Card]);
         RefreshLanguage();
         LanguagesChanged += OnLanguagesChanged;
         LayoutAll();
@@ -211,7 +217,7 @@ public sealed class ItemSearchBar : UserControl
                     widest = Math.Max(widest, TextRenderer.MeasureText(entry?.ToString() ?? string.Empty, box.Font).Width);
                 return widest;
             }
-            var half = Math.Max(Math.Max(Widest(CB_Category), Widest(CB_Favorite)), Widest(CB_Paint)) + SystemInformation.VerticalScrollBarWidth + 14;
+            var half = Math.Max(Math.Max(Math.Max(Widest(CB_Category), Widest(CB_Favorite)), Widest(CB_Paint)), Widest(CB_Origin)) + SystemInformation.VerticalScrollBarWidth + 14;
             half = Math.Max(half, TextRenderer.MeasureText(B_Languages.Text, B_Languages.Font).Width + 24);
             var required = (2 * half) + 4;
             if (SideLabel != null)
@@ -284,7 +290,9 @@ public sealed class ItemSearchBar : UserControl
             y = CB_Category.Bottom + 4;
             CB_Paint.SetBounds(0, y, half, CB_Category.Height);
             B_Languages.SetBounds(half + 4, y - 1, width - half - 4, CB_Category.Height + 2);
-            var bottom = B_Languages.Bottom + 1;
+            y = CB_Paint.Bottom + 4;
+            CB_Origin.SetBounds(0, y, width, CB_Category.Height);
+            var bottom = CB_Origin.Bottom + 1;
             if (Card.HasItem)
             {
                 Card.SetBounds(0, bottom + gap, width, Card.PreferredHeight(width));
@@ -772,6 +780,12 @@ public sealed class ItemSearchBar : UserControl
         foreach (var name in PaintNames)
             CB_Paint.Items.Add(Loc.T(name));
         CB_Paint.SelectedIndex = paint;
+        var origin = Math.Max(CB_Origin.SelectedIndex, 0);
+        CB_Origin.Items.Clear();
+        CB_Origin.Items.Add(Loc.T("All origins"));
+        foreach (var name in OriginNames)
+            CB_Origin.Items.Add(Loc.T(name));
+        CB_Origin.SelectedIndex = origin;
         var group = SelectedFavorite;
         FavoriteGroups = ItemFavorites.AllGroups.OrderBy(z => ItemFavorites.GroupName(z, GameInfo.CurrentLanguage), StringComparer.CurrentCultureIgnoreCase).ToArray();
         CB_Favorite.Items.Clear();
@@ -795,6 +809,7 @@ public sealed class ItemSearchBar : UserControl
         CB_Category.SelectedIndex = 0;
         CB_Paint.SelectedIndex = 0;
         CB_Favorite.SelectedIndex = 0;
+        CB_Origin.SelectedIndex = 0;
         Updating = false;
         var hadQuery = HasPendingText;
         ShowChosenName();
@@ -809,7 +824,7 @@ public sealed class ItemSearchBar : UserControl
 
     /// <summary>The items that match, best first. The empty item always stays at the top.</summary>
     public ItemInfo[] Filter(IEnumerable<ItemInfo> items)
-        => ItemSearch.Filter(items, Query, CB_Category.SelectedIndex - 1, CB_Paint.SelectedIndex, CategoryTexts(), Notes, SelectedFavorite);
+        => ItemSearch.Filter(items, Query, CB_Category.SelectedIndex - 1, CB_Paint.SelectedIndex, CategoryTexts(), Notes, SelectedFavorite, CB_Origin.SelectedIndex - 1);
 
     private static string LanguageName(string code) => code switch
     {
