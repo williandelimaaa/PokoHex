@@ -814,6 +814,26 @@ public sealed class StorageEditor : UserControl
     /// <summary>How many slots of the open box are free (-1 when the boxes were not read yet).</summary>
     public int FreeSlotCount => Stage == null ? -1 : Enumerable.Range(0, StageSave.BigBoxSlots).Count(IsSlotEmpty);
 
+    /// <summary>The ids of every item that is in the boxes in use (null when the boxes were not read).</summary>
+    public HashSet<ushort>? StoredItemIds()
+    {
+        if (Stage == null)
+            return null;
+        var ids = new HashSet<ushort>();
+        for (int box = 0; box < StageSave.BigBoxCapacity; box++)
+        {
+            if (!Stage.IsBigBoxUsed(box))
+                continue;
+            for (int slot = 0; slot < StageSave.BigBoxSlots; slot++)
+            {
+                var raw = Stage.GetBigBoxRaw(box, slot, out _) & Item.ItemIdMask;
+                if (raw != 0)
+                    ids.Add((ushort)raw);
+            }
+        }
+        return ids;
+    }
+
     /// <summary>Puts items in the free slots of the open box, in order, and returns how many were placed. Can be undone.</summary>
     public int AddItems(IReadOnlyList<(ushort Id, byte Count)> items)
     {

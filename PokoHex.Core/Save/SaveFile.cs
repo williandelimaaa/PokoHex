@@ -81,6 +81,10 @@ public sealed class SaveFile
             Data[Layout.ObtainedItemsOffset + itemId] = 0x43;
     }
 
+    /// <summary>True when the Collection of the save already has the item as obtained (false when the save does not keep that).</summary>
+    public bool IsObtained(ushort itemId) =>
+        Layout.ObtainedItemsOffset != 0 && itemId != 0 && itemId < Layout.ObtainedItemsCount && Data[Layout.ObtainedItemsOffset + itemId] != 0;
+
     /// <summary>Play time in seconds, or null when this save version does not have it. Read only.</summary>
     public double? PlaySeconds
     {

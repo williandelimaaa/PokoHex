@@ -39,11 +39,14 @@ public partial class Main
             AppSettings.NewItems99 = on;
             AppSettings.Save();
             Editor_Favorites?.UseDefaultAmount(on);
+            Editor_Library?.UseDefaultAmount(on);
             if (!Loading)
                 L_Status.Text = Loc.T(on ? "New items will start with 99." : "New items will start with 1 again.");
         });
         if (AppSettings.NewItems99)
             Editor_Favorites?.UseDefaultAmount(true);
+        if (AppSettings.NewItems99)
+            Editor_Library?.UseDefaultAmount(true);
 
         quick.AddHeader("Collections");
         quick.AddAction("Unlock all crafting recipes", "Every crafting recipe becomes available.", () => UnlockCatalogue(CatalogueType.Crafting, "crafting recipes"), () => MissingInCatalogue(CatalogueType.Crafting));

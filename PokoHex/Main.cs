@@ -51,6 +51,9 @@ public partial class Main : Form
         Editor_Villagers.Status += text => L_Status.Text = text;
         Editor_Storage.BagTransferRequested += toBag => BagStorageTransfer(toBag);
         Editor_Storage.SendToBagRequested = BagReceiveItems;
+        Editor_Library.FreeSlots = FavoritesFreeSlots;
+        Editor_Library.Send = FavoritesSend;
+        Editor_Library.SaveInfo = LibrarySaveInfoNow;
         Editor_Favorites.FreeSlots = FavoritesFreeSlots;
         Editor_Favorites.Send = FavoritesSend;
         CB_Inventory.SelectedIndex = 0;
@@ -398,6 +401,7 @@ public partial class Main : Form
         Editor_Catalogue.RefreshLanguage();
         Editor_Storage.RefreshLanguage();
         Editor_Favorites.RefreshLanguage();
+        Editor_Library.RefreshLanguage();
         Items = GameInfo.Strings.ItemDataSource;
         BindItems();
         Loading = true;
@@ -1233,6 +1237,7 @@ public partial class Main : Form
         Batch.DoLayout();
         Editor_Storage.RefreshUiLanguage();
         Editor_Favorites.RefreshUiLanguage();
+        Editor_Library.RefreshUiLanguage();
         Editor_Catalogue.RefreshUiLanguage();
         Editor_Photos.RefreshUiLanguage();
         // These redraw their own status lines and titles in the chosen language.
@@ -1562,9 +1567,25 @@ public partial class Main : Form
         Editor_Reactions.RefreshValues();
         if (TC_Editor.SelectedTab?.Controls.Contains(Editor_Favorites) == true)
             Editor_Favorites.RefreshValues();
+        if (TC_Editor.SelectedTab?.Controls.Contains(Editor_Library) == true)
+            Editor_Library.RefreshValues();
     }
 
-    /// <summary>Which place the Favorites tab sent items to last (so Ctrl+Z there undoes that one).</summary>
+    /// <summary>What the Library tab needs to know about the open save (its "My save" filter).</summary>
+    private LibrarySaveInfo? LibrarySaveInfoNow()
+    {
+        if (SAV == null)
+            return null;
+        var common = SAV.Common;
+        return new LibrarySaveInfo
+        {
+            Registered = common.IsObtained,
+            Bag = common.Inventory.Where(z => !z.IsEmpty).Select(z => z.ItemId).ToHashSet(),
+            Storage = Editor_Storage.StoredItemIds(),
+        };
+    }
+
+    /// <summary>Which place the Favorites and Library tabs sent items to last (so Ctrl+Z there undoes that one).</summary>
     private int FavoritesLastDest = -1;
 
     private int FavoritesFreeSlots(int dest)

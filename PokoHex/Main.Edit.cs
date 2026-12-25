@@ -10,9 +10,9 @@ namespace PokoHex;
 // Undo / redo, the Edit and Help menus, the "not applied yet" marks on the tabs and the remembered window.
 public partial class Main
 {
-    private enum EditorTab { Player, Items, Storage, Favorites, Villagers, Catalogue, Photos, Map, Flags }
+    private enum EditorTab { Player, Items, Storage, Library, Favorites, Villagers, Catalogue, Photos, Map, Flags }
 
-    private TabPage Page_Player = null!, Page_Items = null!, Page_Storage = null!, Page_Favorites = null!, Page_Villagers = null!, Page_Catalogue = null!, Page_Photos = null!, Page_Map = null!, Page_Flags = null!;
+    private TabPage Page_Player = null!, Page_Items = null!, Page_Storage = null!, Page_Library = null!, Page_Favorites = null!, Page_Villagers = null!, Page_Catalogue = null!, Page_Photos = null!, Page_Map = null!, Page_Flags = null!;
     private ToolStripMenuItem Menu_Undo = null!, Menu_Redo = null!, Menu_Copy = null!, Menu_Cut = null!, Menu_Paste = null!, Menu_PasteEmpty = null!, Menu_Duplicate = null!, Menu_Clear = null!, Menu_SelectAll = null!;
     private ImageList TabIcons = null!;
 
@@ -29,6 +29,7 @@ public partial class Main
         EditorTab.Player => Page_Player,
         EditorTab.Items => Page_Items,
         EditorTab.Storage => Page_Storage,
+        EditorTab.Library => Page_Library,
         EditorTab.Favorites => Page_Favorites,
         EditorTab.Villagers => Page_Villagers,
         EditorTab.Catalogue => Page_Catalogue,
@@ -227,7 +228,7 @@ public partial class Main
         {
             EditorTab.Items => redo ? BagUndo.CanRedo : BagUndo.CanUndo,
             EditorTab.Storage => redo ? Editor_Storage.CanRedo : Editor_Storage.CanUndo,
-            EditorTab.Favorites => FavoritesLastDest == FavoritesEditor.DestStorage ? (redo ? Editor_Storage.CanRedo : Editor_Storage.CanUndo) : (redo ? BagUndo.CanRedo : BagUndo.CanUndo),
+            EditorTab.Favorites or EditorTab.Library => FavoritesLastDest == FavoritesEditor.DestStorage ? (redo ? Editor_Storage.CanRedo : Editor_Storage.CanUndo) : (redo ? BagUndo.CanRedo : BagUndo.CanUndo),
             EditorTab.Map => redo ? Editor_Map.CanRedo : Editor_Map.CanUndo,
             EditorTab.Catalogue => redo ? Editor_Catalogue.CanRedo : Editor_Catalogue.CanUndo,
             EditorTab.Photos => redo ? Editor_Photos.CanRedo : Editor_Photos.CanUndo,
@@ -245,6 +246,7 @@ public partial class Main
             case EditorTab.Items: if (redo) BagRedoLast(); else BagUndoLast(); return;
             case EditorTab.Storage: if (redo) Editor_Storage.RedoLast(); else Editor_Storage.UndoLast(); return;
             case EditorTab.Favorites:
+            case EditorTab.Library:
                 if (FavoritesLastDest == FavoritesEditor.DestStorage)
                 {
                     if (redo) Editor_Storage.RedoLast(); else Editor_Storage.UndoLast();
@@ -328,8 +330,8 @@ public partial class Main
         Menu_Redo.Enabled = SAV != null && CanUndoNow(true);
         Menu_Copy.Enabled = Menu_Cut.Enabled = Menu_Paste.Enabled = Menu_PasteEmpty.Enabled = batch;
         Menu_Duplicate.Enabled = Menu_Clear.Enabled = batch;
-        Menu_Copy.Enabled |= tab == EditorTab.Favorites;
-        Menu_SelectAll.Enabled = batch || tab == EditorTab.Favorites;
+        Menu_Copy.Enabled |= tab is EditorTab.Favorites or EditorTab.Library;
+        Menu_SelectAll.Enabled = batch || tab is EditorTab.Favorites or EditorTab.Library;
     }
 
     private void Menu_Undo_Click(object? sender, EventArgs e) => UndoRedo(redo: false);
@@ -337,7 +339,7 @@ public partial class Main
 
     private void EditCopy(bool cut)
     {
-        if (CurrentTab == EditorTab.Items) BagCopy(cut); else if (CurrentTab == EditorTab.Storage) Editor_Storage.CopyCommand(cut); else if (CurrentTab == EditorTab.Favorites && !cut) Editor_Favorites.CopySelected();
+        if (CurrentTab == EditorTab.Items) BagCopy(cut); else if (CurrentTab == EditorTab.Storage) Editor_Storage.CopyCommand(cut); else if (CurrentTab == EditorTab.Favorites && !cut) Editor_Favorites.CopySelected(); else if (CurrentTab == EditorTab.Library && !cut) Editor_Library.CopySelected();
     }
 
     private void EditPaste(bool intoEmpty)
@@ -357,7 +359,7 @@ public partial class Main
 
     private void EditSelectAll()
     {
-        if (CurrentTab == EditorTab.Items) DGV_Items.SelectAll(); else if (CurrentTab == EditorTab.Storage) Editor_Storage.SelectAllCommand(); else if (CurrentTab == EditorTab.Favorites) Editor_Favorites.SelectAllItems();
+        if (CurrentTab == EditorTab.Items) DGV_Items.SelectAll(); else if (CurrentTab == EditorTab.Storage) Editor_Storage.SelectAllCommand(); else if (CurrentTab == EditorTab.Favorites) Editor_Favorites.SelectAllItems(); else if (CurrentTab == EditorTab.Library) Editor_Library.SelectAllItems();
     }
 
     private void Menu_Shortcuts_Click(object? sender, EventArgs e)

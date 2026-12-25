@@ -102,6 +102,9 @@ public sealed class ItemTiles : ScrollableControl
     /// <summary>Writes the name of each item under its picture (for lists where the name is what people look for).</summary>
     public bool ShowNames { get; set; }
 
+    /// <summary>Whether the amount column also shows as "×N" in the little text (false when the number means something else, such as how many versions a picture stands for).</summary>
+    public bool CountInTip { get; set; } = true;
+
     /// <summary>Tells how far each item is: 0 not yet (faded), 1 half way (a little faded), 2 done (a green check). Null for lists without it.</summary>
     public Func<int, int>? StateOf { get; set; }
 
@@ -381,7 +384,7 @@ public sealed class ItemTiles : ScrollableControl
     private string TipText(int row)
     {
         var lines = new List<string> { CellText(row, NameColumn) };
-        if (CountColumn >= 0)
+        if (CountColumn >= 0 && CountInTip)
             lines[0] += "  ×" + CountOf(row);
         if (NumberColumn >= 0)
             lines.Add(Loc.T("Slot") + " " + CellText(row, NumberColumn));

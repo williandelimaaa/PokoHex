@@ -60,6 +60,7 @@ partial class Main
         var catalogue = new TabPage("Catalogue");
         var storage = new TabPage("Storage");
         var favorites = new TabPage("Favorites");
+        var library = new TabPage("Library");
         var playerHeader = new Panel();
         var playerSections = new FlowLayoutPanel();
         RB_Skills = new RadioButton();
@@ -83,6 +84,7 @@ partial class Main
         Editor_Photos = new PhotoOpEditor { Dock = DockStyle.Fill };
         Editor_Catalogue = new CatalogueEditor { Dock = DockStyle.Fill };
         Editor_Storage = new StorageEditor { Dock = DockStyle.Fill };
+        Editor_Library = new LibraryEditor { Dock = DockStyle.Fill };
         Editor_Favorites = new FavoritesEditor { Dock = DockStyle.Fill };
         Editor_Skills = new AbilityEditor { Dock = DockStyle.Fill };
         Editor_Reactions = new AbilityEditor { Reactions = true, Dock = DockStyle.Fill, Visible = false };
@@ -144,10 +146,11 @@ partial class Main
         TC_Editor.Enabled = false;
         TC_Editor.ShowToolTips = true;
         // Everyday tabs first; the two that can break a save (Map and Flags) are last.
-        TC_Editor.TabPages.AddRange([player, items, storage, favorites, villagers, catalogue, photos, map, flags]);
+        TC_Editor.TabPages.AddRange([player, items, storage, library, favorites, villagers, catalogue, photos, map, flags]);
         Page_Player = player;
         Page_Items = items;
         Page_Storage = storage;
+        Page_Library = library;
         Page_Favorites = favorites;
         Page_Villagers = villagers;
         Page_Catalogue = catalogue;
@@ -156,6 +159,7 @@ partial class Main
         Page_Flags = flags;
         catalogue.Controls.Add(Editor_Catalogue);
         storage.Controls.Add(Editor_Storage);
+        library.Controls.Add(Editor_Library);
         favorites.Controls.Add(Editor_Favorites);
         TC_Editor.SelectedIndexChanged += TC_Editor_SelectedIndexChanged;
         // Flags or (experimental) quests: a small selector on top of the tab.
@@ -425,6 +429,7 @@ partial class Main
     private PhotoOpEditor Editor_Photos = null!;
     private CatalogueEditor Editor_Catalogue = null!;
     private StorageEditor Editor_Storage = null!;
+    private LibraryEditor Editor_Library = null!;
     private FavoritesEditor Editor_Favorites = null!;
     private AbilityEditor Editor_Skills = null!;
     private AbilityEditor Editor_Reactions = null!;
